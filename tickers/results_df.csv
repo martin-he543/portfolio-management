@@ -1,0 +1,999 @@
+YFinance_Ticker,status,reason,rows,all_adjclose_nan
+AMZN,ok,data sufficient,251,False
+NVDA,ok,data sufficient,251,False
+META,ok,data sufficient,251,False
+GOOGL,ok,data sufficient,251,False
+TSLA,ok,data sufficient,251,False
+TCNT,ok,data sufficient,251,False
+V,ok,data sufficient,251,False
+AVGO,ok,data sufficient,251,False
+MA,ok,data sufficient,251,False
+ABBV,ok,data sufficient,251,False
+CSCO,ok,data sufficient,251,False
+COST,ok,data sufficient,251,False
+NFLX,ok,data sufficient,251,False
+ASML,ok,data sufficient,251,False
+3988.HK,ok,data sufficient,249,False
+CHT,ok,data sufficient,251,False
+CRM,ok,data sufficient,251,False
+PM,ok,data sufficient,251,False
+HSBA.L,ok,data sufficient,253,False
+AZN,ok,data sufficient,251,False
+ACN,ok,data sufficient,251,False
+SHEL,ok,data sufficient,251,False
+RMS.PA,ok,data sufficient,255,False
+ABI.BR,ok,data sufficient,255,False
+TMUS,ok,data sufficient,251,False
+QCOM,ok,data sufficient,251,False
+SIE.DE,ok,data sufficient,253,False
+MS,ok,data sufficient,251,False
+CBA.AX,ok,data sufficient,253,False
+PYPL,ok,data sufficient,251,False
+ITX.MC,ok,data sufficient,255,False
+GS,ok,data sufficient,251,False
+1299.HK,ok,data sufficient,249,False
+INTU,ok,data sufficient,251,False
+DTE,ok,data sufficient,251,False
+LMT,ok,data sufficient,251,False
+SBUX,ok,data sufficient,251,False
+BLK,ok,data sufficient,251,False
+BKNG,ok,data sufficient,251,False
+GILD,ok,data sufficient,251,False
+UPS,ok,data sufficient,251,False
+CDI.PA,ok,data sufficient,255,False
+AIRS,ok,data sufficient,251,False
+9984.T,ok,data sufficient,244,False
+8306.T,ok,data sufficient,244,False
+ISRG,ok,data sufficient,251,False
+NOW,ok,data sufficient,251,False
+AMT,ok,data sufficient,251,False
+ELV,ok,data sufficient,251,False
+MDLZ,ok,data sufficient,251,False
+CB,ok,data sufficient,251,False
+CHTR,ok,data sufficient,251,False
+CSL.AX,ok,data sufficient,253,False
+BNP.PA,ok,data sufficient,255,False
+PLD,ok,data sufficient,251,False
+EQNR,ok,data sufficient,251,False
+MBG,ok,data sufficient,251,False
+0883.HK,ok,data sufficient,249,False
+9433.T,ok,data sufficient,244,False
+ENEL.MI,ok,data sufficient,252,False
+BSX,ok,data sufficient,251,False
+SHOP,ok,data sufficient,251,False
+CME,ok,data sufficient,251,False
+VRTX,ok,data sufficient,251,False
+9983.T,ok,data sufficient,244,False
+BAYN.DE,ok,data sufficient,253,False
+BASF.DE,fail,no data returned,0,
+ZTS,ok,data sufficient,251,False
+BN,ok,data sufficient,251,False
+REGN,ok,data sufficient,251,False
+6098.T,ok,data sufficient,244,False
+ICE,ok,data sufficient,251,False
+HCA,ok,data sufficient,251,False
+KHC,ok,data sufficient,251,False
+EPD,ok,data sufficient,251,False
+GLEN.L,ok,data sufficient,252,False
+EQIX,ok,data sufficient,251,False
+BX,ok,data sufficient,251,False
+GM,ok,data sufficient,251,False
+BMW.DE,ok,data sufficient,253,False
+COF,ok,data sufficient,251,False
+CCI,ok,data sufficient,251,False
+2914.T,ok,data sufficient,244,False
+ENI.MI,ok,data sufficient,252,False
+VOW3.DE,ok,data sufficient,253,False
+INGA.AS,ok,data sufficient,255,False
+DPW.DE,fail,no data returned,0,
+MCO,ok,data sufficient,251,False
+MELI,ok,data sufficient,251,False
+MET,ok,data sufficient,251,False
+LLOY.L,ok,data sufficient,253,False
+PANW,ok,data sufficient,251,False
+NG,ok,data sufficient,251,False
+FIS,ok,data sufficient,251,False
+0388.HK,ok,data sufficient,249,False
+MAR,ok,data sufficient,251,False
+SPG,ok,data sufficient,251,False
+CP,ok,data sufficient,251,False
+TRI,ok,data sufficient,251,False
+SCCO,ok,data sufficient,251,False
+APH,ok,data sufficient,251,False
+SU,ok,data sufficient,251,False
+BIIB,ok,data sufficient,251,False
+ADS.DE,ok,data sufficient,253,False
+MUV2.DE,ok,data sufficient,253,False
+4661.T,ok,data sufficient,244,False
+PSX,ok,data sufficient,251,False
+MCK,ok,data sufficient,251,False
+DSY,ok,data sufficient,251,False
+ANET,ok,data sufficient,251,False
+8411.T,ok,data sufficient,244,False
+NXPI,ok,data sufficient,251,False
+KMI,ok,data sufficient,251,False
+8766.T,ok,data sufficient,244,False
+7182.T,ok,data sufficient,244,False
+EW,ok,data sufficient,251,False
+ORLY,ok,data sufficient,251,False
+NBH,ok,data sufficient,251,False
+LVS,ok,data sufficient,251,False
+SNPS,ok,data sufficient,251,False
+ROP,ok,data sufficient,251,False
+RACE,ok,data sufficient,251,False
+6178.T,ok,data sufficient,244,False
+KKR,ok,data sufficient,251,False
+LSEG.L,ok,data sufficient,253,False
+MPC,ok,data sufficient,251,False
+CRH,ok,data sufficient,251,False
+JCI,ok,data sufficient,251,False
+ACA.PA,ok,data sufficient,255,False
+CPG.L,ok,data sufficient,253,False
+BOC,ok,data sufficient,251,False
+ENGI.PA,ok,data sufficient,255,False
+PRU,ok,data sufficient,251,False
+EL,ok,data sufficient,251,False
+FCX,ok,data sufficient,251,False
+MFC,ok,data sufficient,251,False
+CTSH,ok,data sufficient,251,False
+KDP,ok,data sufficient,251,False
+MQG.AX,ok,data sufficient,253,False
+Z74.SI,ok,data sufficient,254,False
+RSG,ok,data sufficient,251,False
+TEL,ok,data sufficient,251,False
+IFX.DE,ok,data sufficient,253,False
+CMG,ok,data sufficient,251,False
+TDG,ok,data sufficient,251,False
+ALL,ok,data sufficient,251,False
+ILMN,ok,data sufficient,251,False
+AZO,ok,data sufficient,251,False
+HLT,ok,data sufficient,251,False
+WDAY,ok,data sufficient,251,False
+XYZ,ok,data sufficient,251,False
+DG,ok,data sufficient,251,False
+DLR,ok,data sufficient,251,False
+LONN.SW,ok,data sufficient,249,False
+MRVL,ok,data sufficient,251,False
+YUM,ok,data sufficient,251,False
+TLS.AX,ok,data sufficient,253,False
+ET,ok,data sufficient,251,False
+EBAY,ok,data sufficient,251,False
+FTNT,ok,data sufficient,251,False
+CSU.TO,ok,data sufficient,251,False
+9022.T,ok,data sufficient,244,False
+DB1.DE,ok,data sufficient,253,False
+LYB,ok,data sufficient,251,False
+DAL,ok,data sufficient,251,False
+IQV,ok,data sufficient,251,False
+GIVN.SW,ok,data sufficient,249,False
+EXPN.L,ok,data sufficient,253,False
+A,ok,data sufficient,251,False
+0066.HK,ok,data sufficient,249,False
+IDXX,ok,data sufficient,251,False
+O,ok,data sufficient,251,False
+1928.HK,ok,data sufficient,249,False
+MCHP,ok,data sufficient,251,False
+FMG.AX,ok,data sufficient,253,False
+DNB.OL,ok,data sufficient,250,False
+AMS,ok,data sufficient,251,False
+0688.HK,ok,data sufficient,249,False
+GPN,ok,data sufficient,251,False
+LULU,ok,data sufficient,251,False
+CNC,ok,data sufficient,251,False
+MSCI,ok,data sufficient,251,False
+COR,ok,data sufficient,251,False
+IMB.L,ok,data sufficient,253,False
+CABK.MC,ok,data sufficient,255,False
+WCN,ok,data sufficient,251,False
+EOAN.DE,ok,data sufficient,253,False
+BEI.DE,ok,data sufficient,253,False
+WOW.AX,ok,data sufficient,253,False
+9020.T,ok,data sufficient,244,False
+SCMN.SW,ok,data sufficient,249,False
+RCL,ok,data sufficient,251,False
+AMP,ok,data sufficient,251,False
+DBK.DE,ok,data sufficient,253,False
+APO,ok,data sufficient,251,False
+DHI,ok,data sufficient,251,False
+SLF,ok,data sufficient,251,False
+AVB,ok,data sufficient,251,False
+CON,ok,data sufficient,251,False
+0762.HK,ok,data sufficient,249,False
+VRSK,ok,data sufficient,251,False
+CPRT,ok,data sufficient,251,False
+PGHN.SW,ok,data sufficient,249,False
+AENA.MC,ok,data sufficient,255,False
+DXCM,ok,data sufficient,251,False
+0291.HK,ok,data sufficient,249,False
+ASSA-B.ST,ok,data sufficient,249,False
+EQR,ok,data sufficient,251,False
+PIPE,ok,data sufficient,244,False
+VNA.DE,ok,data sufficient,253,False
+KNIN.SW,ok,data sufficient,249,False
+STM,ok,data sufficient,251,False
+LNG,ok,data sufficient,251,False
+2020.HK,ok,data sufficient,249,False
+ZBH,ok,data sufficient,251,False
+TCL.AX,ok,data sufficient,253,False
+FRE.DE,ok,data sufficient,253,False
+SBAC,ok,data sufficient,251,False
+NDAQ,ok,data sufficient,251,False
+ATD.TO,ok,data sufficient,251,False
+WTW,ok,data sufficient,251,False
+NESTE.HE,ok,data sufficient,250,False
+nan,ok,data sufficient,251,False
+APTV,ok,data sufficient,251,False
+RMD,ok,data sufficient,251,False
+VEEV,ok,data sufficient,251,False
+ODFL,ok,data sufficient,251,False
+T,ok,data sufficient,251,False
+DLTR,ok,data sufficient,251,False
+CSGP,ok,data sufficient,251,False
+OTHD,fail,no data returned,0,
+HPE,ok,data sufficient,251,False
+HEN,fail,no data returned,0,
+LR.PA,ok,data sufficient,255,False
+CBRE,ok,data sufficient,251,False
+1113.HK,ok,data sufficient,249,False
+URI,ok,data sufficient,251,False
+VWS.CO,ok,data sufficient,249,False
+AWK,ok,data sufficient,251,False
+HIG,ok,data sufficient,251,False
+MTD,ok,data sufficient,251,False
+FLTR,ok,data sufficient,251,False
+HNR1,fail,no data returned,0,
+FER.MC,ok,data sufficient,255,False
+TEAM,ok,data sufficient,251,False
+HLAG,fail,no data returned,0,
+SYF,ok,data sufficient,251,False
+SIRI,ok,data sufficient,251,False
+FNV,ok,data sufficient,251,False
+ALGN,ok,data sufficient,251,False
+RWE,fail,no data returned,0,
+8750.T,ok,data sufficient,244,False
+SSE,fail,no data returned,0,
+DIM,ok,data sufficient,251,False
+FME.DE,ok,data sufficient,253,False
+MLM,ok,data sufficient,251,False
+GRMN,ok,data sufficient,251,False
+CVE,ok,data sufficient,251,False
+KEYS,ok,data sufficient,251,False
+RYAAY,ok,data sufficient,251,False
+FANG,ok,data sufficient,251,False
+IFC,fail,no data returned,0,
+GEBN,fail,no data returned,0,
+ACGL,ok,data sufficient,251,False
+CLNX,fail,no data returned,0,
+EXR,ok,data sufficient,251,False
+IT,ok,data sufficient,251,False
+CPAY,ok,data sufficient,251,False
+VRSN,ok,data sufficient,251,False
+UAL,ok,data sufficient,251,False
+RENE,fail,too few rows: 1 < 180,1,False
+CDW,ok,data sufficient,251,False
+TTWO,ok,data sufficient,251,False
+ALNY,ok,data sufficient,251,False
+XYL,ok,data sufficient,251,False
+MRK,ok,data sufficient,251,False
+EXPE,ok,data sufficient,251,False
+TSCO,ok,data sufficient,251,False
+TRON,ok,data sufficient,251,False
+LNGF,fail,no data returned,0,
+ULTA,ok,data sufficient,251,False
+1038.HK,ok,data sufficient,249,False
+WPM,ok,data sufficient,251,False
+PWR,ok,data sufficient,251,False
+ARE,ok,data sufficient,251,False
+SNET,fail,no data returned,0,
+HEI,ok,data sufficient,251,False
+QSR,ok,data sufficient,251,False
+EBS.VI,ok,data sufficient,253,False
+GIB,ok,data sufficient,251,False
+SRG,ok,data sufficient,251,False
+EBK.DE,ok,data sufficient,253,False
+EZYH,fail,no data returned,0,
+CHKP,ok,data sufficient,251,False
+GEN,ok,data sufficient,251,False
+VIE,fail,no data returned,0,
+PPL,ok,data sufficient,251,False
+INCY,ok,data sufficient,251,False
+ESS,ok,data sufficient,251,False
+ON,ok,data sufficient,251,False
+CFG,ok,data sufficient,251,False
+CQP,ok,data sufficient,251,False
+8630.T,ok,data sufficient,244,False
+FORTUM.HE,ok,data sufficient,250,False
+STX,ok,data sufficient,251,False
+LREI,fail,no data returned,0,
+2313.HK,ok,data sufficient,249,False
+RENU,ok,data sufficient,251,False
+PFG,ok,data sufficient,251,False
+BR,ok,data sufficient,251,False
+WAT,ok,data sufficient,251,False
+STMN,fail,no data returned,0,
+PSKY,ok,data sufficient,251,False
+LYV,ok,data sufficient,251,False
+TEN,ok,data sufficient,251,False
+EDP.LS,ok,data sufficient,255,False
+MPWR,ok,data sufficient,251,False
+1972.HK,ok,data sufficient,249,False
+UPM,fail,no data returned,0,
+WAB,ok,data sufficient,251,False
+DOL,ok,data sufficient,251,False
+ABN,fail,no data returned,0,
+BXP,ok,data sufficient,251,False
+NTAP,ok,data sufficient,251,False
+ALL.AX,ok,data sufficient,253,False
+NTOR,fail,no data returned,0,
+CNH,ok,data sufficient,251,False
+HUBS,ok,data sufficient,251,False
+NMRS,fail,no data returned,0,
+SOON,fail,no data returned,0,
+STE,ok,data sufficient,251,False
+DRI,ok,data sufficient,251,False
+BMRN,ok,data sufficient,251,False
+NZYM-B.CO,fail,no data returned,0,
+TRGP,ok,data sufficient,251,False
+DGX,ok,data sufficient,251,False
+NVR,ok,data sufficient,251,False
+MAA,ok,data sufficient,251,False
+HOLX,ok,data sufficient,251,False
+3659.T,ok,data sufficient,244,False
+RHM,fail,no data returned,0,
+1605.T,ok,data sufficient,244,False
+6869.T,ok,data sufficient,244,False
+ARGX,ok,data sufficient,251,False
+IRM,ok,data sufficient,251,False
+ALB,ok,data sufficient,251,False
+PST,ok,data sufficient,251,False
+JXHO,fail,no data returned,0,
+TRN,ok,data sufficient,251,False
+ADP,ok,data sufficient,251,False
+SSNC,ok,data sufficient,251,False
+WBD,ok,data sufficient,251,False
+0981.HK,ok,data sufficient,249,False
+CBK,fail,too few rows: 91 < 180,91,False
+H,ok,data sufficient,251,False
+CTRA,ok,data sufficient,251,False
+TDY,ok,data sufficient,251,False
+KPN,fail,no data returned,0,
+TRU,ok,data sufficient,251,False
+SOPT,fail,no data returned,0,
+BAP,ok,data sufficient,251,False
+AMUN,fail,too few rows: 78 < 180,78,False
+EVO.ST,ok,data sufficient,249,False
+AKAM,ok,data sufficient,251,False
+EDPR.LS,ok,data sufficient,255,False
+AAL,ok,data sufficient,251,False
+SY1,fail,no data returned,0,
+TLX,ok,data sufficient,251,False
+CBOE,ok,data sufficient,251,False
+NN,ok,data sufficient,251,False
+ZBRA,ok,data sufficient,251,False
+MNDA,fail,no data returned,0,
+BIP,ok,data sufficient,251,False
+SUI,ok,data sufficient,251,False
+DWNI,fail,no data returned,0,
+ASM.AS,ok,data sufficient,255,False
+SCGX,ok,data sufficient,251,False
+1913.HK,ok,data sufficient,249,False
+IAG,ok,data sufficient,251,False
+KMX,ok,data sufficient,251,False
+AXON,ok,data sufficient,251,False
+Y92.SI,ok,data sufficient,254,False
+LDOS,ok,data sufficient,251,False
+PTC,ok,data sufficient,251,False
+MSTR,ok,data sufficient,251,False
+4755.T,ok,data sufficient,244,False
+TRMB,ok,data sufficient,251,False
+4684.T,ok,data sufficient,244,False
+IHG,ok,data sufficient,251,False
+1929.HK,ok,data sufficient,249,False
+EPAM,ok,data sufficient,251,False
+CE,ok,data sufficient,251,False
+DPZ,ok,data sufficient,251,False
+EVK,fail,no data returned,0,
+PAYC,ok,data sufficient,251,False
+ICLR,ok,data sufficient,251,False
+MONC,fail,no data returned,0,
+STLD,ok,data sufficient,251,False
+UI,ok,data sufficient,251,False
+GDDY,ok,data sufficient,251,False
+ZAL,fail,no data returned,0,
+ALF,ok,data sufficient,251,False
+PKG,ok,data sufficient,251,False
+BURL,ok,data sufficient,251,False
+FDS,ok,data sufficient,251,False
+SBFL,fail,no data returned,0,
+CNR,ok,data sufficient,251,False
+PODD,ok,data sufficient,251,False
+BAER,ok,data sufficient,251,False
+SBIO,ok,data sufficient,251,False
+FNF,ok,data sufficient,251,False
+PAA,ok,data sufficient,251,False
+LPLA,ok,data sufficient,251,False
+ERF.PA,ok,data sufficient,255,False
+BVI,fail,no data returned,0,
+MTX,ok,data sufficient,251,False
+WPC,ok,data sufficient,251,False
+CHRW,ok,data sufficient,251,False
+ARES,ok,data sufficient,251,False
+MTCH,ok,data sufficient,251,False
+BIM.PA,ok,data sufficient,255,False
+EG,ok,data sufficient,251,False
+REAX,ok,data sufficient,251,False
+9021.T,ok,data sufficient,244,False
+WSP,fail,no data returned,0,
+CF,ok,data sufficient,251,False
+MOH,ok,data sufficient,251,False
+DONQ,fail,no data returned,0,
+1COV,fail,no data returned,0,
+WLK,ok,data sufficient,251,False
+0288.HK,ok,data sufficient,249,False
+NLY,ok,data sufficient,251,False
+CCH.L,ok,data sufficient,253,False
+1093.HK,ok,data sufficient,249,False
+EMN,ok,data sufficient,251,False
+AES,ok,data sufficient,251,False
+IWAI,fail,no data returned,0,
+2688.HK,ok,data sufficient,249,False
+AKRBP.OL,ok,data sufficient,250,False
+LII,ok,data sufficient,251,False
+ACS.MC,ok,data sufficient,255,False
+ALLY,ok,data sufficient,251,False
+LKQ,ok,data sufficient,251,False
+BG,ok,data sufficient,251,False
+GES,ok,data sufficient,237,False
+NRG,ok,data sufficient,251,False
+FSLR,ok,data sufficient,251,False
+SAP,ok,data sufficient,251,False
+MRU,fail,no data returned,0,
+DVA,ok,data sufficient,251,False
+TPR,ok,data sufficient,251,False
+AER,ok,data sufficient,251,False
+ELS,ok,data sufficient,251,False
+0992.HK,ok,data sufficient,249,False
+SGE,fail,no data returned,0,
+INF,fail,no data returned,0,
+ENPH,ok,data sufficient,251,False
+TRYG.CO,ok,data sufficient,249,False
+MHK,ok,data sufficient,251,False
+QSP.UN.TO,fail,no data returned,0,
+KIM,ok,data sufficient,251,False
+YAR.OL,ok,data sufficient,250,False
+BAH,ok,data sufficient,251,False
+CPT,ok,data sufficient,251,False
+IAGX,ok,data sufficient,251,False
+S32.AX,ok,data sufficient,253,False
+HSIC,ok,data sufficient,251,False
+QRVO,ok,data sufficient,251,False
+REE,ok,data sufficient,251,False
+POOL,ok,data sufficient,251,False
+REG,ok,data sufficient,251,False
+CPR.MI,ok,data sufficient,252,False
+MKTX,ok,data sufficient,251,False
+FFIV,ok,data sufficient,251,False
+EXAS,ok,data sufficient,251,False
+CCO,ok,data sufficient,251,False
+6823.HK,ok,data sufficient,249,False
+ORAC,fail,no data returned,0,
+4188.T,ok,data sufficient,244,False
+PNDORA.CO,ok,data sufficient,249,False
+DENN,ok,data sufficient,236,False
+8697.T,ok,data sufficient,244,False
+MOWI.OL,ok,data sufficient,250,False
+EDEN,ok,data sufficient,251,False
+0656.HK,ok,data sufficient,249,False
+ENTG,ok,data sufficient,251,False
+PRY,fail,no data returned,0,
+ERIE,ok,data sufficient,251,False
+BNR,ok,data sufficient,251,False
+ITRK,fail,no data returned,0,
+GLPI,ok,data sufficient,251,False
+ALOT,ok,data sufficient,251,False
+WES,ok,data sufficient,251,False
+EMA,ok,data sufficient,251,False
+RS,ok,data sufficient,251,False
+OTEX,ok,data sufficient,251,False
+BARN,fail,no data returned,0,
+2269.T,ok,data sufficient,244,False
+TOU,fail,no data returned,0,
+9201.T,ok,data sufficient,244,False
+FRES,fail,no data returned,0,
+O2D.DE,fail,no data returned,0,
+ALLE,ok,data sufficient,251,False
+GJF.OL,ok,data sufficient,250,False
+NIBE,fail,no data returned,0,
+AMH,ok,data sufficient,251,False
+S63.SI,ok,data sufficient,254,False
+DOX,ok,data sufficient,251,False
+IVZ,ok,data sufficient,251,False
+COH.AX,ok,data sufficient,253,False
+FLEX,ok,data sufficient,251,False
+RGA,ok,data sufficient,251,False
+ADM,ok,data sufficient,251,False
+NCLH,ok,data sufficient,251,False
+RHC.AX,ok,data sufficient,253,False
+CG,ok,data sufficient,251,False
+LASE,ok,data sufficient,251,False
+2331.HK,ok,data sufficient,249,False
+OVV,ok,data sufficient,251,False
+SHL.AX,ok,data sufficient,253,False
+IPN,fail,no data returned,0,
+0836.HK,ok,data sufficient,249,False
+QGEN,ok,data sufficient,251,False
+SRT,fail,no data returned,0,
+ALV,ok,data sufficient,251,False
+ARMK,ok,data sufficient,251,False
+ETSY,ok,data sufficient,251,False
+FBIN,ok,data sufficient,251,False
+NBIX,ok,data sufficient,251,False
+HOT,fail,no data returned,0,
+LHA,fail,no data returned,0,
+DECK,ok,data sufficient,251,False
+ASX.AX,ok,data sufficient,253,False
+GRF.MC,ok,data sufficient,255,False
+CNA,ok,data sufficient,251,False
+CRL,ok,data sufficient,251,False
+XPO,ok,data sufficient,251,False
+1878.T,ok,data sufficient,244,False
+IAC,ok,data sufficient,251,False
+EWBC,ok,data sufficient,251,False
+OC,ok,data sufficient,251,False
+HII,ok,data sufficient,251,False
+XRO.AX,ok,data sufficient,253,False
+MNDI,fail,no data returned,0,
+JBL,ok,data sufficient,251,False
+BWA,ok,data sufficient,251,False
+0151.HK,ok,data sufficient,249,False
+NOV,ok,data sufficient,251,False
+5411.T,ok,data sufficient,244,False
+0322.HK,ok,data sufficient,249,False
+8795.T,ok,data sufficient,244,False
+ACM,ok,data sufficient,251,False
+PUM,fail,no data returned,0,
+GWRE,ok,data sufficient,251,False
+UHR,fail,no data returned,0,
+BRBY,fail,no data returned,0,
+MTN,ok,data sufficient,251,False
+FPH.AX,ok,data sufficient,253,False
+UU,fail,no data returned,0,
+AFX,fail,no data returned,0,
+BOL,fail,no data returned,0,
+UTHR,ok,data sufficient,251,False
+GNRC,ok,data sufficient,251,False
+LEA,ok,data sufficient,251,False
+OCDO,fail,no data returned,0,
+MRO,fail,no data returned,0,
+EME,ok,data sufficient,251,False
+8951.T,ok,data sufficient,244,False
+RRTL,fail,no data returned,0,
+GET,fail,no data returned,0,
+JLL,ok,data sufficient,251,False
+JAZZ,ok,data sufficient,251,False
+WDH,ok,data sufficient,251,False
+C38U.SI,ok,data sufficient,254,False
+FBK.MI,ok,data sufficient,252,False
+2328.HK,ok,data sufficient,249,False
+TKA,fail,no data returned,0,
+MORN,ok,data sufficient,251,False
+SMCI,ok,data sufficient,251,False
+WYNN,ok,data sufficient,251,False
+2018.HK,ok,data sufficient,249,False
+CPU.AX,ok,data sufficient,253,False
+SVT,fail,no data returned,0,
+BLDR,ok,data sufficient,251,False
+SAB.MC,ok,data sufficient,255,False
+RNR,ok,data sufficient,251,False
+G13.SI,ok,data sufficient,254,False
+RAA,ok,data sufficient,242,False
+KGC,ok,data sufficient,251,False
+0881.HK,ok,data sufficient,249,False
+IBKR,ok,data sufficient,251,False
+SEAU,fail,no data returned,0,
+INW,fail,no data returned,0,
+APAX,fail,no data returned,0,
+PSTG,ok,data sufficient,251,False
+9435.T,ok,data sufficient,244,False
+LAMR,ok,data sufficient,251,False
+COTY,ok,data sufficient,251,False
+OHI,ok,data sufficient,251,False
+RBA,ok,data sufficient,251,False
+AGNC,ok,data sufficient,251,False
+TEMN,fail,no data returned,0,
+MASI,ok,data sufficient,251,False
+ABDN,fail,no data returned,0,
+LECO,ok,data sufficient,251,False
+A17U.SI,ok,data sufficient,254,False
+ENX,fail,no data returned,0,
+2638.HK,ok,data sufficient,249,False
+NEM,ok,data sufficient,251,False
+CUBE,ok,data sufficient,251,False
+MANH,ok,data sufficient,251,False
+G1A,fail,no data returned,0,
+KGX,fail,no data returned,0,
+STRT,ok,data sufficient,251,False
+AKE,fail,no data returned,0,
+MELZ,fail,no data returned,0,
+JD,ok,data sufficient,251,False
+AIZ,ok,data sufficient,251,False
+W,ok,data sufficient,251,False
+STJ,fail,no data returned,0,
+S68.SI,ok,data sufficient,254,False
+1044.HK,ok,data sufficient,249,False
+BRKR,ok,data sufficient,251,False
+SAAB-B.ST,ok,data sufficient,249,False
+DCC,fail,no data returned,0,
+SPSN,fail,no data returned,0,
+OTSK,fail,no data returned,0,
+PCTY,ok,data sufficient,251,False
+ATR,ok,data sufficient,251,False
+UTDI,fail,no data returned,0,
+NSTX,fail,no data returned,0,
+RBI.VI,ok,data sufficient,253,False
+TEL2-B.ST,ok,data sufficient,249,False
+BEP,ok,data sufficient,251,False
+WU,ok,data sufficient,251,False
+LIFCO-B.ST,ok,data sufficient,249,False
+REND,fail,no data returned,0,
+O5G,fail,no data returned,0,
+INGR,ok,data sufficient,251,False
+HLE,fail,no data returned,0,
+CIEN,ok,data sufficient,251,False
+5019.T,ok,data sufficient,244,False
+RUSA,fail,no data returned,0,
+CZR,ok,data sufficient,251,False
+KOG,fail,no data returned,0,
+SNX,ok,data sufficient,251,False
+VOYA,ok,data sufficient,251,False
+0966.HK,ok,data sufficient,249,False
+NWSA,ok,data sufficient,251,False
+MNTR,ok,data sufficient,251,False
+LEG,ok,data sufficient,251,False
+IVN,fail,no data returned,0,
+G,ok,data sufficient,251,False
+JREI,fail,no data returned,0,
+BMED,ok,data sufficient,251,False
+ST,ok,data sufficient,251,False
+QAN.AX,ok,data sufficient,253,False
+WWD,ok,data sufficient,251,False
+0968.HK,ok,data sufficient,249,False
+AYI,ok,data sufficient,251,False
+ENT,fail,no data returned,0,
+AGCO,ok,data sufficient,251,False
+PROX,fail,no data returned,0,
+AUTO,fail,no data returned,0,
+ELI.BR,ok,data sufficient,255,False
+WEX,ok,data sufficient,251,False
+PFGC,ok,data sufficient,251,False
+WIX,ok,data sufficient,251,False
+AIA.NZ,ok,data sufficient,250,False
+OLED,ok,data sufficient,251,False
+IPGP,ok,data sufficient,251,False
+PPC,ok,data sufficient,251,False
+VCXX,fail,no data returned,0,
+AXTA,ok,data sufficient,251,False
+PEN,ok,data sufficient,251,False
+FIVE,ok,data sufficient,251,False
+OMU,fail,no data returned,0,
+KBHL.CO,ok,data sufficient,249,False
+0728.HK,ok,data sufficient,249,False
+NTRA,ok,data sufficient,251,False
+1211.HK,ok,data sufficient,249,False
+HTO,ok,data sufficient,251,False
+SOBI.ST,ok,data sufficient,249,False
+PAG,ok,data sufficient,251,False
+AT1,fail,no data returned,0,
+CYBR,ok,data sufficient,251,False
+DIA,ok,data sufficient,251,False
+REXR,ok,data sufficient,251,False
+EXEL,ok,data sufficient,251,False
+BALB,fail,no data returned,0,
+6724.T,ok,data sufficient,244,False
+WAL,ok,data sufficient,251,False
+BWXT,ok,data sufficient,251,False
+IONS,ok,data sufficient,251,False
+MISM,fail,no data returned,0,
+HAIH,fail,no data returned,0,
+AR,ok,data sufficient,251,False
+M,ok,data sufficient,251,False
+9697.T,ok,data sufficient,244,False
+TWE.AX,ok,data sufficient,253,False
+BRX,ok,data sufficient,251,False
+MPW,ok,data sufficient,251,False
+PHNX,fail,no data returned,0,
+GIL,ok,data sufficient,251,False
+BFAM,ok,data sufficient,251,False
+PHOT,fail,no data returned,0,
+MGRX,ok,data sufficient,251,False
+MPLX,ok,data sufficient,251,False
+CACC,ok,data sufficient,251,False
+BP,ok,data sufficient,251,False
+BFH,ok,data sufficient,251,False
+AMG,ok,data sufficient,251,False
+KRC,ok,data sufficient,251,False
+CHDN,ok,data sufficient,251,False
+SGI,ok,data sufficient,251,False
+INDT,fail,no data returned,0,
+FRA,ok,data sufficient,251,False
+ARX,fail,too few rows: 140 < 180,140,False
+TXRH,ok,data sufficient,251,False
+IMCD,fail,no data returned,0,
+RMV,fail,no data returned,0,
+DKS,ok,data sufficient,251,False
+CPRI,ok,data sufficient,251,False
+RL,ok,data sufficient,251,False
+STWD,ok,data sufficient,251,False
+TUI1,fail,no data returned,0,
+CLN,fail,no data returned,0,
+DAR,ok,data sufficient,251,False
+MKSI,ok,data sufficient,251,False
+7453.T,ok,data sufficient,244,False
+SLG,ok,data sufficient,251,False
+TTEK,ok,data sufficient,251,False
+HR,ok,data sufficient,251,False
+WCH,fail,no data returned,0,
+TFII,ok,data sufficient,251,False
+0868.HK,ok,data sufficient,249,False
+VAS,fail,no data returned,0,
+POST,ok,data sufficient,251,False
+TREX,ok,data sufficient,251,False
+FAF,ok,data sufficient,251,False
+NREM,fail,no data returned,0,
+G24,fail,no data returned,0,
+2282.HK,ok,data sufficient,249,False
+EVD,fail,no data returned,0,
+SFBI,ok,data sufficient,251,False
+SALM,ok,data sufficient,251,False
+BKW,fail,no data returned,0,
+PEGA,ok,data sufficient,251,False
+SGHX,fail,no data returned,0,
+HIK,fail,no data returned,0,
+RXL,ok,data sufficient,251,False
+BOKF,ok,data sufficient,251,False
+AVOL,fail,no data returned,0,
+AZJ.AX,ok,data sufficient,253,False
+3311.HK,ok,data sufficient,249,False
+6465.T,ok,data sufficient,244,False
+PII,ok,data sufficient,251,False
+AN,ok,data sufficient,251,False
+WMS,ok,data sufficient,251,False
+BSL.AX,ok,data sufficient,253,False
+BLD,ok,data sufficient,251,False
+FLG,ok,data sufficient,251,False
+ENG.MC,ok,data sufficient,255,False
+AQN,ok,data sufficient,251,False
+NPPR,fail,no data returned,0,
+SECU-B.ST,ok,data sufficient,249,False
+8572.T,ok,data sufficient,244,False
+PB,ok,data sufficient,251,False
+PRI,ok,data sufficient,251,False
+A2A,fail,no data returned,0,
+EZJ,ok,data sufficient,251,False
+OSR,fail,no data returned,0,
+CCL,ok,data sufficient,251,False
+GME,ok,data sufficient,251,False
+LUN,fail,no data returned,0,
+LAD,ok,data sufficient,251,False
+GPK,ok,data sufficient,251,False
+VPK,fail,no data returned,0,
+DEC,ok,data sufficient,251,False
+SEK.AX,ok,data sufficient,253,False
+MCJP,fail,no data returned,0,
+ALSN,ok,data sufficient,251,False
+ANDR.VI,ok,data sufficient,253,False
+FIX,ok,data sufficient,251,False
+KEY,ok,data sufficient,251,False
+MRLN,fail,no data returned,0,
+PSPN,fail,no data returned,0,
+RRC,ok,data sufficient,251,False
+SMG,ok,data sufficient,251,False
+FR,ok,data sufficient,251,False
+ICG,ok,data sufficient,251,False
+BESI,fail,no data returned,0,
+X,fail,no data returned,0,
+CAR,ok,data sufficient,251,False
+FIE,fail,no data returned,0,
+STW5,fail,no data returned,0,
+RBC,ok,data sufficient,251,False
+GLOB,ok,data sufficient,251,False
+9024.T,ok,data sufficient,244,False
+0392.HK,ok,data sufficient,249,False
+FLR,ok,data sufficient,251,False
+9684.T,ok,data sufficient,244,False
+EEFT,ok,data sufficient,251,False
+USSC,fail,no data returned,0,
+EXP,ok,data sufficient,251,False
+STN,ok,data sufficient,251,False
+PNFP,ok,data sufficient,251,False
+CAST,fail,no data returned,0,
+AMPX,ok,data sufficient,251,False
+OTE1,fail,no data returned,0,
+CHH,ok,data sufficient,251,False
+GETI-B.ST,ok,data sufficient,249,False
+HER,fail,no data returned,0,
+8439.T,ok,data sufficient,244,False
+LFUS,ok,data sufficient,251,False
+MAC,ok,data sufficient,251,False
+REI,ok,data sufficient,251,False
+3038.T,ok,data sufficient,244,False
+AXS,ok,data sufficient,251,False
+ALKS,ok,data sufficient,251,False
+7747.T,ok,data sufficient,244,False
+LSCC,ok,data sufficient,251,False
+SAIA,ok,data sufficient,251,False
+PAPO,fail,no data returned,0,
+PLNT,ok,data sufficient,251,False
+BC8,fail,no data returned,0,
+INSM,ok,data sufficient,251,False
+PAAS,ok,data sufficient,251,False
+KOBS,fail,no data returned,0,
+IIGH,fail,no data returned,0,
+TNL,ok,data sufficient,251,False
+3769.T,ok,data sufficient,244,False
+COLM,ok,data sufficient,251,False
+JRFI,fail,no data returned,0,
+KDEE,fail,no data returned,0,
+4751.T,ok,data sufficient,244,False
+BEAN,fail,no data returned,0,
+ALA,fail,no data returned,0,
+OMF,ok,data sufficient,251,False
+AC,fail,no data returned,0,
+EVN.AX,ok,data sufficient,253,False
+WCC,ok,data sufficient,251,False
+MAYI,fail,no data returned,0,
+HQY,ok,data sufficient,251,False
+FSV,ok,data sufficient,251,False
+RITM,ok,data sufficient,251,False
+LSTR,ok,data sufficient,251,False
+RH,ok,data sufficient,251,False
+SIH,fail,no data returned,0,
+EVR,ok,data sufficient,251,False
+ORP,fail,no data returned,0,
+SITH,fail,no data returned,0,
+LITE,ok,data sufficient,251,False
+KBR,ok,data sufficient,251,False
+HWDN,fail,no data returned,0,
+DSG,fail,no data returned,0,
+AAK.ST,ok,data sufficient,249,False
+OZK,ok,data sufficient,251,False
+ISS.CO,ok,data sufficient,249,False
+RUHO,fail,no data returned,0,
+MUSA,ok,data sufficient,251,False
+EFN,fail,no data returned,0,
+WTFC,ok,data sufficient,251,False
+AXFO,fail,no data returned,0,
+GMED,ok,data sufficient,251,False
+ORNB,fail,no data returned,0,
+HSX,fail,no data returned,0,
+FCC.MC,ok,data sufficient,255,False
+1U1,fail,no data returned,0,
+WDP.BR,ok,data sufficient,255,False
+SFM,ok,data sufficient,251,False
+DKSH,fail,no data returned,0,
+PLUG,ok,data sufficient,251,False
+2433.T,ok,data sufficient,244,False
+THG,ok,data sufficient,251,False
+EMMN,fail,no data returned,0,
+STAG,ok,data sufficient,251,False
+KINS,ok,data sufficient,251,False
+NXST,ok,data sufficient,251,False
+SSB,ok,data sufficient,251,False
+WSC,ok,data sufficient,251,False
+STR.VI,ok,data sufficient,253,False
+GLPJ,fail,no data returned,0,
+TIGO,ok,data sufficient,251,False
+SAIC,ok,data sufficient,251,False
+OPAP.AT,ok,data sufficient,248,False
+2670.T,ok,data sufficient,244,False
+CELH,ok,data sufficient,251,False
+UMCO,fail,no data returned,0,
+PMEX,fail,no data returned,0,
+FCGZ,fail,no data returned,0,
+BYD,ok,data sufficient,251,False
+MTRE,fail,no data returned,0,
+7550.T,ok,data sufficient,244,False
+MIN.AX,ok,data sufficient,253,False
+DWHR,fail,no data returned,0,
+CAR.AX,ok,data sufficient,253,False
+NPI,fail,no data returned,0,
+U96.SI,ok,data sufficient,254,False
+MTG,ok,data sufficient,251,False
+ESNT,ok,data sufficient,251,False
+AL,ok,data sufficient,251,False
+MPLT,fail,too few rows: 74 < 180,74,False
+BPE,fail,no data returned,0,
+MRPZ,fail,no data returned,0,
+MMS,ok,data sufficient,251,False
+HHH,ok,data sufficient,251,False
+TFSL,ok,data sufficient,251,False
+3349.T,ok,data sufficient,244,False
+TMHD,fail,no data returned,0,
+TRIC,fail,no data returned,0,
+FFIN,ok,data sufficient,251,False
+SDW,fail,no data returned,0,
+NDRA,ok,data sufficient,251,False
+OLLI,ok,data sufficient,251,False
+RHP,ok,data sufficient,251,False
+SSD,ok,data sufficient,251,False
+DLB,ok,data sufficient,251,False
+AMBU-B.CO,ok,data sufficient,249,False
+AKER,fail,no data returned,0,
+POR,ok,data sufficient,251,False
+DLG.MI,ok,data sufficient,252,False
+LAZ,ok,data sufficient,251,False
+FCN,ok,data sufficient,251,False
+HALO,ok,data sufficient,251,False
+YSHL,fail,no data returned,0,
+TFUD,fail,no data returned,0,
+WANO,fail,no data returned,0,
+NREH,fail,no data returned,0,
+MEHD,fail,no data returned,0,
+SLAB,ok,data sufficient,251,False
+SPIE,fail,no data returned,0,
+AMKR,ok,data sufficient,251,False
+RYN,ok,data sufficient,251,False
+SFSN,fail,no data returned,0,
+0683.HK,ok,data sufficient,249,False
+IP,ok,data sufficient,251,False
+SOSE,fail,no data returned,0,
+UTG,ok,data sufficient,251,False
+BEZ,fail,too few rows: 1 < 180,1,False
+VALMT.HE,ok,data sufficient,250,False
+WING,ok,data sufficient,251,False
+ESI,ok,data sufficient,251,False
+BOSS,fail,no data returned,0,
+2333.HK,ok,data sufficient,249,False
+ADC,ok,data sufficient,251,False
+SLGN,ok,data sufficient,251,False
+SPHL,ok,data sufficient,251,False
+MTSI,ok,data sufficient,251,False
+AWI,ok,data sufficient,251,False
+GTLS,ok,data sufficient,251,False
+ZWS,ok,data sufficient,251,False
+NIIW,fail,no data returned,0,
+AGI,ok,data sufficient,251,False
+ALXX,fail,no data returned,0,
+ALCH,fail,no data returned,0,
+BRSL,ok,data sufficient,251,False
+ELIS,ok,data sufficient,222,False
+MTDR,ok,data sufficient,251,False
+ORA,ok,data sufficient,251,False
+HIW,ok,data sufficient,251,False
+DRUG,ok,data sufficient,251,False
+WORX,ok,data sufficient,251,False
+UUIC,fail,no data returned,0,
+EPR,ok,data sufficient,251,False
+OGS,ok,data sufficient,251,False
+TNET,ok,data sufficient,251,False
+HOMB,ok,data sufficient,251,False
+LOPE,ok,data sufficient,251,False
+KOIH,fail,no data returned,0,
+ORJR,fail,no data returned,0,
+ENSG,ok,data sufficient,251,False
+GENS,fail,no data returned,0,
+ATMZ,fail,no data returned,0,
+MSM,ok,data sufficient,251,False
+HAIT,fail,no data returned,0,
+UNIP,fail,no data returned,0,
+BRE,fail,no data returned,0,
+RDN,ok,data sufficient,251,False
+FN,ok,data sufficient,251,False
+UFPI,ok,data sufficient,251,False
+HUAH,fail,no data returned,0,
+MSGS,ok,data sufficient,251,False
+MAPI,fail,no data returned,0,
+DNLX,fail,no data returned,0,
+BOSI,fail,no data returned,0,
+KAKA,fail,no data returned,0,
+PNN,fail,no data returned,0,
+YUEN,fail,no data returned,0,
+INVP,fail,no data returned,0,
+SHC,ok,data sufficient,251,False
+AGO,ok,data sufficient,251,False
+ACAD,ok,data sufficient,251,False
+CIGI,ok,data sufficient,251,False
+FTAI,ok,data sufficient,251,False
+CLS,ok,data sufficient,251,False
+SWEB,fail,no data returned,0,
+KITK,fail,no data returned,0,

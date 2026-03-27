@@ -1,0 +1,6 @@
+Original_Ticker,YFinance_Ticker,Company_Name,status,reason,rows,all_adjclose_nan
+BAS,BASF.SW,BASF SE,fail,no data returned,0.0,
+INDT,INDT,INDUTRADE AB,fail,no data returned,0.0,
+STW5,STW5,ENERCITY AG,fail,no data returned,0.0,
+PAPO,PAPO,CTF SERVICES LTD.,fail,no data returned,0.0,
+ORP,ORP,EMEIS SA,fail,no data returned,0.0,

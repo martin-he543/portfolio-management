@@ -1,0 +1,1229 @@
+TICKER,COMPANY_NAME,MARKET_CAP
+NVDA,NVIDIA,NVIDIANVDA
+AAPL,Apple,AppleAAPL
+GOOG,Alphabet (Google),Alphabet (Google)GOOG
+MSFT,Microsoft,MicrosoftMSFT
+AMZN,Amazon,AmazonAMZN
+TSM,TSMC,TSMCTSM
+META,Meta Platforms (Facebook),Meta Platforms (Facebook)META
+2222.SR,Saudi Aramco,Saudi Aramco2222.SR
+AVGO,Broadcom,BroadcomAVGO
+TSLA,Tesla,TeslaTSLA
+BRK-B,Berkshire Hathaway,Berkshire Hathaway BRK-B
+WMT,Walmart,WalmartWMT
+LLY,Eli Lilly,Eli LillyLLY
+005930.KS,Samsung,Samsung005930.KS
+JPM,JPMorgan Chase,JPMorgan ChaseJPM
+XOM,Exxon Mobil,Exxon MobilXOM
+V,Visa,VisaV
+N/A,N/A,N/A
+TCEHY,Tencent,TencentTCEHY
+JNJ,Johnson & Johnson,Johnson & JohnsonJNJ
+ASML,ASML,ASMLASML
+MU,Micron Technology,Micron TechnologyMU
+MA,Mastercard,MastercardMA
+000660.KS,SK Hynix,SK Hynix000660.KS
+COST,Costco,CostcoCOST
+ORCL,Oracle,OracleORCL
+ABBV,AbbVie,AbbVieABBV
+BAC,Bank of America,Bank of America BAC
+HD,Home Depot,Home DepotHD
+ROG.SW,Roche,RocheROG.SW
+PG,Procter & Gamble,Procter & GamblePG
+BABA,Alibaba,AlibabaBABA
+CVX,Chevron,ChevronCVX
+1398.HK,ICBC,ICBC1398.HK
+GE,General Electric,General ElectricGE
+CAT,Caterpillar,CaterpillarCAT
+KO,Coca-Cola,Coca-ColaKO
+NFLX,Netflix,NetflixNFLX
+601288.SS,Agricultural Bank of China,Agricultural Bank of China601288.SS
+601939.SS,China Construction Bank,China Construction Bank601939.SS
+AMD,AMD,AMDAMD
+MC.PA,LVMH,LVMHMC.PA
+PLTR,Palantir,PalantirPLTR
+AZN,AstraZeneca,AstraZenecaAZN
+NVS,Novartis,NovartisNVS
+CSCO,Cisco,CiscoCSCO
+TM,Toyota,ToyotaTM
+LRCX,Lam Research,Lam ResearchLRCX
+MRK,Merck,MerckMRK
+HSBC,HSBC,HSBCHSBC
+0857.HK,PetroChina,PetroChina0857.HK
+AMAT,Applied Materials,Applied MaterialsAMAT
+PM,Philip Morris International,Philip Morris InternationalPM
+GS,Goldman Sachs,Goldman SachsGS
+MS,Morgan Stanley,Morgan StanleyMS
+WFC,Wells Fargo,Wells FargoWFC
+RTX,RTX,RTXRTX
+600519.SS,Kweichow Moutai,Kweichow Moutai600519.SS
+NESN.SW,Nestlé,NestléNESN.SW
+UNH,UnitedHealth,UnitedHealthUNH
+RMS.PA,Hermès,HermèsRMS.PA
+OR.PA,L'Oréal,L'OréalOR.PA
+601988.SS,Bank of China,Bank of China601988.SS
+300750.SZ,CATL,CATL300750.SZ
+RY,Royal Bank Of Canada,Royal Bank Of CanadaRY
+TMUS,T-Mobile US,T-Mobile USTMUS
+IBM,IBM,IBMIBM
+IHC.AE,International Holding Company,International Holding CompanyIHC.AE
+AXP,American Express,American ExpressAXP
+SAP,SAP,SAPSAP
+MCD,McDonald,McDonaldMCD
+LIN,Linde,LindeLIN
+PRX.AS,Prosus,ProsusPRX.AS
+SIE.DE,Siemens,SiemensSIE.DE
+PEP,Pepsico,PepsicoPEP
+GEV,GE Vernova,GE VernovaGEV
+N/A,N/A,N/A
+SHEL,Shell,ShellSHEL
+INTC,Intel,IntelINTC
+0941.HK,China Mobile,China Mobile0941.HK
+MUFG,Mitsubishi UFJ Financial,Mitsubishi UFJ FinancialMUFG
+CBA.AX,Commonwealth Bank,Commonwealth BankCBA.AX
+ITX.MC,Inditex,InditexITX.MC
+RELIANCE.NS,Reliance Industries,Reliance IndustriesRELIANCE.NS
+NVO,Novo Nordisk,Novo NordiskNVO
+VZ,Verizon,VerizonVZ
+C,Citigroup,CitigroupC
+AMGN,Amgen,AmgenAMGN
+TXN,Texas Instruments,Texas InstrumentsTXN
+T,AT&T,AT&TT
+BHP,BHP Group,BHP GroupBHP
+KLAC,KLA,KLAKLAC
+ABT,Abbott Laboratories,Abbott LaboratoriesABT
+601628.SS,China Life Insurance,China Life Insurance601628.SS
+RIO,Rio Tinto,Rio TintoRIO
+NEE,Nextera Energy,Nextera EnergyNEE
+TMO,Thermo Fisher Scientific,Thermo Fisher ScientificTMO
+DTE.DE,Deutsche Telekom,Deutsche TelekomDTE.DE
+SAN,Santander,SantanderSAN
+GILD,Gilead Sciences,Gilead SciencesGILD
+DIS,Walt Disney,Walt DisneyDIS
+APH,Amphenol,AmphenolAPH
+BA,Boeing,BoeingBA
+DE,Deere & Company (John Deere),Deere & Company (John Deere)DE
+ISRG,Intuitive Surgical,Intuitive SurgicalISRG
+AIR.PA,Airbus,AirbusAIR.PA
+CRM,Salesforce,SalesforceCRM
+TJX,TJX Companies,TJX CompaniesTJX
+ADI,Analog Devices,Analog DevicesADI
+SU.PA,Schneider Electric,Schneider ElectricSU.PA
+ALV.DE,Allianz SE,Allianz SEALV.DE
+601318.SS,Ping An Insurance,Ping An Insurance601318.SS
+SCHW,Charles Schwab,Charles SchwabSCHW
+SAF.PA,Safran,SafranSAF.PA
+HDB,HDFC Bank,HDFC BankHDB
+BLK,BlackRock,BlackRockBLK
+ANET,Arista Networks,Arista NetworksANET
+TTE,TotalEnergies,TotalEnergiesTTE
+ENR.F,Siemens Energy,Siemens EnergyENR.F
+N/A,N/A,N/A
+SCCO,Southern Copper,Southern CopperSCCO
+ABBN.SW,ABB,ABBABBN.SW
+SHOP,Shopify,ShopifySHOP
+HON,Honeywell,HoneywellHON
+TD,Toronto Dominion Bank,Toronto Dominion BankTD
+0883.HK,CNOOC,CNOOC0883.HK
+UL,Unilever,UnileverUL
+9984.T,SoftBank,SoftBank9984.T
+3968.HK,CM Bank,CM Bank3968.HK
+UNP,Union Pacific Corporation,Union Pacific CorporationUNP
+601138.SS,Foxconn Industrial Internet,"Foxconn Industrial Internet
+601138.SS"
+IBE.MC,Iberdrola,IberdrolaIBE.MC
+LOW,Lowe's Companies,Lowe's CompaniesLOW
+UBER,Uber,UberUBER
+QCOM,QUALCOMM,QUALCOMMQCOM
+BUD,Anheuser-Busch Inbev,Anheuser-Busch InbevBUD
+LMT,Lockheed Martin,Lockheed MartinLMT
+PFE,Pfizer,PfizerPFE
+RR.L,Rolls-Royce Holdings,Rolls-Royce HoldingsRR.L
+BX,Blackstone Group,Blackstone GroupBX
+PDD,PDD Holdings (Pinduoduo),PDD Holdings (Pinduoduo)PDD
+SMFG,Sumitomo Mitsui Financial Group,Sumitomo Mitsui Financial GroupSMFG
+DHR,Danaher,DanaherDHR
+SYK,Stryker Corporation,Stryker CorporationSYK
+601899.SS,Zijin Mining,Zijin Mining601899.SS
+ETN,Eaton,EatonETN
+WELL,Welltower,"Welltower
+WELL"
+6501.T,Hitachi,Hitachi6501.T
+APP,AppLovin,AppLovinAPP
+COP,ConocoPhillips,ConocoPhillipsCOP
+BTI,British American Tobacco,British American TobaccoBTI
+BBVA,Banco Bilbao Vizcaya Argentaria,Banco Bilbao Vizcaya ArgentariaBBVA
+UBS,UBS,UBSUBS
+NEM,Newmont,NewmontNEM
+ACN,Accenture,AccentureACN
+ARM,Arm Holdings,Arm HoldingsARM
+BHARTIARTL.NS,Bharti Airtel,"Bharti Airtel
+BHARTIARTL.NS"
+9983.T,Fast Retailing,Fast Retailing9983.T
+COF,Capital One,Capital OneCOF
+BKNG,Booking Holdings (Booking.com),Booking Holdings (Booking.com)BKNG
+PLD,Prologis,PrologisPLD
+SONY,Sony,SonySONY
+CB,Chubb,ChubbCB
+UCG.MI,UniCredit,UniCreditUCG.MI
+EL.PA,EssilorLuxottica,EssilorLuxotticaEL.PA
+8035.T,Tokyo Electron,Tokyo Electron8035.T
+D05.SI,DBS Group,DBS GroupD05.SI
+PH,Parker-Hannifin,"Parker-Hannifin
+PH"
+IBKR,Interactive Brokers,"Interactive Brokers
+IBKR"
+SPGI,S&P Global,S&P GlobalSPGI
+XIACF,Xiaomi,XiaomiXIACF
+BNP.PA,BNP Paribas,BNP ParibasBNP.PA
+INVE-B.ST,Investor AB,Investor ABINVE-B.ST
+MDT,Medtronic,MedtronicMDT
+SBIN.NS,State Bank of India,"State Bank of India
+SBIN.NS"
+BMY,Bristol-Myers Squibb,Bristol-Myers SquibbBMY
+CFR.SW,Compagnie Financière Richemont,Compagnie Financière RichemontCFR.SW
+002594.SZ,BYD,BYD002594.SZ
+N/A,N/A,N/A
+VRTX,Vertex Pharmaceuticals,Vertex PharmaceuticalsVRTX
+ISP.MI,Intesa Sanpaolo,Intesa SanpaoloISP.MI
+PANW,Palo Alto Networks,"Palo Alto Networks
+PANW"
+GLW,Corning,CorningGLW
+PGR,Progressive,ProgressivePGR
+AI.PA,Air Liquide,Air LiquideAI.PA
+GSK,GSK plc,GSK plcGSK
+6857.T,Advantest,"Advantest
+6857.T"
+601088.SS,China Shenhua Energy,China Shenhua Energy601088.SS
+HCA,HCA Healthcare,HCA HealthcareHCA
+8058.T,Mitsubishi Corporation,Mitsubishi Corporation8058.T
+MCK,McKesson,McKessonMCK
+MFG,Mizuho Financial Group,"Mizuho Financial Group
+MFG"
+AEM,Agnico Eagle Mines,Agnico Eagle MinesAEM
+CMCSA,Comcast,ComcastCMCSA
+SNY,Sanofi,SanofiSNY
+MO,Altria Group,Altria GroupMO
+IBN,ICICI Bank,ICICI BankIBN
+ENB,Enbridge,EnbridgeENB
+CDI.PA,Dior,DiorCDI.PA
+600028.SS,Sinopec,Sinopec600028.SS
+SBUX,Starbucks,StarbucksSBUX
+CME,CME Group,CME GroupCME
+BSX,Boston Scientific,Boston ScientificBSX
+1299.HK,AIA,AIA1299.HK
+NOW,ServiceNow,ServiceNowNOW
+1120.SR,Al Rajhi Bank,Al Rajhi Bank1120.SR
+ADBE,Adobe,AdobeADBE
+7011.T,Mitsubishi Heavy Industries,Mitsubishi Heavy Industries7011.T
+ENEL.MI,Enel,EnelENEL.MI
+TCS.NS,Tata Consultancy Services,Tata Consultancy ServicesTCS.NS
+CEG,Constellation Energy,Constellation EnergyCEG
+INTU,Intuit,IntuitINTU
+ZURN.SW,Zurich Insurance Group,Zurich Insurance GroupZURN.SW
+4519.T,Chugai Pharmaceutical,Chugai Pharmaceutical4519.T
+BMO,Bank of Montreal,"Bank of Montreal
+BMO"
+ITUB,Itaú Unibanco,"Itaú Unibanco
+ITUB"
+NAB.AX,National Australia Bank,National Australia BankNAB.AX
+2308.TW,Delta Electronics,Delta Electronics2308.TW
+HWM,Howmet Aerospace,"Howmet Aerospace
+HWM"
+SO,Southern Company,Southern CompanySO
+TT,Trane Technologies,"Trane Technologies
+TT"
+N/A,N/A,N/A
+BN,Brookfield Corporation,Brookfield CorporationBN
+NOC,Northrop Grumman,Northrop GrummanNOC
+WBC.AX,Westpac Banking,Westpac BankingWBC.AX
+PBR,Petrobras,PetrobrasPBR
+BPAC3.SA,BTG Pactual,BTG PactualBPAC3.SA
+MELI,MercadoLibre,MercadoLibreMELI
+8031.T,Mitsui Bussan,"Mitsui Bussan
+8031.T"
+SPOT,Spotify,SpotifySPOT
+2317.TW,Foxconn (Hon Hai Precision Industry),Foxconn (Hon Hai Precision Industry)2317.TW
+UPS,United Parcel Service,United Parcel ServiceUPS
+8001.T,Itōchū Shōji,Itōchū Shōji8001.T
+DUK,Duke Energy,Duke EnergyDUK
+CS.PA,AXA,AXACS.PA
+CRWD,CrowdStrike,CrowdStrikeCRWD
+BP,BP,BPBP
+WDC,Western Digital,Western DigitalWDC
+CVS,CVS Health,CVS HealthCVS
+NKE,Nike,NikeNKE
+BNS,Scotiabank,ScotiabankBNS
+6861.T,Keyence,Keyence6861.T
+SNDK,Sandisk,SandiskSNDK
+GD,General Dynamics,General DynamicsGD
+PNC,PNC Financial Services,PNC Financial ServicesPNC
+RHM.F,Rheinmetall,"Rheinmetall
+RHM.F"
+2454.TW,MediaTek,MediaTek2454.TW
+DELTA.BK,Delta Electronics (Thailand),Delta Electronics (Thailand)DELTA.BK
+KKR,KKR & Co.,KKR & Co.KKR
+GMBXF,Grupo México,"Grupo México
+GMBXF"
+VRT,Vertiv Holdings,"Vertiv Holdings
+VRT"
+WM,Waste Management,Waste ManagementWM
+CM,CIBC (Canadian Imperial Bank of Commerce),CIBC (Canadian Imperial Bank of Commerce)CM
+FCX,Freeport-McMoRan,Freeport-McMoRanFCX
+MAR,Marriott International,Marriott InternationalMAR
+600900.SS,China Yangtze Power,"China Yangtze Power
+600900.SS"
+FDX,FedEx,FedExFDX
+DG.PA,Vinci,VinciDG.PA
+005380.KS,Hyundai,Hyundai005380.KS
+ATCO-B.ST,Atlas Copco,"Atlas Copco
+ATCO-B.ST"
+USB,U.S. Bancorp,U.S. BancorpUSB
+EQIX,Equinix,EquinixEQIX
+CABK.MC,CaixaBank,CaixaBankCABK.MC
+SHW,Sherwin-Williams,Sherwin-WilliamsSHW
+MMC,Marsh & McLennan Companies,Marsh & McLennan CompaniesMMC
+NGG,National Grid,National GridNGG
+STX,Seagate Technology,Seagate TechnologySTX
+BCS,Barclays,BarclaysBCS
+WMB,Williams Companies,"Williams Companies
+WMB"
+TAQA.AE,TAQA,TAQATAQA.AE
+CNQ,Canadian Natural Resources,Canadian Natural ResourcesCNQ
+601658.SS,Postal Savings Bank of China,"Postal Savings Bank of China
+601658.SS"
+SBER.ME,Sberbank,SberbankSBER.ME
+JCI,Johnson Controls,"Johnson Controls
+JCI"
+MMM,3M,3MMMM
+ICE,Intercontinental Exchange,Intercontinental ExchangeICE
+AMT,American Tower,American TowerAMT
+ING,ING,"ING
+ING"
+000333.SZ,Midea,Midea000333.SZ
+ADP,Automatic Data Processing,Automatic Data ProcessingADP
+N/A,N/A,N/A
+ECL,Ecolab,EcolabECL
+ANZ.AX,ANZ Bank,ANZ BankANZ.AX
+RCL,Royal Caribbean Group,Royal Caribbean GroupRCL
+300308.SZ,Zhongji Innolight,Zhongji Innolight300308.SZ
+BA.L,BAE Systems,"BAE Systems
+BA.L"
+601328.SS,Bank of Communications,Bank of Communications601328.SS
+ITW,Illinois Tool Works,Illinois Tool Works ITW
+NU,Nu Holdings,Nu HoldingsNU
+LYG,Lloyds Banking Group,"Lloyds Banking Group
+LYG"
+SNPS,Synopsys,SynopsysSNPS
+MUV2.DE,Munich RE (Münchener Rück),Munich RE (Münchener Rück)MUV2.DE
+0981.HK,SMIC,SMIC0981.HK
+EMR,Emerson,EmersonEMR
+CRH,Cement Roadstone Holding,"Cement Roadstone Holding
+CRH"
+REGN,Regeneron Pharmaceuticals,Regeneron PharmaceuticalsREGN
+BK,BNY Mellon (Bank of New York Mellon),BNY Mellon (Bank of New York Mellon)BK
+PWR,Quanta Services,"Quanta Services
+PWR"
+CMI,Cummins,"Cummins
+CMI"
+DELL,Dell,DellDELL
+MNST,Monster Beverage,Monster BeverageMNST
+BAM,Brookfield Asset Management,Brookfield Asset ManagementBAM
+CDNS,Cadence Design Systems,Cadence Design SystemsCDNS
+CTAS,Cintas,CintasCTAS
+B,Barrick Gold,Barrick GoldB
+MCO,Moody's,Moody'sMCO
+GLCNF,Glencore,GlencoreGLCNF
+9432.T,NTT (Nippon Telegraph & Telephone),"NTT (Nippon Telegraph & Telephone)
+
+9432.T"
+ORLY,O'Reilly Automotive,O'Reilly AutomotiveORLY
+VOLV-A.ST,Volvo Group,Volvo GroupVOLV-A.ST
+EPD,Enterprise Products,Enterprise ProductsEPD
+CSX,CSX Corporation,CSX CorporationCSX
+8766.T,Tokio Marine,Tokio Marine8766.T
+6503.T,Mitsubishi Electric,Mitsubishi Electric6503.T
+MSI,Motorola Solutions,"Motorola Solutions
+MSI"
+O39.SI,OCBC Bank,OCBC BankO39.SI
+CL,Colgate-Palmolive,Colgate-PalmoliveCL
+ABNB,Airbnb,AirbnbABNB
+CP,CPKC (Canadian Pacific Kansas City),CPKC (Canadian Pacific Kansas City)CP
+NTES,NetEase,NetEaseNTES
+SPG,Simon Property Group,Simon Property GroupSPG
+SLB,SLB (Schlumberger),SLB (Schlumberger)SLB
+GM,General Motors,General MotorsGM
+N/A,N/A,N/A
+DASH,DoorDash,DoorDashDASH
+MDLZ,Mondelez International,Mondelez InternationalMDLZ
+0728.HK,China Telecom,China Telecom0728.HK
+ELV,Elevance Health,Elevance HealthELV
+TDG,TransDigm Group,TransDigm GroupTDG
+ENGI.PA,ENGIE,ENGIEENGI.PA
+CI,The Cigna Group,The Cigna GroupCI
+HLT,Hilton Worldwide,Hilton WorldwideHLT
+1211.SR,Ma'aden,Ma'aden1211.SR
+CVNA,Carvana,CarvanaCVNA
+KMI,Kinder Morgan,Kinder MorganKMI
+ADNOCGAS.AE,ADNOC Gas,ADNOC GasADNOCGAS.AE
+3993.HK,CMOC,CMOC3993.HK
+AMX,America Movil,America MovilAMX
+EQNR,Equinor,EquinorEQNR
+VALE,Vale,ValeVALE
+WBD,Warner Bros. Discovery,Warner Bros. DiscoveryWBD
+NSC,Norfolk Southern,Norfolk SouthernNSC
+BAJFINANCE.NS,Bajaj Finance,Bajaj FinanceBAJFINANCE.NS
+COR,Cencora,CencoraCOR
+7182.T,Japan Post Bank,"Japan Post Bank
+7182.T"
+DB,Deutsche Bank,Deutsche BankDB
+AEP,American Electric Power,American Electric PowerAEP
+AON,Aon,AonAON
+4063.T,Shin-Etsu Chemical,Shin-Etsu Chemical4063.T
+APO,Apollo Global Management,"Apollo Global Management
+APO"
+IFX.DE,Infineon,InfineonIFX.DE
+TEL,TE Connectivity,"TE Connectivity
+TEL"
+HOOD,Robinhood,RobinhoodHOOD
+RSG,Republic Services,"Republic Services
+RSG"
+688256.SS,Cambricon Technologies,Cambricon Technologies688256.SS
+WPM,Wheaton Precious Metals,Wheaton Precious MetalsWPM
+SE,Sea Limited,Sea LimitedSE
+TRV,The Travelers Companies,The Travelers CompaniesTRV
+DHL.DE,DHL Group (Deutsche Post),DHL Group (Deutsche Post)DHL.DE
+9633.HK,Nongfu Spring,"Nongfu Spring
+9633.HK"
+CNI,Canadian National Railway,Canadian National RailwayCNI
+WES.AX,Wesfarmers,"Wesfarmers
+WES.AX"
+PCAR,Paccar,PaccarPCAR
+2914.T,Japan Tobacco,Japan Tobacco2914.T
+SU,Suncor Energy,"Suncor Energy
+SU"
+MRVL,Marvell Technology,Marvell TechnologyMRVL
+NDA-FI.HE,Nordea Bank,Nordea BankNDA-FI.HE
+EOG,EOG Resources,EOG ResourcesEOG
+BDX,Becton Dickinson,Becton DickinsonBDX
+NWG,NatWest Group,NatWest GroupNWG
+TFC,Truist Financial Corporation,Truist Financial CorporationTFC
+LHX,L3Harris Technologies,L3Harris TechnologiesLHX
+LT.NS,Larsen & Toubro,"Larsen & Toubro
+
+LT.NS"
+1180.SR,The Saudi National Bank,The Saudi National Bank1180.SR
+ACA.PA,Crédit Agricole,Crédit AgricoleACA.PA
+0388.HK,Hong Kong Exchanges & Clearing,Hong Kong Exchanges & Clearing0388.HK
+MRK.DE,Merck KGaA,Merck KGaAMRK.DE
+Z74.SI,Singtel,SingtelZ74.SI
+ROST,Ross Stores,Ross StoresROST
+GLE.PA,Société Générale,"Société Générale
+GLE.PA"
+ET,Energy Transfer LP,"Energy Transfer LP
+ET"
+E,ENI,ENIE
+N/A,N/A,N/A
+RACE,Ferrari,FerrariRACE
+TRP,TC Energy,"TC Energy
+TRP"
+BMW.DE,BMW,BMWBMW.DE
+373220.KS,LG Energy Solution,LG Energy Solution373220.KS
+7974.T,Nintendo,"Nintendo
+7974.T"
+9433.T,KDDI,KDDI9433.T
+HO.PA,Thales,ThalesHO.PA
+G.MI,Generali,GeneraliG.MI
+3690.HK,Meituan,Meituan3690.HK
+PSX,Phillips 66,Phillips 66PSX
+DSV.VI,DSV,DSVDSV.VI
+APD,Air Products and Chemicals,Air Products and ChemicalsAPD
+UCB.VI,UCB,UCBUCB.VI
+VLO,Valero Energy,Valero EnergyVLO
+AZO,AutoZone,AutoZoneAZO
+NET,Cloudflare,CloudflareNET
+EMIRATESNBD.AE,Emirates NBD Bank PJSC,Emirates NBD Bank PJSCEMIRATESNBD.AE
+MBG.DE,Mercedes-Benz,Mercedes-BenzMBG.DE
+MFC,Manulife Financial,Manulife FinancialMFC
+VOW3.DE,Volkswagen,VolkswagenVOW3.DE
+BKR,Baker Hughes,"Baker Hughes
+BKR"
+DLR,Digital Realty,Digital RealtyDLR
+FTNT,Fortinet,FortinetFTNT
+SRE,Sempra,SempraSRE
+LICI.NS,Life Insurance Corporation of India (LIC),Life Insurance Corporation of India (LIC)LICI.NS
+O,Realty Income,Realty IncomeO
+8002.T,Marubeni,"Marubeni
+8002.T"
+KBCSF,KBC,KBCKBCSF
+FAB.AE,First Abu Dhabi Bank,First Abu Dhabi BankFAB.AE
+IMO,Imperial Oil,"Imperial Oil
+IMO"
+7741.T,Hoya,Hoya7741.T
+MQG.AX,Macquarie Group Limited,Macquarie Group LimitedMQG.AX
+HINDUNILVR.NS,Hindustan Unilever,"Hindustan Unilever
+HINDUNILVR.NS"
+AFL,Aflac,AflacAFL
+601601.SS,China Pacific Insurance,China Pacific Insurance601601.SS
+000858.SZ,Wuliangye Yibin,Wuliangye Yibin000858.SZ
+INFY,Infosys,InfosysINFY
+600030.SS,CITIC Securities,"CITIC Securities
+600030.SS"
+2388.HK,Bank of China (Hong Kong),Bank of China (Hong Kong)2388.HK
+MPLX,MPLX,MPLXMPLX
+MPC,Marathon Petroleum,Marathon PetroleumMPC
+601998.SS,CITIC Bank,CITIC Bank601998.SS
+N/A,N/A,N/A
+SNOW,Snowflake,SnowflakeSNOW
+TAK,Takeda Pharmaceutical,Takeda PharmaceuticalTAK
+WMMVF,Walmex,WalmexWMMVF
+MPWR,Monolithic Power Systems,Monolithic Power SystemsMPWR
+NXPI,NXP Semiconductors,NXP SemiconductorsNXPI
+VST,Vistra,VistraVST
+L.TO,Loblaw Companies,Loblaw CompaniesL.TO
+URI,United Rentals,"United Rentals
+URI"
+AU,AngloGold Ashanti,"AngloGold Ashanti
+AU"
+ATD.TO,Alimentation Couche-Tard,"Alimentation Couche-Tard
+ATD.TO"
+EOAN.DE,E.ON,E.ONEOAN.DE
+7010.SR,Saudi Telecom Company,Saudi Telecom Company7010.SR
+RELX,RELX,RELXRELX
+601319.SS,The People's Insurance Company (PICC),The People's Insurance Company (PICC)601319.SS
+ZTS,Zoetis,ZoetisZTS
+6098.T,Recruit,Recruit6098.T
+601166.SS,Industrial Bank,"Industrial Bank
+601166.SS"
+J36.SI,Jardine Matheson,Jardine MathesonJ36.SI
+D,Dominion Energy,Dominion EnergyD
+600276.SS,Jiangsu Hengrui Medicine,"Jiangsu Hengrui Medicine
+600276.SS"
+F,Ford,FordF
+RKT.L,Reckitt Benckiser,"Reckitt Benckiser
+RKT.L"
+DEO,Diageo,DiageoDEO
+SHL.DE,Siemens Healthineers,Siemens HealthineersSHL.DE
+AJG,Arthur J. Gallagher & Co.,"Arthur J. Gallagher & Co.
+AJG"
+ORA.PA,Orange,OrangeORA.PA
+BN.PA,Danone,DanoneBN.PA
+207940.KS,Samsung Biologics,"Samsung Biologics
+207940.KS"
+OKE,Oneok,OneokOKE
+STAN.L,Standard Chartered,Standard CharteredSTAN.L
+ROSN.ME,Rosneft,RosneftROSN.ME
+ALL,Allstate,AllstateALL
+AME,Ametek,AmetekAME
+GWW,W. W. Grainger,"W. W. Grainger
+GWW"
+LSEG.L,London Stock Exchange,London Stock ExchangeLSEG.L
+BSBR,Banco Santander Brasil,Banco Santander BrasilBSBR
+CARR,Carrier Global,Carrier GlobalCARR
+002475.SZ,Luxshare Precision,"Luxshare Precision
+002475.SZ"
+PSA,Public Storage,Public StoragePSA
+ANTO.L,Antofagasta,AntofagastaANTO.L
+FAST,Fastenal,FastenalFAST
+TGT,Target,TargetTGT
+CCJ,Cameco,"Cameco
+CCJ"
+CAH,Cardinal Health,Cardinal HealthCAH
+402340.KS,SK Square,SK Square402340.KS
+SGO.PA,Compagnie de Saint-Gobain,Compagnie de Saint-GobainSGO.PA
+CSL.AX,CSL,CSLCSL.AX
+300502.SZ,Eoptolink Technology,Eoptolink Technology300502.SZ
+BBCA.JK,Bank Central Asia,"Bank Central Asia
+BBCA.JK"
+SAND.ST,Sandvik,SandvikSAND.ST
+HOLN.SW,Holcim Group,Holcim GroupHOLN.SW
+ASX,ASE Group,"ASE Group
+ASX"
+ARGX,Argenx,"Argenx
+ARGX"
+MET,MetLife,MetLifeMET
+AAL.L,Anglo American,Anglo AmericanAAL.L
+FER.MC,Ferrovial,FerrovialFER.MC
+MARUTI.NS,Maruti Suzuki India,"Maruti Suzuki India
+MARUTI.NS"
+6146.T,Disco Corp.,Disco Corp.6146.T
+N/A,N/A,N/A
+TER,Teradyne,TeradyneTER
+FIX,Comfort Systems USA,Comfort Systems USAFIX
+CTVA,Corteva,"Corteva
+CTVA"
+BAS.DE,BASF,BASFBAS.DE
+NA.TO,National Bank of Canada,"National Bank of Canada
+NA.TO"
+FERG,Ferguson Enterprises,Ferguson EnterprisesFERG
+300059.SZ,East Money Information,East Money Information300059.SZ
+OXY,Occidental Petroleum,Occidental PetroleumOXY
+HEIA.AS,Heineken,HeinekenHEIA.AS
+002371.SZ,NAURA Technology Group,NAURA Technology Group002371.SZ
+IDXX,IDEXX Laboratories,IDEXX LaboratoriesIDXX
+CPG.L,Compass Group,Compass GroupCPG.L
+RKT,Rocket Companies,"Rocket Companies
+RKT"
+U11.SI,UOB,UOBU11.SI
+BAYN.DE,Bayer,BayerBAYN.DE
+FANG,Diamondback Energy,"Diamondback Energy
+FANG"
+FNV,Franco-Nevada,Franco-NevadaFNV
+0016.HK,Sun Hung Kai Properties,"Sun Hung Kai Properties
+0016.HK"
+HLN,Haleon,HaleonHLN
+EA,Electronic Arts,Electronic ArtsEA
+601211.SS,Guotai Junan Securities,Guotai Junan Securities601211.SS
+MT,ArcelorMittal,ArcelorMittalMT
+TRGP,Targa Resources,"Targa Resources
+TRGP"
+LNG,Cheniere Energy,"Cheniere Energy
+LNG"
+EAND.AE,Emirates Telecom (Etisalat Group),Emirates Telecom (Etisalat Group)EAND.AE
+CMG,Chipotle Mexican Grill,Chipotle Mexican GrillCMG
+8053.T,Sumitomo,Sumitomo8053.T
+5802.T,Sumitomo Denki Kōgyō,"Sumitomo Denki Kōgyō
+5802.T"
+SREN.SW,Swiss Re,Swiss ReSREN.SW
+HEI,HEICO,HEICOHEI
+EXC,Exelon Corporation,Exelon CorporationEXC
+QNBK.QA,QNB (Qatar National Bank),QNB (Qatar National Bank)QNBK.QA
+GFI,Gold Fields,"Gold Fields
+GFI"
+LONN.SW,Lonza,LonzaLONN.SW
+EBO.F,Erste Group Bank,Erste Group BankEBO.F
+2359.HK,WuXi AppTec,"WuXi AppTec
+2359.HK"
+ADSK,Autodesk,AutodeskADSK
+FITB,Fifth Third Bank,"Fifth Third Bank
+FITB"
+XEL,Xcel Energy,Xcel EnergyXEL
+ABEV,Ambev,AmbevABEV
+GRMN,Garmin,GarminGRMN
+DHI,D. R. Horton,"D. R. Horton
+DHI"
+N/A,N/A,N/A
+AENA.MC,Aena,AenaAENA.MC
+600000.SS,Shanghai Pudong Development Bank,"Shanghai Pudong Development Bank
+600000.SS"
+LITE,Lumentum,LumentumLITE
+DB1.DE,Deutsche Börse,Deutsche BörseDB1.DE
+LR.PA,Legrand,LegrandLR.PA
+CCEP,Coca-Cola European Partners,"Coca-Cola European Partners
+CCEP"
+CIEN,Ciena,CienaCIEN
+BIDU,Baidu,BaiduBIDU
+GALD.SW,Galderma Group,Galderma GroupGALD.SW
+NVTK.ME,Novatek,NovatekNVTK.ME
+ETR,Entergy,EntergyETR
+SCMN.SW,Swisscom,SwisscomSCMN.SW
+ASSA-B.ST,Assa Abloy,"Assa Abloy
+ASSA-B.ST"
+2328.HK,PICC Property and Casualty Company Limited,PICC Property and Casualty Company Limited2328.HK
+EW,Edwards Lifesciences,Edwards LifesciencesEW
+AXISBANK.BO,Axis Bank,Axis BankAXISBANK.BO
+LKOH.ME,Lukoil,LukoilLKOH.ME
+NDAQ,Nasdaq,NasdaqNDAQ
+DNB.OL,DNB,DNBDNB.OL
+III.L,3i Group,3i GroupIII.L
+COHR,Coherent Corp.,Coherent Corp.COHR
+CRWV,CoreWeave,CoreWeaveCRWV
+COIN,Coinbase,CoinbaseCOIN
+KOTAKBANK.NS,Kotak Mahindra Bank,"Kotak Mahindra Bank
+KOTAKBANK.NS"
+VIC.VN,Vingroup Company,Vingroup CompanyVIC.VN
+8015.T,Toyota Tsusho,"Toyota Tsusho
+8015.T"
+000270.KS,Kia,Kia000270.KS
+034020.KS,Doosan Enerbility,Doosan Enerbility034020.KS
+CBK.F,Commerzbank,CommerzbankCBK.F
+KFH.KW,Kuwait Finance House,Kuwait Finance HouseKFH.KW
+SUNPHARMA.NS,Sun Pharmaceutical,"Sun Pharmaceutical
+SUNPHARMA.NS"
+P911.DE,Porsche,PorscheP911.DE
+UI,Ubiquiti,UbiquitiUI
+DAL,Delta Air Lines,Delta Air LinesDAL
+YUM,Yum! Brands,Yum! BrandsYUM
+0267.HK,CITIC limited,CITIC limited0267.HK
+WAB,Wabtec,WabtecWAB
+RWE.DE,RWE,RWERWE.DE
+ITC.NS,ITC,ITCITC.NS
+M&M.NS,Mahindra & Mahindra,Mahindra & MahindraM&M.NS
+HSY,The Hershey Company,The Hershey CompanyHSY
+ROK,Rockwell Automation,"Rockwell Automation
+ROK"
+300274.SZ,Sungrow Power Supply,Sungrow Power Supply300274.SZ
+ALNY,Alnylam Pharmaceuticals,"Alnylam Pharmaceuticals
+ALNY"
+BBD,Banco Bradesco,Banco BradescoBBD
+2010.SR,SABIC,SABIC2010.SR
+CCL,Carnival Corporation,Carnival CorporationCCL
+DANS.VI,Danske Bank,"Danske Bank
+DANS.VI"
+012450.KS,Hanwha Aerospace,Hanwha Aerospace012450.KS
+PLZL.ME,Polyus,PolyusPLZL.ME
+KR,Kroger,KrogerKR
+GMG.AX,Goodman Group,Goodman GroupGMG.AX
+RBLX,Roblox,RobloxRBLX
+6301.T,Komatsu,Komatsu6301.T
+AMP,Ameriprise Financial,"Ameriprise Financial
+AMP"
+NPSNY,Naspers,NaspersNPSNY
+CBRE,CBRE Group,"CBRE Group
+CBRE"
+FMG.AX,Fortescue,FortescueFMG.AX
+N/A,N/A,N/A
+329180.KS,HD Hyundai Heavy Industries,HD Hyundai Heavy Industries329180.KS
+MSTR,"Strategy 
+ (MicroStrategy)","Strategy 
+ (MicroStrategy)MSTR"
+AIG,American International Group,American International GroupAIG
+NOK,Nokia,NokiaNOK
+SWED-A.ST,Swedbank,SwedbankSWED-A.ST
+MLYBY,Maybank,MaybankMLYBY
+SYY,Sysco,SyscoSYY
+6981.T,Murata Manufacturing (Murata Seisakusho),Murata Manufacturing (Murata Seisakusho)6981.T
+002415.SZ,Hikvision,"Hikvision
+002415.SZ"
+HCLTECH.NS,HCL Technologies,"HCL Technologies
+HCLTECH.NS"
+PEG,PSEG,PSEGPEG
+HEI.DE,HeidelbergCement,HeidelbergCementHEI.DE
+CVE,Cenovus Energy,"Cenovus Energy
+CVE"
+SEB-A.ST,Skandinaviska Enskilda Banken,Skandinaviska Enskilda BankenSEB-A.ST
+TSCO.L,Tesco,TescoTSCO.L
+UMG.AS,Universal Music Group,Universal Music GroupUMG.AS
+2881.TW,Fubon Financial,Fubon Financial2881.TW
+GWO.TO,Great-West Lifeco,"Great-West Lifeco
+GWO.TO"
+ODFL,Old Dominion Freight Line,"Old Dominion Freight Line
+ODFL"
+KB,KB Financial Group,KB Financial GroupKB
+SSE.L,SSE,SSESSE.L
+WEGE3.SA,WEG ON,WEG ONWEGE3.SA
+MCHP,Microchip Technology,Microchip TechnologyMCHP
+AD.AS,Ahold Delhaize,Ahold DelhaizeAD.AS
+KEYS,Keysight,KeysightKEYS
+WCN,Waste Connections,Waste ConnectionsWCN
+9992.HK,Pop Mart International Group,Pop Mart International Group9992.HK
+MDLN,Medline,MedlineMDLN
+BE,Bloom Energy,"Bloom Energy
+BE"
+TITAN.NS,Titan Company,Titan CompanyTITAN.NS
+MLM,Martin Marietta Materials,Martin Marietta MaterialsMLM
+ULTRACEMCO.NS,UltraTech Cement,"UltraTech Cement
+ULTRACEMCO.NS"
+EL,Estee Lauder,Estee LauderEL
+DEWA.AE,Dubai Electricity and Water Authority (DEWA),Dubai Electricity and Water Authority (DEWA)DEWA.AE
+NUE,Nucor,"Nucor
+NUE"
+8267.T,Aeon,Aeon8267.T
+6702.T,Fujitsu,Fujitsu6702.T
+KGC,Kinross Gold,"Kinross Gold
+KGC"
+8725.T,MS&AD Insurance,MS&AD Insurance8725.T
+MSCI,MSCI,MSCIMSCI
+ASM.AS,ASM International,"ASM International
+ASM.AS"
+HEN3.DE,Henkel,HenkelHEN3.DE
+N/A,N/A,N/A
+VTR,Ventas,VentasVTR
+TLS.AX,Telstra,TelstraTLS.AX
+5803.T,Fujikura,Fujikura5803.T
+ALC,Alcon,AlconALC
+FMX,Fomento Económico Mexicano (FEMSA),Fomento Económico Mexicano (FEMSA)FMX
+DDOG,Datadog,DatadogDDOG
+JD,JD.com,JD.comJD
+PCG,PG&E Corporation,PG&E CorporationPCG
+ARES,Ares Management,"Ares Management
+ARES"
+VMC,Vulcan Materials,Vulcan MaterialsVMC
+EBAY,eBay,eBayEBAY
+KER.PA,Kering,"Kering
+KER.PA"
+KDP,Keurig Dr Pepper,Keurig Dr PepperKDP
+ONC,BeOne Medicines,BeOne MedicinesONC
+LDO.MI,Leonardo,LeonardoLDO.MI
+TEVA,Teva Pharmaceutical Industries,Teva Pharmaceutical IndustriesTEVA
+NTPC.NS,NTPC Limited,"NTPC Limited
+NTPC.NS"
+8802.T,Mitsubishi Estate,Mitsubishi Estate8802.T
+SAAB-B.ST,SAAB AB,SAAB ABSAAB-B.ST
+HIG,The Hartford,The HartfordHIG
+ED,Consolidated Edison,Consolidated EdisonED
+600150.SS,China State Shipbuilding Corporation (CSSC),China State Shipbuilding Corporation (CSSC)600150.SS
+EMAAR.AE,Emaar Properties,Emaar PropertiesEMAAR.AE
+HMC,Honda,HondaHMC
+LVS,Las Vegas Sands,Las Vegas SandsLVS
+6201.T,Toyota Industries,"Toyota Industries
+6201.T"
+PUK,Prudential,PrudentialPUK
+IX,ORIX,"ORIX
+IX"
+PYPL,PayPal,PayPalPYPL
+SCHN.SW,Schindler Group,Schindler GroupSCHN.SW
+GAZP.ME,Gazprom,GazpromGAZP.ME
+NRG,NRG Energy,"NRG Energy
+NRG"
+6954.T,Fanuc,Fanuc6954.T
+ONGC.NS,Oil & Natural Gas,"Oil & Natural Gas
+
+ONGC.NS"
+KNEBV.HE,KONE,KONEKNEBV.HE
+ERIC,Ericsson,EricssonERIC
+CSU.TO,Constellation Software,"Constellation Software
+CSU.TO"
+600309.SS,Wanhua Chemical,Wanhua Chemical600309.SS
+ELE.MC,Endesa,EndesaELE.MC
+DTG.F,Daimler Truck,Daimler TruckDTG.F
+6902.T,Denso,Denso6902.T
+DOL.TO,Dollarama,DollaramaDOL.TO
+GEHC,GE HealthCare Technologies,GE HealthCare TechnologiesGEHC
+LISP.SW,Chocoladefabriken Lindt & Sprüngli,Chocoladefabriken Lindt & SprüngliLISP.SW
+ADANIPORTS.NS,Adani Ports & SEZ,Adani Ports & SEZADANIPORTS.NS
+CCI,Crown Castle,Crown CastleCCI
+FNLPF,Fresnillo,FresnilloFNLPF
+EQT.ST,EQT,EQTEQT.ST
+WDS,Woodside Energy,Woodside EnergyWDS
+FFH.TO,Fairfax Financial,"Fairfax Financial
+FFH.TO"
+SDZ.SW,Sandoz Group,Sandoz GroupSDZ.SW
+RKLB,Rocket Lab,Rocket LabRKLB
+RMD,ResMed,ResMedRMD
+6752.T,Panasonic,Panasonic6752.T
+LYV,Live Nation,"Live Nation
+LYV"
+IR,Ingersoll Rand,Ingersoll RandIR
+EQT,EQT Corporation,"EQT Corporation
+EQT"
+002714.SZ,Muyuan Foods,"Muyuan Foods
+002714.SZ"
+N/A,N/A,N/A
+0019.HK,Swire Pacific,Swire Pacific0019.HK
+6367.T,Daikin,Daikin6367.T
+ADYEN.AS,Adyen,AdyenADYEN.AS
+WEC,WEC Energy Group,WEC Energy GroupWEC
+1024.HK,Kuaishou Technology,Kuaishou Technology1024.HK
+TRI,Thomson Reuters,"Thomson Reuters
+TRI"
+TTWO,Take-Two Interactive,"Take-Two Interactive
+TTWO"
+0011.HK,Hang Seng Bank,"Hang Seng Bank
+0011.HK"
+ADVANC.BK,Advanced Info Service (AIS),Advanced Info Service (AIS)ADVANC.BK
+MAERSK-B.CO,Maersk,MaerskMAERSK-B.CO
+WDAY,Workday,WorkdayWDAY
+SLF,Sun Life Financial,"Sun Life Financial
+SLF"
+8801.T,Mitsui Fudosan,Mitsui Fudosan8801.T
+2882.TW,Cathay Financial Holding,Cathay Financial Holding2882.TW
+KOG.OL,Kongsberg Gruppen,Kongsberg GruppenKOG.OL
+UAL,United Airlines Holdings,"United Airlines Holdings
+UAL"
+6178.T,Japan Post Holdings,"Japan Post Holdings
+6178.T"
+GBTC,Grayscale Bitcoin Trust,Grayscale Bitcoin TrustGBTC
+HBAN,Huntington Bancshares,"Huntington Bancshares
+HBAN"
+068270.KS,Celltrion,"Celltrion
+068270.KS"
+8750.T,Dai-ichi Life Holdings,"Dai-ichi Life Holdings
+8750.T"
+VOD,Vodafone,VodafoneVOD
+EME,Emcor,EmcorEME
+MTB,M&T Bank,M&T BankMTB
+LUMI.TA,Bank Leumi,"Bank Leumi
+LUMI.TA"
+BAJAJFINSV.NS,Bajaj Finserv,Bajaj FinservBAJAJFINSV.NS
+KMB,Kimberly-Clark,Kimberly-ClarkKMB
+4578.T,Otsuka Holdings,"Otsuka Holdings
+4578.T"
+ROP,Roper Technologies,Roper TechnologiesROP
+OTIS,Otis Worldwide,Otis WorldwideOTIS
+GIVN.SW,Givaudan,GivaudanGIVN.SW
+PRU,Prudential Financial,Prudential FinancialPRU
+KVUE,Kenvue,KenvueKVUE
+STT,State Street Corporation,"State Street Corporation
+STT"
+ACGL,Arch Capital,Arch CapitalACGL
+HNR1.DE,Hannover Rück,"Hannover Rück
+HNR1.DE"
+TCOM,Trip.com,Trip.comTCOM
+HOT.F,Hochtief,HochtiefHOT.F
+PKN.WA,PKN Orlen,"PKN Orlen
+PKN.WA"
+2082.SR,ACWA POWER Company,ACWA POWER Company2082.SR
+BEL.NS,Bharat Electronics,"Bharat Electronics
+BEL.NS"
+QNBTR.IS,QNB Finansbank,QNB FinansbankQNBTR.IS
+N/A,N/A,N/A
+CPRT,Copart,"Copart
+CPRT"
+PST.MI,Poste Italiane,"Poste Italiane
+PST.MI"
+INSM,Insmed,InsmedINSM
+601336.SS,New China Life Insurance,"New China Life Insurance
+601336.SS"
+300394.SZ,Suzhou TFC Optical Communication,Suzhou TFC Optical Communication300394.SZ
+2382.TW,Quanta Computer,"Quanta Computer
+2382.TW"
+VIK,Viking Holdings,Viking HoldingsVIK
+600690.SS,Haier Smart Home,Haier Smart Home600690.SS
+4568.T,Daiichi Sankyō,Daiichi Sankyō4568.T
+A,Agilent Technologies,Agilent TechnologiesA
+2338.HK,Weichai Power,"Weichai Power
+2338.HK"
+NTR,Nutrien,NutrienNTR
+EPI-A.ST,Epiroc,EpirocEPI-A.ST
+FRE.DE,Fresenius,FreseniusFRE.DE
+BBRI.JK,Bank Rakyat Indonesia,"Bank Rakyat Indonesia
+BBRI.JK"
+AXON,Axon Enterprise,"Axon Enterprise
+AXON"
+TPIA.JK,Chandra Asri Petrochemical,Chandra Asri PetrochemicalTPIA.JK
+TPL,Texas Pacific Land Corporation,"Texas Pacific Land Corporation
+TPL"
+IMB.L,Imperial Brands,"Imperial Brands
+IMB.L"
+FI,Fiserv,FiservFI
+CPNG,Coupang,CoupangCPNG
+SHG,Shinhan Financial Group,"Shinhan Financial Group
+SHG"
+8630.T,Sompo Holdings,"Sompo Holdings
+
+8630.T"
+FSR.JO,FirstRand,FirstRandFSR.JO
+CPI.JO,Capitec Bank,Capitec BankCPI.JO
+ESLT,Elbit Systems,"Elbit Systems
+ESLT"
+IFC.TO,Intact Financial,Intact FinancialIFC.TO
+6723.T,Renesas Electronics,"Renesas Electronics
+6723.T"
+AMMN.JK,PT Amman Mineral Internasional Tbk,PT Amman Mineral Internasional TbkAMMN.JK
+POLI.TA,Bank Hapoalim,"Bank Hapoalim
+POLI.TA"
+EXR,Extra Space Storage,"Extra Space Storage
+EXR"
+RYAAY,Ryanair,RyanairRYAAY
+CLS,Celestica,CelesticaCLS
+PTT-R.BK,PTT PCL,PTT PCLPTT-R.BK
+6701.T,NEC Corp,"NEC Corp
+6701.T"
+ADS.DE,Adidas,AdidasADS.DE
+JSWSTEEL.NS,JSW Steel,JSW SteelJSWSTEEL.NS
+CHT,Chunghwa Telecom,Chunghwa TelecomCHT
+ADCB.AE,Abu Dhabi Commercial Bank (ADCB),Abu Dhabi Commercial Bank (ADCB)ADCB.AE
+DG,Dollar General,Dollar GeneralDG
+TLX.DE,Talanx,"Talanx
+TLX.DE"
+3382.T,7-Eleven,7-Eleven3382.T
+PRY.MI,Prysmian Group,"Prysmian Group
+PRY.MI"
+300476.SZ,Victory Giant Technology,Victory Giant Technology300476.SZ
+PAYX,Paychex,PaychexPAYX
+SIKA.SW,Sika,SikaSIKA.SW
+WAT,Waters Corporation,Waters CorporationWAT
+2891.TW,CTBC Financial Holding,"CTBC Financial Holding
+2891.TW"
+IRM,Iron Mountain,Iron MountainIRM
+ADM,Archer Daniels Midland (ADM),"Archer Daniels Midland (ADM)
+ADM"
+300760.SZ,Mindray,Mindray300760.SZ
+ASELS.IS,Aselsan,AselsanASELS.IS
+ACS.MC,Grupo ACS,"Grupo ACS
+ACS.MC"
+1766.HK,CRRC,CRRC1766.HK
+XYZ,Block,BlockXYZ
+GFNORTEO.MX,Banorte,BanorteGFNORTEO.MX
+SYM,Symbotic,SymboticSYM
+HM-B.ST,H&M,H&MHM-B.ST
+N/A,N/A,N/A
+SBK.JO,Standard Bank Group,Standard Bank GroupSBK.JO
+ORSTED.CO,Ørsted,ØrstedORSTED.CO
+AM.PA,Dassault Aviation,Dassault AviationAM.PA
+ITSA3.SA,Itaúsa,ItaúsaITSA3.SA
+VICI,VICI Properties,"VICI Properties
+VICI"
+TPR,Tapestry,TapestryTPR
+FICO,Fair Isaac (FICO),Fair Isaac (FICO)FICO
+SLHN.SW,Swiss Life,"Swiss Life
+SLHN.SW"
+DOV,Dover Corporation,Dover CorporationDOV
+PKO.WA,PKO Bank Polski,"PKO Bank Polski
+PKO.WA"
+601919.SS,COSCO Shipping,COSCO Shipping601919.SS
+SATS,EchoStar,EchoStarSATS
+042660.KS,Hanwha Ocean (DSME),Hanwha Ocean (DSME)042660.KS
+EXPGF,Experian,ExperianEXPGF
+601600.SS,Aluminum Corporation of China,Aluminum Corporation of China601600.SS
+SHB-A.ST,Svenska Handelsbanken,"Svenska Handelsbanken
+SHB-A.ST"
+TCL.AX,Transurban,TransurbanTCL.AX
+BMPS.MI,Banca Monte dei Paschi di Siena,Banca Monte dei Paschi di SienaBMPS.MI
+TDY,Teledyne Technologies,Teledyne TechnologiesTDY
+CTSH,Cognizant Technology Solutions,Cognizant Technology Solutions CTSH
+QSR,Restaurant Brands International,Restaurant Brands InternationalQSR
+XYL,Xylem,XylemXYL
+603986.SS,GigaDevice Semiconductor,GigaDevice Semiconductor603986.SS
+RJF,Raymond James Financial,Raymond James FinancialRJF
+OTP.BD,OTP Bank,"OTP Bank
+OTP.BD"
+688012.SS,AMEC,AMEC688012.SS
+000651.SZ,Gree Electric Appliances,"Gree Electric Appliances
+000651.SZ"
+PGHN.SW,Partners Group,Partners GroupPGHN.SW
+0001.HK,CK Hutchison Holdings,CK Hutchison Holdings0001.HK
+600031.SS,Sany Heavy Industry,Sany Heavy Industry600031.SS
+ADANIENT.NS,Adani Enterprises,Adani EnterprisesADANIENT.NS
+POW.TO,Power Corporation of Canada,Power Corporation of CanadaPOW.TO
+GMKN.ME,Nornickel,NornickelGMKN.ME
+HAL.NS,Hindustan Aeronautics,Hindustan AeronauticsHAL.NS
+000001.SZ,Ping An Bank,"Ping An Bank
+000001.SZ"
+POWERGRID.NS,Powergrid Corporation of India,"Powergrid Corporation of India
+POWERGRID.NS"
+ULTA,ULTA Beauty,"ULTA Beauty
+ULTA"
+CEZ.PR,ČEZ Group,"ČEZ Group
+CEZ.PR"
+DCII.JK,PT DCI Indonesia Tbk,PT DCI Indonesia TbkDCII.JK
+AEE,Ameren,"Ameren
+AEE"
+STM,STMicroelectronics,STMicroelectronicsSTM
+ADANIPOWER.NS,Adani Power,Adani PowerADANIPOWER.NS
+N/A,N/A,N/A
+600547.SS,Shandong Gold Mining,Shandong Gold Mining600547.SS
+603288.SS,Foshan Haitian Flavouring and Food,Foshan Haitian Flavouring and Food603288.SS
+BAJAJ-AUTO.NS,Bajaj Auto,Bajaj AutoBAJAJ-AUTO.NS
+CBOE,Cboe Global Markets,Cboe Global MarketsCBOE
+DTE,DTE Energy,"DTE Energy
+DTE"
+8830.T,Sumitomo Realty & Development,Sumitomo Realty & Development8830.T
+7013.T,IHI Corporation,IHI Corporation7013.T
+ASTS,AST SpaceMobile,AST SpaceMobileASTS
+PHG,Philips,PhilipsPHG
+ATO,Atmos Energy,Atmos EnergyATO
+601668.SS,China State Construction Engineering,China State Construction Engineering601668.SS
+002142.SZ,Bank of Ningbo,"Bank of Ningbo
+002142.SZ"
+5108.T,Bridgestone,"Bridgestone
+5108.T"
+CHTR,Charter Communications,Charter CommunicationsCHTR
+2020.HK,Anta Sports,"Anta Sports
+2020.HK"
+BBAS3.SA,Banco do Brasil,"Banco do Brasil
+BBAS3.SA"
+FTAI,FTAI Aviation,FTAI AviationFTAI
+VIE.PA,Veolia,VeoliaVIE.PA
+6273.T,SMC corp,SMC corp6273.T
+VEEV,Veeva Systems,Veeva SystemsVEEV
+NTRA,Natera,NateraNTRA
+HEXA-B.ST,Hexagon AB,Hexagon ABHEXA-B.ST
+HAL,Halliburton,HalliburtonHAL
+ROL,Rollins,RollinsROL
+300124.SZ,Shenzhen Inovance,Shenzhen Inovance300124.SZ
+VEDL.NS,Vedanta,VedantaVEDL.NS
+6762.T,TDK,"TDK
+6762.T"
+0762.HK,China Unicom,China Unicom0762.HK
+TECK,Teck Resources,"Teck Resources
+TECK"
+K,"Kellanova 
+ (Kellogg's)","Kellanova 
+ (Kellogg's)K"
+AHT.L,Ashtead,AshteadAHT.L
+FE,FirstEnergy,FirstEnergyFE
+601688.SS,Huatai Securities,Huatai Securities601688.SS
+SAMPO.HE,Sampo,SampoSAMPO.HE
+0066.HK,MTR Corporation,"MTR Corporation
+0066.HK"
+GULF.BK,Gulf Development Public Company,Gulf Development Public CompanyGULF.BK
+JBL,Jabil,JabilJBL
+CQP,"Cheniere Energy
+Partners","Cheniere Energy
+PartnersCQP"
+WTW,Willis Towers Watson,Willis Towers Watson WTW
+KHC,Kraft Heinz,Kraft HeinzKHC
+NTGY.MC,Naturgy,NaturgyNTGY.MC
+KEP,Korea Electric Power,Korea Electric PowerKEP
+8308.T,Resona Holdings,"Resona Holdings
+8308.T"
+LEN,Lennar,LennarLEN
+COALINDIA.NS,Coal India,Coal IndiaCOALINDIA.NS
+NST.AX,Northern Star,Northern StarNST.AX
+BPE.MI,BPER Banca,BPER BancaBPE.MI
+RDDT,Reddit,RedditRDDT
+4661.T,Oriental Land,Oriental Land4661.T
+NZYM.VI,Novonesis,NovonesisNZYM.VI
+600111.SS,China Northern Rare Earth (CNREHT),China Northern Rare Earth (CNREHT)600111.SS
+TATASTEEL.NS,Tata Steel,Tata SteelTATASTEEL.NS
+4503.T,Astellas Pharma,Astellas Pharma4503.T
+FTS,Fortis,FortisFTS
+PPG,PPG Industries,"PPG Industries
+PPG"
+7269.T,Suzuki Motor,Suzuki Motor7269.T
+9022.T,Central Japan Railway,Central Japan Railway9022.T
+2802.T,Ajinomoto,"Ajinomoto
+2802.T"
+N/A,N/A,N/A
+HPE,Hewlett Packard Enterprise,Hewlett Packard EnterpriseHPE
+DXCM,DexCom,DexComDXCM
+STLD,Steel Dynamics,"Steel Dynamics
+STLD"
+1109.HK,China Resources Land,China Resources Land1109.HK
+EIX,Edison International,"Edison International
+EIX"
+601888.SS,China Tourism Group Duty Free,China Tourism Group Duty Free601888.SS
+BMRI.JK,Bank Mandiri,Bank MandiriBMRI.JK
+EXO.AS,Exor,"Exor
+EXO.AS"
+BABWF,International Consolidated Airlines,International Consolidated AirlinesBABWF
+IQV,IQVIA,IQVIAIQV
+BIIB,Biogen,BiogenBIIB
+601818.SS,China Everbright Bank,"China Everbright Bank
+601818.SS"
+MTD,Mettler Toledo,Mettler ToledoMTD
+ML.PA,Michelin,MichelinML.PA
+ABN.AS,ABN AMRO,"ABN AMRO
+ABN.AS"
+CNP,CenterPoint Energy,"CenterPoint Energy
+CNP"
+MDB,MongoDB,MongoDBMDB
+CFG,Citizens Financial Group,Citizens Financial GroupCFG
+0669.HK,Techtronic Industries,"Techtronic Industries
+0669.HK"
+BEI.DE,Beiersdorf,BeiersdorfBEI.DE
+HUBB,Hubbell,HubbellHUBB
+003816.SZ,China General Nuclear Power Group (CGN),China General Nuclear Power Group (CGN)003816.SZ
+TSCO,Tractor Supply,Tractor SupplyTSCO
+3692.HK,Hansoh Pharma,"Hansoh Pharma
+3692.HK"
+WN.TO,George Weston,George WestonWN.TO
+DVN,Devon Energy,"Devon Energy
+DVN"
+ON,ON Semiconductor,ON SemiconductorON
+BAP,Credicorp,CredicorpBAP
+ICTEF,International Container Terminal Services,International Container Terminal ServicesICTEF
+9020.T,East Japan Railway,East Japan Railway9020.T
+BYAN.JK,Bayan Resources,"Bayan Resources
+BYAN.JK"
+DMART.NS,DMart,DMartDMART.NS
+PPL,PPL,PPLPPL
+601898.SS,China Coal Energy Company Limited,China Coal Energy Company Limited601898.SS
+BNTX,BioNTech,BioNTechBNTX
+600919.SS,Bank of Jiangsu,Bank of Jiangsu600919.SS
+002352.SZ,S.F. Express,"S.F. Express
+002352.SZ"
+ES,Eversource Energy,Eversource EnergyES
+GEBN.SW,Geberit,GeberitGEBN.SW
+KLBN11.SA,Klabin,KlabinKLBN11.SA
+1605.T,Inpex,Inpex1605.T
+601127.SS,Seres Group,Seres Group 601127.SS
+N/A,N/A,N/A
+NESTLEIND.NS,Nestlé India,Nestlé IndiaNESTLEIND.NS
+VNA.DE,Vonovia,VonoviaVNA.DE
+DLTR,Dollar Tree,Dollar TreeDLTR
+HINDZINC.NS,Hindustan Zinc,"Hindustan Zinc
+HINDZINC.NS"
+KNIN.SW,Kühne + Nagel,"Kühne + Nagel
+KNIN.SW"
+NTRS,Northern Trust,"Northern Trust
+NTRS"
+2408.TW,Nanya Technology,"Nanya Technology
+2408.TW"
+PAAS,Pan American Silver,"Pan American Silver
+PAAS"
+012330.KS,Hyundai Mobis,"Hyundai Mobis
+012330.KS"
+NBK.KW,National Bank of Kuwait,National Bank of KuwaitNBK.KW
+STZ,Constellation Brands,Constellation BrandsSTZ
+032830.KS,Samsung Life Insurance,"Samsung Life Insurance
+032830.KS"
+NMR,Nomura Holdings,Nomura HoldingsNMR
+WOW.AX,Woolworths Group,Woolworths GroupWOW.AX
+ETERNAL.NS,Eternal (Zomato),Eternal (Zomato)ETERNAL.NS
+DSY.PA,Dassault Systèmes,Dassault SystèmesDSY.PA
+IOC.NS,Indian Oil,Indian OilIOC.NS
+ZM,Zoom,ZoomZM
+WRB,W. R. Berkley,W. R. BerkleyWRB
+601066.SS,China Securities (CSC Financial),China Securities (CSC Financial)601066.SS
+LUV,Southwest Airlines,Southwest AirlinesLUV
+PHM,PulteGroup,PulteGroupPHM
+AV.L,Aviva,AvivaAV.L
+EC,Ecopetrol,EcopetrolEC
+BT-A.L,BT Group,BT GroupBT-A.L
+AXIA3.SA,AXIA Energia SA,AXIA Energia SAAXIA3.SA
+7751.T,Canon,Canon7751.T
+SYF,Synchrony Financial,Synchrony FinancialSYF
+OMC,Omnicom Group,Omnicom GroupOMC
+TS,Tenaris,TenarisTS
+RF,Regions Financial,"Regions Financial
+RF"
+MKL,Markel Group,Markel GroupMKL
+035420.KS,Naver,Naver035420.KS
+300433.SZ,Lens Technology,Lens Technology300433.SZ
+UMC,United Microelectronics,United MicroelectronicsUMC
+TW,Tradeweb,TradewebTW
+RPRX,Royalty Pharma,Royalty PharmaRPRX
+FTI,TechnipFMC,"TechnipFMC
+FTI"
+ADIB.AE,Abu Dhabi Islamic Bank (ADIB),Abu Dhabi Islamic Bank (ADIB)ADIB.AE
+CW,Curtiss-Wright,"Curtiss-Wright
+CW"
+AOT.BK,Airports of Thailand,Airports of ThailandAOT.BK
+FSLR,First Solar,"First Solar
+FSLR"
+RI.PA,Pernod Ricard,Pernod RicardRI.PA
+AER,AerCap,AerCapAER
+2345.TW,Accton Technology,Accton Technology2345.TW
+EXE,Expand Energy,Expand EnergyEXE
+000063.SZ,ZTE,ZTE000063.SZ
+GFS,GlobalFoundries,GlobalFoundriesGFS
+HLAG.DE,Hapag-Lloyd,"Hapag-Lloyd
+HLAG.DE"
+FIS,Fidelity National Information Services,Fidelity National Information ServicesFIS
+WSM,Williams-Sonoma,Williams-SonomaWSM
+ASIANPAINT.NS,Asian Paints,"Asian Paints
+ASIANPAINT.NS"
+EBK.DE,EnBW Energie,EnBW EnergieEBK.DE
+601633.SS,Great Wall Motors,Great Wall Motors601633.SS
+TME,Tencent Music Entertainment,Tencent Music EntertainmentTME
+LPLA,LPL Financial,"LPL Financial
+LPLA"
+VRSK,Verisk Analytics,Verisk AnalyticsVRSK
+MTX.DE,MTU Aero Engines,"MTU Aero Engines
+MTX.DE"
+N/A,N/A,N/A
+ZS,Zscaler,ZscalerZS
+SW,Smurfit Westrock,Smurfit WestrockSW
+CINF,Cincinnati Financial,"Cincinnati Financial
+CINF"
+SRG.MI,Snam,SnamSRG.MI
+601985.SS,China National Nuclear Power,China National Nuclear Power601985.SS
+PBA,Pembina Pipeline,"Pembina Pipeline
+PBA"
+WRT1V.HE,Wärtsilä,"Wärtsilä
+WRT1V.HE"
+DRI,Darden Restaurants,"Darden Restaurants
+DRI"
+5020.T,ENEOS Holdings,ENEOS Holdings5020.T
+HELN.SW,Helvetia Holding,Helvetia HoldingHELN.SW
+AWK,American Water,American WaterAWK
+600188.SS,Yankuang Energy (Yanzhou Coal Mining),Yankuang Energy (Yanzhou Coal Mining)600188.SS
+VIV,Telefonica Brasil,Telefonica BrasilVIV
+AVB,AvalonBay Communities,AvalonBay CommunitiesAVB
+267260.KS,HD Hyundai Electric,HD Hyundai Electric267260.KS
+ALPHADHABI.AE,Alpha Dhabi,Alpha DhabiALPHADHABI.AE
+S63.SI,ST Engineering,"ST Engineering
+S63.SI"
+1295.KL,PBBank (Public Bank Bhd),PBBank (Public Bank Bhd)1295.KL
+TEL.OL,Telenor,TelenorTEL.OL
+VWS.CO,Vestas Wind Systems,Vestas Wind SystemsVWS.CO
+EXPE,Expedia Group,Expedia GroupEXPE
+600016.SS,China Minsheng Bank,"China Minsheng Bank
+600016.SS"
+CPAY,Corpay,CorpayCPAY
+H.TO,Hydro One,"Hydro One
+H.TO"
+086790.KS,Hana Financial Group,Hana Financial Group086790.KS
