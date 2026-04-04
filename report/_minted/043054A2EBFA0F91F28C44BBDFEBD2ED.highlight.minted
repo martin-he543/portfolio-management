@@ -1,0 +1,34 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{generate\PYGZus{}weight\PYGZus{}vectors}\PYG{p}{(}\PYG{n}{n\PYGZus{}assets}\PYG{p}{:} \PYG{n+nb}{int}\PYG{p}{,} \PYG{n}{step}\PYG{p}{:} \PYG{n+nb}{float} \PYG{o}{=} \PYG{l+m+mf}{0.10}\PYG{p}{)} \PYG{o}{\PYGZhy{}\PYGZgt{}} \PYG{n+nb}{list}\PYG{p}{[}\PYG{n+nb}{tuple}\PYG{p}{]:}
+\PYG{+w}{    }\PYG{l+s+sd}{\PYGZdq{}\PYGZdq{}\PYGZdq{}Generate all long\PYGZhy{}only weight vectors where weights are multiples of `step` and sum to 1.0.\PYGZdq{}\PYGZdq{}\PYGZdq{}}
+    \PYG{n}{total\PYGZus{}units} \PYG{o}{=} \PYG{n+nb}{round}\PYG{p}{(}\PYG{l+m+mf}{1.0} \PYG{o}{/} \PYG{n}{step}\PYG{p}{)}  \PYG{c+c1}{\PYGZsh{} e.g. 10 for step=0.10}
+
+    \PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{\PYGZus{}generate}\PYG{p}{(}\PYG{n}{n}\PYG{p}{:} \PYG{n+nb}{int}\PYG{p}{,} \PYG{n}{remaining}\PYG{p}{:} \PYG{n+nb}{int}\PYG{p}{):}
+        \PYG{k}{if} \PYG{n}{n} \PYG{o}{==} \PYG{l+m+mi}{1}\PYG{p}{:}
+            \PYG{k}{yield} \PYG{p}{(}\PYG{n}{remaining} \PYG{o}{*} \PYG{n}{step}\PYG{p}{,)}
+            \PYG{k}{return}
+        \PYG{k}{for} \PYG{n}{w} \PYG{o+ow}{in} \PYG{n+nb}{range}\PYG{p}{(}\PYG{n}{remaining} \PYG{o}{+} \PYG{l+m+mi}{1}\PYG{p}{):}
+            \PYG{k}{for} \PYG{n}{rest} \PYG{o+ow}{in} \PYG{n}{\PYGZus{}generate}\PYG{p}{(}\PYG{n}{n} \PYG{o}{\PYGZhy{}} \PYG{l+m+mi}{1}\PYG{p}{,} \PYG{n}{remaining} \PYG{o}{\PYGZhy{}} \PYG{n}{w}\PYG{p}{):}
+                \PYG{k}{yield} \PYG{p}{(}\PYG{n}{w} \PYG{o}{*} \PYG{n}{step}\PYG{p}{,)} \PYG{o}{+} \PYG{n}{rest}
+
+    \PYG{k}{return} \PYG{n+nb}{list}\PYG{p}{(}\PYG{n}{\PYGZus{}generate}\PYG{p}{(}\PYG{n}{n\PYGZus{}assets}\PYG{p}{,} \PYG{n}{total\PYGZus{}units}\PYG{p}{))}
+
+
+\PYG{n}{asset\PYGZus{}names} \PYG{o}{=} \PYG{p}{[}\PYG{n}{c} \PYG{k}{for} \PYG{n}{c} \PYG{o+ow}{in} \PYG{n}{monthly\PYGZus{}returns}\PYG{o}{.}\PYG{n}{columns} \PYG{k}{if} \PYG{n}{c} \PYG{o}{!=} \PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{]}
+\PYG{n}{n\PYGZus{}stocks} \PYG{o}{=} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{asset\PYGZus{}names}\PYG{p}{)}
+\PYG{n}{step\PYGZus{}size} \PYG{o}{=} \PYG{l+m+mf}{0.10}
+
+\PYG{n}{weight\PYGZus{}vectors} \PYG{o}{=} \PYG{n}{generate\PYGZus{}weight\PYGZus{}vectors}\PYG{p}{(}\PYG{n}{n\PYGZus{}stocks}\PYG{p}{,} \PYG{n}{step}\PYG{o}{=}\PYG{n}{step\PYGZus{}size}\PYG{p}{)}
+\PYG{n}{weights\PYGZus{}df} \PYG{o}{=} \PYG{n}{pl}\PYG{o}{.}\PYG{n}{DataFrame}\PYG{p}{(}\PYG{n}{weight\PYGZus{}vectors}\PYG{p}{,} \PYG{n}{schema}\PYG{o}{=}\PYG{n}{asset\PYGZus{}names}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Verify: all rows sum to 1.0 (within floating\PYGZhy{}point tolerance)}
+\PYG{n}{row\PYGZus{}sums} \PYG{o}{=} \PYG{n}{weights\PYGZus{}df}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{pl}\PYG{o}{.}\PYG{n}{sum\PYGZus{}horizontal}\PYG{p}{(}\PYG{n}{pl}\PYG{o}{.}\PYG{n}{all}\PYG{p}{())}\PYG{o}{.}\PYG{n}{alias}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}row\PYGZus{}sum\PYGZdq{}}\PYG{p}{))[}\PYG{l+s+s2}{\PYGZdq{}row\PYGZus{}sum\PYGZdq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{to\PYGZus{}numpy}\PYG{p}{()}
+\PYG{k}{assert} \PYG{n}{np}\PYG{o}{.}\PYG{n}{allclose}\PYG{p}{(}\PYG{n}{row\PYGZus{}sums}\PYG{p}{,} \PYG{l+m+mf}{1.0}\PYG{p}{),} \PYG{l+s+s2}{\PYGZdq{}Weights must sum to 1.0\PYGZdq{}}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Step size: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{step\PYGZus{}size}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ (weights in }\PYG{l+s+se}{\PYGZob{}\PYGZob{}}\PYG{l+s+s2}{0, 0.1, 0.2, ..., 1.0}\PYG{l+s+se}{\PYGZcb{}\PYGZcb{}}\PYG{l+s+s2}{)\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Number of long\PYGZhy{}only portfolios: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{weights\PYGZus{}df}\PYG{o}{.}\PYG{n}{height}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{First 15 weight vectors:\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{weights\PYGZus{}df}\PYG{o}{.}\PYG{n}{head}\PYG{p}{(}\PYG{l+m+mi}{15}\PYG{p}{))}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Last 10 weight vectors:\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{weights\PYGZus{}df}\PYG{o}{.}\PYG{n}{tail}\PYG{p}{(}\PYG{l+m+mi}{10}\PYG{p}{))}
+\end{MintedVerbatim}

@@ -1,0 +1,9 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZsh{} Now calculate covariances and correlations using the xlsx data}
+\PYG{c+c1}{\PYGZsh{} `data` is a Polars DataFrame, so compute covariance via pandas}
+\PYG{n}{covariances} \PYG{o}{=} \PYG{n}{data}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{selected\PYGZus{}tickers}\PYG{p}{)}\PYG{o}{.}\PYG{n}{to\PYGZus{}pandas}\PYG{p}{()}\PYG{o}{.}\PYG{n}{cov}\PYG{p}{()}
+\PYG{n}{correlations} \PYG{o}{=} \PYG{n}{data}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{selected\PYGZus{}tickers}\PYG{p}{)}\PYG{o}{.}\PYG{n}{to\PYGZus{}pandas}\PYG{p}{()}\PYG{o}{.}\PYG{n}{corr}\PYG{p}{()}
+
+\PYG{n}{covariances}
+\PYG{n}{correlations}
+\end{MintedVerbatim}

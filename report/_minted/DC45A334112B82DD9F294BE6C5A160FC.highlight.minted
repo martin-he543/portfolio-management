@@ -1,0 +1,62 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{matplotlib.pyplot}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{plt}
+
+\PYG{c+c1}{\PYGZsh{} Expected returns and covariance (historical estimates = future expectations)}
+\PYG{n}{returns\PYGZus{}matrix} \PYG{o}{=} \PYG{n}{monthly\PYGZus{}returns}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{asset\PYGZus{}names}\PYG{p}{)}\PYG{o}{.}\PYG{n}{to\PYGZus{}numpy}\PYG{p}{()}
+\PYG{n}{mu\PYGZus{}vec} \PYG{o}{=} \PYG{n}{returns\PYGZus{}matrix}\PYG{o}{.}\PYG{n}{mean}\PYG{p}{(}\PYG{n}{axis}\PYG{o}{=}\PYG{l+m+mi}{0}\PYG{p}{)}
+\PYG{n}{Sigma\PYGZus{}mat} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{cov}\PYG{p}{(}\PYG{n}{returns\PYGZus{}matrix}\PYG{p}{,} \PYG{n}{rowvar}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{,} \PYG{n}{ddof}\PYG{o}{=}\PYG{l+m+mi}{1}\PYG{p}{)}
+\PYG{n}{stock\PYGZus{}mean} \PYG{o}{=} \PYG{n}{mu\PYGZus{}vec}
+\PYG{n}{stock\PYGZus{}std} \PYG{o}{=} \PYG{n}{returns\PYGZus{}matrix}\PYG{o}{.}\PYG{n}{std}\PYG{p}{(}\PYG{n}{axis}\PYG{o}{=}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{n}{ddof}\PYG{o}{=}\PYG{l+m+mi}{1}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Ensure column alignment}
+\PYG{n}{W} \PYG{o}{=} \PYG{n}{weights\PYGZus{}df}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{asset\PYGZus{}names}\PYG{p}{)}\PYG{o}{.}\PYG{n}{to\PYGZus{}numpy}\PYG{p}{()}
+
+\PYG{c+c1}{\PYGZsh{} Portfolio expected return}
+\PYG{n}{port\PYGZus{}expected\PYGZus{}return} \PYG{o}{=} \PYG{n}{W} \PYG{o}{@} \PYG{n}{mu\PYGZus{}vec}
+
+\PYG{c+c1}{\PYGZsh{} Portfolio variance}
+\PYG{n}{port\PYGZus{}variance} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{einsum}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}ij,jk,ik\PYGZhy{}\PYGZgt{}i\PYGZdq{}}\PYG{p}{,} \PYG{n}{W}\PYG{p}{,} \PYG{n}{Sigma\PYGZus{}mat}\PYG{p}{,} \PYG{n}{W}\PYG{p}{)}
+\PYG{n}{port\PYGZus{}std} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{sqrt}\PYG{p}{(}\PYG{n}{np}\PYG{o}{.}\PYG{n}{maximum}\PYG{p}{(}\PYG{n}{port\PYGZus{}variance}\PYG{p}{,} \PYG{l+m+mi}{0}\PYG{p}{))}
+
+\PYG{c+c1}{\PYGZsh{} Sharpe ratio (rf\PYGZus{}monthly from earlier cell)}
+\PYG{n}{port\PYGZus{}sharpe} \PYG{o}{=} \PYG{p}{(}\PYG{n}{port\PYGZus{}expected\PYGZus{}return} \PYG{o}{\PYGZhy{}} \PYG{n}{rf\PYGZus{}monthly}\PYG{p}{)} \PYG{o}{/} \PYG{n}{port\PYGZus{}std}
+
+\PYG{c+c1}{\PYGZsh{} Store in Polars DataFrame}
+\PYG{n}{portfolio\PYGZus{}stats} \PYG{o}{=} \PYG{n}{pl}\PYG{o}{.}\PYG{n}{DataFrame}\PYG{p}{(\PYGZob{}}
+    \PYG{l+s+s2}{\PYGZdq{}Expected Return\PYGZdq{}}\PYG{p}{:} \PYG{n}{port\PYGZus{}expected\PYGZus{}return}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}Std Dev\PYGZdq{}}\PYG{p}{:} \PYG{n}{port\PYGZus{}std}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}Sharpe Ratio\PYGZdq{}}\PYG{p}{:} \PYG{n}{port\PYGZus{}sharpe}\PYG{p}{,}
+\PYG{p}{\PYGZcb{})}
+
+\PYG{c+c1}{\PYGZsh{} Plot: feasible set (expected return vs standard deviation)}
+\PYG{n}{fig}\PYG{p}{,} \PYG{n}{ax} \PYG{o}{=} \PYG{n}{plt}\PYG{o}{.}\PYG{n}{subplots}\PYG{p}{(}\PYG{n}{figsize}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mi}{10}\PYG{p}{,} \PYG{l+m+mi}{6}\PYG{p}{))}
+\PYG{n}{ax}\PYG{o}{.}\PYG{n}{scatter}\PYG{p}{(}\PYG{n}{port\PYGZus{}std}\PYG{p}{,} \PYG{n}{port\PYGZus{}expected\PYGZus{}return}\PYG{p}{,} \PYG{n}{c}\PYG{o}{=}\PYG{n}{port\PYGZus{}sharpe}\PYG{p}{,} \PYG{n}{cmap}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}viridis\PYGZdq{}}\PYG{p}{,} \PYG{n}{s}\PYG{o}{=}\PYG{l+m+mi}{8}\PYG{p}{,} \PYG{n}{alpha}\PYG{o}{=}\PYG{l+m+mf}{0.7}\PYG{p}{)}
+\PYG{n}{cb} \PYG{o}{=} \PYG{n}{plt}\PYG{o}{.}\PYG{n}{colorbar}\PYG{p}{(}\PYG{n}{ax}\PYG{o}{.}\PYG{n}{collections}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{],} \PYG{n}{ax}\PYG{o}{=}\PYG{n}{ax}\PYG{p}{,} \PYG{n}{label}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Sharpe Ratio\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Plot individual stocks for reference}
+\PYG{n}{ax}\PYG{o}{.}\PYG{n}{scatter}\PYG{p}{(}
+    \PYG{n}{stock\PYGZus{}std}\PYG{p}{,}
+    \PYG{n}{stock\PYGZus{}mean}\PYG{p}{,}
+    \PYG{n}{c}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}red\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{s}\PYG{o}{=}\PYG{l+m+mi}{120}\PYG{p}{,}
+    \PYG{n}{marker}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}*\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{edgecolors}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}black\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{linewidths}\PYG{o}{=}\PYG{l+m+mf}{1.5}\PYG{p}{,}
+    \PYG{n}{label}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Individual stocks\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{zorder}\PYG{o}{=}\PYG{l+m+mi}{5}\PYG{p}{,}
+\PYG{p}{)}
+\PYG{k}{for} \PYG{n}{ticker}\PYG{p}{,} \PYG{n}{s}\PYG{p}{,} \PYG{n}{m} \PYG{o+ow}{in} \PYG{n+nb}{zip}\PYG{p}{(}\PYG{n}{asset\PYGZus{}names}\PYG{p}{,} \PYG{n}{stock\PYGZus{}std}\PYG{p}{,} \PYG{n}{stock\PYGZus{}mean}\PYG{p}{):}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{annotate}\PYG{p}{(}\PYG{n}{ticker}\PYG{p}{,} \PYG{p}{(}\PYG{n}{s}\PYG{p}{,} \PYG{n}{m}\PYG{p}{),} \PYG{n}{xytext}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mi}{5}\PYG{p}{,} \PYG{l+m+mi}{5}\PYG{p}{),} \PYG{n}{textcoords}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}offset points\PYGZdq{}}\PYG{p}{,} \PYG{n}{fontsize}\PYG{o}{=}\PYG{l+m+mi}{9}\PYG{p}{,} \PYG{n}{fontweight}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}bold\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}xlabel}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Standard deviation (monthly)\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}ylabel}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Expected return (monthly)\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}title}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Feasible set of portfolios (expected return vs volatility)\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax}\PYG{o}{.}\PYG{n}{legend}\PYG{p}{(}\PYG{n}{loc}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}upper left\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax}\PYG{o}{.}\PYG{n}{grid}\PYG{p}{(}\PYG{k+kc}{True}\PYG{p}{,} \PYG{n}{alpha}\PYG{o}{=}\PYG{l+m+mf}{0.3}\PYG{p}{)}
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{tight\PYGZus{}layout}\PYG{p}{()}
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{show}\PYG{p}{()}
+
+\PYG{c+c1}{\PYGZsh{} Summary statistics}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Portfolio statistics (sample):\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{portfolio\PYGZus{}stats}\PYG{o}{.}\PYG{n}{head}\PYG{p}{(}\PYG{l+m+mi}{10}\PYG{p}{))}
+\end{MintedVerbatim}

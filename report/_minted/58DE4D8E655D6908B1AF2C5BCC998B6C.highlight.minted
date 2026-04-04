@@ -1,0 +1,68 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZsh{} Constrained max\PYGZhy{}Sharpe portfolio: each stock must have at least 5\PYGZpc{}}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{scipy.optimize}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{minimize}
+
+\PYG{n}{assets} \PYG{o}{=} \PYG{n}{tickers}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+\PYG{n}{asset\PYGZus{}to\PYGZus{}idx} \PYG{o}{=} \PYG{p}{\PYGZob{}}\PYG{n}{a}\PYG{p}{:} \PYG{n}{i} \PYG{k}{for} \PYG{n}{i}\PYG{p}{,} \PYG{n}{a} \PYG{o+ow}{in} \PYG{n+nb}{enumerate}\PYG{p}{(}\PYG{n}{asset\PYGZus{}names}\PYG{p}{)\PYGZcb{}}
+\PYG{n}{idx} \PYG{o}{=} \PYG{p}{[}\PYG{n}{asset\PYGZus{}to\PYGZus{}idx}\PYG{p}{[}\PYG{n}{a}\PYG{p}{]} \PYG{k}{for} \PYG{n}{a} \PYG{o+ow}{in} \PYG{n}{assets}\PYG{p}{]}
+\PYG{n}{mu\PYGZus{}vec\PYGZus{}opt} \PYG{o}{=} \PYG{n}{mu\PYGZus{}vec}\PYG{p}{[}\PYG{n}{idx}\PYG{p}{]}
+\PYG{n}{Sigma\PYGZus{}opt} \PYG{o}{=} \PYG{n}{Sigma\PYGZus{}mat}\PYG{p}{[}\PYG{n}{np}\PYG{o}{.}\PYG{n}{ix\PYGZus{}}\PYG{p}{(}\PYG{n}{idx}\PYG{p}{,} \PYG{n}{idx}\PYG{p}{)]}
+\PYG{n}{n} \PYG{o}{=} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{assets}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Bounds enforce w\PYGZus{}i in [5\PYGZpc{}, 100\PYGZpc{}]}
+\PYG{n}{bounds} \PYG{o}{=} \PYG{p}{[(}\PYG{l+m+mf}{0.05}\PYG{p}{,} \PYG{l+m+mf}{1.0}\PYG{p}{)]} \PYG{o}{*} \PYG{n}{n}
+
+\PYG{c+c1}{\PYGZsh{} Fully invested constraint}
+\PYG{n}{constraints} \PYG{o}{=} \PYG{p}{[}
+    \PYG{p}{\PYGZob{}}\PYG{l+s+s2}{\PYGZdq{}type\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}eq\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}fun\PYGZdq{}}\PYG{p}{:} \PYG{k}{lambda} \PYG{n}{w}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{sum}\PYG{p}{(}\PYG{n}{w}\PYG{p}{)} \PYG{o}{\PYGZhy{}} \PYG{l+m+mf}{1.0}\PYG{p}{\PYGZcb{}}
+ \PYG{p}{]}
+
+\PYG{n}{w0} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{repeat}\PYG{p}{(}\PYG{l+m+mf}{1.0} \PYG{o}{/} \PYG{n}{n}\PYG{p}{,} \PYG{n}{n}\PYG{p}{)}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{portfolio\PYGZus{}volatility}\PYG{p}{(}\PYG{n}{w}\PYG{p}{):}
+    \PYG{k}{return} \PYG{n}{np}\PYG{o}{.}\PYG{n}{sqrt}\PYG{p}{(}\PYG{n+nb}{max}\PYG{p}{(}\PYG{n}{w} \PYG{o}{@} \PYG{n}{Sigma\PYGZus{}opt} \PYG{o}{@} \PYG{n}{w}\PYG{p}{,} \PYG{l+m+mf}{0.0}\PYG{p}{))}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{negative\PYGZus{}sharpe}\PYG{p}{(}\PYG{n}{w}\PYG{p}{):}
+    \PYG{n}{vol} \PYG{o}{=} \PYG{n}{portfolio\PYGZus{}volatility}\PYG{p}{(}\PYG{n}{w}\PYG{p}{)}
+    \PYG{k}{if} \PYG{n}{vol} \PYG{o}{\PYGZlt{}=} \PYG{l+m+mi}{0}\PYG{p}{:}
+        \PYG{k}{return} \PYG{l+m+mf}{1e9}
+    \PYG{n}{ret} \PYG{o}{=} \PYG{n}{w} \PYG{o}{@} \PYG{n}{mu\PYGZus{}vec\PYGZus{}opt}
+    \PYG{k}{return} \PYG{o}{\PYGZhy{}}\PYG{p}{((}\PYG{n}{ret} \PYG{o}{\PYGZhy{}} \PYG{n}{rf\PYGZus{}monthly}\PYG{p}{)} \PYG{o}{/} \PYG{n}{vol}\PYG{p}{)}
+
+
+\PYG{n}{result} \PYG{o}{=} \PYG{n}{minimize}\PYG{p}{(}
+    \PYG{n}{negative\PYGZus{}sharpe}\PYG{p}{,}
+    \PYG{n}{x0}\PYG{o}{=}\PYG{n}{w0}\PYG{p}{,}
+    \PYG{n}{method}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}SLSQP\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{bounds}\PYG{o}{=}\PYG{n}{bounds}\PYG{p}{,}
+    \PYG{n}{constraints}\PYG{o}{=}\PYG{n}{constraints}\PYG{p}{,}
+    \PYG{n}{options}\PYG{o}{=}\PYG{p}{\PYGZob{}}\PYG{l+s+s2}{\PYGZdq{}maxiter\PYGZdq{}}\PYG{p}{:} \PYG{l+m+mi}{1000}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}ftol\PYGZdq{}}\PYG{p}{:} \PYG{l+m+mf}{1e\PYGZhy{}10}\PYG{p}{\PYGZcb{}}
+\PYG{p}{)}
+
+\PYG{k}{if} \PYG{o+ow}{not} \PYG{n}{result}\PYG{o}{.}\PYG{n}{success}\PYG{p}{:}
+    \PYG{k}{raise} \PYG{n+ne}{RuntimeError}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Optimization failed: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{result}\PYG{o}{.}\PYG{n}{message}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{w\PYGZus{}star} \PYG{o}{=} \PYG{n}{result}\PYG{o}{.}\PYG{n}{x}
+\PYG{n}{ret\PYGZus{}star} \PYG{o}{=} \PYG{n+nb}{float}\PYG{p}{(}\PYG{n}{w\PYGZus{}star} \PYG{o}{@} \PYG{n}{mu\PYGZus{}vec\PYGZus{}opt}\PYG{p}{)}
+\PYG{n}{vol\PYGZus{}star} \PYG{o}{=} \PYG{n+nb}{float}\PYG{p}{(}\PYG{n}{portfolio\PYGZus{}volatility}\PYG{p}{(}\PYG{n}{w\PYGZus{}star}\PYG{p}{))}
+\PYG{n}{sharpe\PYGZus{}star} \PYG{o}{=} \PYG{n+nb}{float}\PYG{p}{((}\PYG{n}{ret\PYGZus{}star} \PYG{o}{\PYGZhy{}} \PYG{n}{rf\PYGZus{}monthly}\PYG{p}{)} \PYG{o}{/} \PYG{n}{vol\PYGZus{}star}\PYG{p}{)}
+
+\PYG{n}{constrained\PYGZus{}weights} \PYG{o}{=} \PYG{n}{pl}\PYG{o}{.}\PYG{n}{DataFrame}\PYG{p}{(\PYGZob{}}
+    \PYG{l+s+s2}{\PYGZdq{}Asset\PYGZdq{}}\PYG{p}{:} \PYG{n}{assets}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}weight\PYGZus{}5pct\PYGZus{}min\PYGZdq{}}\PYG{p}{:} \PYG{n}{w\PYGZus{}star}\PYG{p}{,}
+\PYG{p}{\PYGZcb{})}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Optimal weights with min 5\PYGZpc{} per stock:\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}
+    \PYG{n}{constrained\PYGZus{}weights}
+    \PYG{o}{.}\PYG{n}{with\PYGZus{}columns}\PYG{p}{((}\PYG{n}{pl}\PYG{o}{.}\PYG{n}{col}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}weight\PYGZus{}5pct\PYGZus{}min\PYGZdq{}}\PYG{p}{)} \PYG{o}{*} \PYG{l+m+mi}{100}\PYG{p}{)}\PYG{o}{.}\PYG{n}{alias}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}weight (\PYGZpc{})\PYGZdq{}}\PYG{p}{))}
+    \PYG{o}{.}\PYG{n}{select}\PYG{p}{([}\PYG{l+s+s2}{\PYGZdq{}Asset\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}weight (\PYGZpc{})\PYGZdq{}}\PYG{p}{])}
+\PYG{p}{)}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Portfolio stats (monthly):\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Expected return: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{ret\PYGZus{}star}\PYG{l+s+si}{:}\PYG{l+s+s2}{.4\PYGZpc{}}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Standard deviation: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{vol\PYGZus{}star}\PYG{l+s+si}{:}\PYG{l+s+s2}{.4\PYGZpc{}}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Sharpe ratio: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{sharpe\PYGZus{}star}\PYG{l+s+si}{:}\PYG{l+s+s2}{.4f}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\end{MintedVerbatim}

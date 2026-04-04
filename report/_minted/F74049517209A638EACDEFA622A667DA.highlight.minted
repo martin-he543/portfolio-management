@@ -1,0 +1,54 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{polars}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{pl}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{numpy}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{np}
+
+\PYG{c+c1}{\PYGZsh{} Assumes a Polars DataFrame named `prices` already exists with a Date column}
+\PYG{k}{if} \PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}} \PYG{o+ow}{not} \PYG{o+ow}{in} \PYG{n}{prices}\PYG{o}{.}\PYG{n}{columns}\PYG{p}{:}
+    \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Expected a \PYGZsq{}Date\PYGZsq{} column in prices.\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Keep Date + numeric columns only (stock price columns)}
+\PYG{n}{numeric\PYGZus{}cols} \PYG{o}{=} \PYG{p}{[}
+    \PYG{n}{c}
+    \PYG{k}{for} \PYG{n}{c} \PYG{o+ow}{in} \PYG{n}{prices}\PYG{o}{.}\PYG{n}{columns}
+    \PYG{k}{if} \PYG{n}{c} \PYG{o}{!=} \PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}} \PYG{o+ow}{and} \PYG{n}{prices}\PYG{p}{[}\PYG{n}{c}\PYG{p}{]}\PYG{o}{.}\PYG{n}{dtype} \PYG{o+ow}{in} \PYG{n}{pl}\PYG{o}{.}\PYG{n}{NUMERIC\PYGZus{}DTYPES}
+\PYG{p}{]}
+\PYG{n}{price\PYGZus{}data} \PYG{o}{=} \PYG{n}{prices}\PYG{o}{.}\PYG{n}{select}\PYG{p}{([}\PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{]} \PYG{o}{+} \PYG{n}{numeric\PYGZus{}cols}\PYG{p}{)}\PYG{o}{.}\PYG{n}{sort}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Monthly prices (month\PYGZhy{}end) and monthly simple returns}
+\PYG{n}{monthly\PYGZus{}prices} \PYG{o}{=} \PYG{p}{(}
+    \PYG{n}{price\PYGZus{}data}
+    \PYG{o}{.}\PYG{n}{group\PYGZus{}by\PYGZus{}dynamic}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{,} \PYG{n}{every}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}1mo\PYGZdq{}}\PYG{p}{,} \PYG{n}{period}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}1mo\PYGZdq{}}\PYG{p}{,} \PYG{n}{closed}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}right\PYGZdq{}}\PYG{p}{,} \PYG{n}{label}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}right\PYGZdq{}}\PYG{p}{)}
+    \PYG{o}{.}\PYG{n}{agg}\PYG{p}{([}\PYG{n}{pl}\PYG{o}{.}\PYG{n}{col}\PYG{p}{(}\PYG{n}{c}\PYG{p}{)}\PYG{o}{.}\PYG{n}{last}\PYG{p}{()}\PYG{o}{.}\PYG{n}{alias}\PYG{p}{(}\PYG{n}{c}\PYG{p}{)} \PYG{k}{for} \PYG{n}{c} \PYG{o+ow}{in} \PYG{n}{numeric\PYGZus{}cols}\PYG{p}{])}
+    \PYG{o}{.}\PYG{n}{sort}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{)}
+\PYG{p}{)}
+\PYG{n}{monthly\PYGZus{}returns} \PYG{o}{=} \PYG{n}{monthly\PYGZus{}prices}\PYG{o}{.}\PYG{n}{with\PYGZus{}columns}\PYG{p}{([}
+    \PYG{n}{pl}\PYG{o}{.}\PYG{n}{col}\PYG{p}{(}\PYG{n}{c}\PYG{p}{)}\PYG{o}{.}\PYG{n}{pct\PYGZus{}change}\PYG{p}{()}\PYG{o}{.}\PYG{n}{alias}\PYG{p}{(}\PYG{n}{c}\PYG{p}{)} \PYG{k}{for} \PYG{n}{c} \PYG{o+ow}{in} \PYG{n}{numeric\PYGZus{}cols}
+\PYG{p}{])}\PYG{o}{.}\PYG{n}{drop\PYGZus{}nulls}\PYG{p}{()}
+
+\PYG{c+c1}{\PYGZsh{} Performance table}
+\PYG{n}{rf\PYGZus{}monthly} \PYG{o}{=} \PYG{l+m+mf}{0.0}  \PYG{c+c1}{\PYGZsh{} change if needed}
+\PYG{n}{summary} \PYG{o}{=} \PYG{n}{pl}\PYG{o}{.}\PYG{n}{DataFrame}\PYG{p}{(\PYGZob{}}
+    \PYG{l+s+s2}{\PYGZdq{}Ticker\PYGZdq{}}\PYG{p}{:} \PYG{n}{numeric\PYGZus{}cols}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}Mean Monthly Return\PYGZdq{}}\PYG{p}{:} \PYG{p}{[}\PYG{n}{monthly\PYGZus{}returns}\PYG{p}{[}\PYG{n}{c}\PYG{p}{]}\PYG{o}{.}\PYG{n}{mean}\PYG{p}{()} \PYG{k}{for} \PYG{n}{c} \PYG{o+ow}{in} \PYG{n}{numeric\PYGZus{}cols}\PYG{p}{],}
+    \PYG{l+s+s2}{\PYGZdq{}Monthly Std Dev\PYGZdq{}}\PYG{p}{:} \PYG{p}{[}\PYG{n}{monthly\PYGZus{}returns}\PYG{p}{[}\PYG{n}{c}\PYG{p}{]}\PYG{o}{.}\PYG{n}{std}\PYG{p}{()} \PYG{k}{for} \PYG{n}{c} \PYG{o+ow}{in} \PYG{n}{numeric\PYGZus{}cols}\PYG{p}{],}
+\PYG{p}{\PYGZcb{})}
+\PYG{n}{summary} \PYG{o}{=} \PYG{n}{summary}\PYG{o}{.}\PYG{n}{with\PYGZus{}columns}\PYG{p}{(}
+    \PYG{p}{((}\PYG{n}{pl}\PYG{o}{.}\PYG{n}{col}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Mean Monthly Return\PYGZdq{}}\PYG{p}{)} \PYG{o}{\PYGZhy{}} \PYG{n}{rf\PYGZus{}monthly}\PYG{p}{)} \PYG{o}{/} \PYG{n}{pl}\PYG{o}{.}\PYG{n}{col}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Monthly Std Dev\PYGZdq{}}\PYG{p}{))}\PYG{o}{.}\PYG{n}{alias}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Sharpe Ratio\PYGZdq{}}\PYG{p}{)}
+\PYG{p}{)}\PYG{o}{.}\PYG{n}{sort}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Sharpe Ratio\PYGZdq{}}\PYG{p}{,} \PYG{n}{descending}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Monthly return summary by stock:\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{summary}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Short automatic commentary}
+\PYG{n}{best\PYGZus{}ret} \PYG{o}{=} \PYG{n}{summary}\PYG{o}{.}\PYG{n}{sort}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Mean Monthly Return\PYGZdq{}}\PYG{p}{,} \PYG{n}{descending}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}\PYG{o}{.}\PYG{n}{row}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{)[}\PYG{l+m+mi}{0}\PYG{p}{]}
+\PYG{n}{best\PYGZus{}sharpe} \PYG{o}{=} \PYG{n}{summary}\PYG{o}{.}\PYG{n}{sort}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Sharpe Ratio\PYGZdq{}}\PYG{p}{,} \PYG{n}{descending}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}\PYG{o}{.}\PYG{n}{row}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{)[}\PYG{l+m+mi}{0}\PYG{p}{]}
+\PYG{n}{most\PYGZus{}volatile} \PYG{o}{=} \PYG{n}{summary}\PYG{o}{.}\PYG{n}{sort}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Monthly Std Dev\PYGZdq{}}\PYG{p}{,} \PYG{n}{descending}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}\PYG{o}{.}\PYG{n}{row}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{)[}\PYG{l+m+mi}{0}\PYG{p}{]}
+\PYG{n}{least\PYGZus{}volatile} \PYG{o}{=} \PYG{n}{summary}\PYG{o}{.}\PYG{n}{sort}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Monthly Std Dev\PYGZdq{}}\PYG{p}{,} \PYG{n}{descending}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}\PYG{o}{.}\PYG{n}{row}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{)[}\PYG{l+m+mi}{0}\PYG{p}{]}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Commentary:\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}\PYGZhy{} Highest average monthly return: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{best\PYGZus{}ret}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{.\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}\PYGZhy{} Best risk\PYGZhy{}adjusted performance (Sharpe): }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{best\PYGZus{}sharpe}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{.\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}\PYGZhy{} Most volatile stock: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{most\PYGZus{}volatile}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{.\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}\PYGZhy{} Least volatile stock: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{least\PYGZus{}volatile}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{.\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}\PYGZhy{} Compare mean return and volatility jointly: a higher return is preferable only if accompanied by proportionate risk.\PYGZdq{}}\PYG{p}{)}
+\end{MintedVerbatim}

@@ -1,0 +1,2854 @@
+\documentclass[8pt,twocolumn]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{left=1cm,right=1cm,top=1cm,bottom=1.35cm,includefoot}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue,      % internal links (sections, etc.)
+  urlcolor=purple,       % URLs
+  citecolor=red,      % citations
+  hypertexnames=false
+]{hyperref}
+\usepackage{float}
+\usepackage{hhline}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{textcomp}
+\usepackage[numbers]{natbib}
+\usepackage{minted}
+\setminted{breaklines=true,breakanywhere=true,linenos,numbersep=5pt}
+\renewcommand{\theFancyVerbLine}{\textcolor{black!10}{\arabic{FancyVerbLine}}}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tikz}
+\usepackage{epigraph}
+\usepackage{caption}
+\usetikzlibrary{shadows.blur}
+
+\def\UrlBreaks{\do\/\do-\do_\do.\do=\do~}  % break at /, -, _, . etc.
+\pretolerance=1500
+\tolerance=2500
+\hyphenpenalty=700
+\exhyphenpenalty=700
+\pretolerance=1500
+\tolerance=2500
+\hyphenpenalty=700
+\exhyphenpenalty=700
+\hbadness=10000
+\setlength{\arrayrulewidth}{0.3pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\footskip}{12pt}
+\captionsetup[table]{labelfont=bf,labelsep=colon,name=Table}
+\captionsetup[figure]{labelfont=bf,labelsep=colon,name=Figure}
+
+% Custom Font Sizes
+\newcommand{\nanosize}{\fontsize{6}{8}\selectfont}
+
+% Convenience Aliases
+\newcommand{\highlightyellow}[1]{\highlight[pastelyellow]{#1}}
+\newcommand{\highlightgreen}[1]{\highlight[pastelgreen]{#1}}
+\newcommand{\highlightpink}[1]{\highlight[pastelpink]{#1}}
+\newcommand{\highlightred}[1]{\highlight[pastelred]{#1}}
+\newcommand{\highlightorange}[1]{\highlight[pastelorange]{#1}}
+\newcommand{\highlightblue}[1]{\highlight[pastelblue]{#1}}
+\newcommand{\highlightpurple}[1]{\highlight[pastelpurple]{#1}}
+
+% Adjust the formatting of the section titles
+\titleformat{\section}
+  {\normalfont\fontsize{16}{19}\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14}\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{10}{12}\bfseries}{\thesubsubsection}{1em}{}
+
+\titleformat{\section}{\bfseries\Large}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\bfseries\large}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\bfseries\normalsize}{\thesubsubsection.}{0.5em}{}
+
+% ==========================================
+% PAGE FOOTER CUSTOMIZATION SYSTEM
+% ==========================================
+\pagestyle{fancy}
+\fancyhf{} % Clear default header and footer fields
+
+% Footer Customization Variables
+\newcommand{\footerleft}{Portfolio Analysis Group Project}
+\newcommand{\footercenter}{\thepage \ / \pageref{LastPage}}
+\newcommand{\footerright}{FR2209 \quad\textbullet\quad \today}
+\newcommand{\footercolor}{black!45}
+\newcommand{\footerrulecolor}{black!15}
+\newcommand{\footerruleheight}{0.5pt}
+\newcommand{\footerfont}{\fontsize{5.5}{6.5}\selectfont\sffamily}
+
+% Rule Configuration
+\renewcommand{\headrulewidth}{0pt} % No header line
+\renewcommand{\footrulewidth}{\footerruleheight}
+\renewcommand{\footrule}{%
+  \vspace{-1.5ex} % Adjust spacing above the line
+  {\color{\footerrulecolor}\hrule width\headwidth height\footrulewidth}\smallskip
+}
+
+% Footer Field Assignment
+\fancyfoot[L]{\footerfont\color{\footercolor}\footerleft}
+\fancyfoot[C]{\footerfont\color{\footercolor}\footercenter}
+\fancyfoot[R]{\footerfont\color{\footercolor}\footerright}
+
+% Ensure the first page also uses this style
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[L]{\footerfont\color{\footercolor}\footerleft}
+  \fancyfoot[C]{\footerfont\color{\footercolor}\footercenter}
+  \fancyfoot[R]{\footerfont\color{\footercolor}\footerright}
+  \renewcommand{\footrulewidth}{\footerruleheight}
+}
+
+\begin{document}
+\raggedbottom
+
+% The header title
+\twocolumn[{
+    \begin{center}
+        \newsavebox{\venicebox}
+        \sbox{\venicebox}{\includegraphics[width=\textwidth, height=250px]{images/venice.jpg}}
+        \begin{tikzpicture}
+            \begin{scope}
+                \clip[rounded corners=15pt] (0,0) rectangle (\textwidth, \ht\venicebox);
+                \node[anchor=south west, inner sep=0] (image) at (0,0) {\usebox{\venicebox}};
+            \end{scope}
+            % Changed 'width' to 'text width' to fix the error
+            \node[align=center, 
+                  text=white, 
+                  fill=black!60, 
+                  fill opacity=0.5, 
+                  % draw=white!30,
+                  line width=0.5pt,
+                  rounded corners=12pt,
+                  blur shadow={shadow blur steps=20, shadow blur radius=2pt, shadow opacity=0},
+                  inner sep=20pt,
+                  text width=0.92\textwidth,
+                  text opacity=1,
+                  font=\bfseries\rmfamily,
+                  anchor=south] 
+                  at (image.south) {
+                {\huge Portfolio Analysis Group Report\par}
+                \vspace{0.3em}
+                {\small \textit{Associated with Bayes Business School, for FR2209}\par}
+                \vspace{0.3em}
+                {\small Stefano Bruni, Rain Goff, Martin He, Jonah Kastner, Zoe Omidi, Ion Sfiraiala \quad\textbullet\quad \today\par}
+            };
+            \node[anchor=north, 
+                  font=\small\itshape\rmfamily,
+                  inner sep=5pt] 
+                  at (image.south) {Cover Image: Stock Market. Image credit: LHS Magpie, licensed under CC BY-NC 4.0.};
+        \end{tikzpicture}
+        \vspace{1.5em}
+    \end{center}
+}]
+
+% \twocolumn[
+%     \begin{center}
+%         {\LARGE\bfseries Portfolio Analysis Group Report\par}
+%         \vspace{0.8em}
+%         {\small Stefano Bruni, Rain Goff, Martin He, Jonah Kastner, Zoe Omidi, Ion Sfiraiala \quad\textbullet\quad \today\par}
+%         {\small Bayes Business School, City, University of London\par}
+%         \vspace{1.5em}
+%     \end{center}
+% ]
+
+\pagenumbering{arabic}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\section*{Introduction}
+% Rain
+In this report, we aim to create an investment portfolio for holding long positions on stocks using a mathematical approach to derrive weightings that suit different needs of the investor using Python, as well as a small analysis on ESG as a factor.\cite{investing2025millicom}
+
+\section{Selection of Stocks}
+% Ion
+
+The six holdings were selected to balance valuation, profitability, sector exposure, and risk characteristics while preserving diversification across business models. There are shown below as follows:
+
+\subsubsection*{Cheniere Energy Partners (CQP)}
+\textbf{Sector:} Energy\\
+\textbf{Industry:} Oil \& Gas
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|}
+\hline
+P/E: 12.46 & Forward P/E: 15.95 & P/Sales: 2.9 & EV/Rev: 4.23 \\
+\hline
+Net Profit Margin: 27.76\% & Operating Profit Margin: 50.48\% & Revenue: 10.47B & Cash: 184M \\
+\hline
+Debt: 14.61B & Market Cap: 31B & Beta: 0.39 & Dividend Yield: 5.12\% (Dividend Growth: --) \\
+\hline
+\end{tabular}
+\end{table}
+
+Cheniere Energy is the largest producer of liquefied natural gas (LNG) in the United States and the second largest in the world. We selected this company because, despite its high debt, it shows strong statistical indicators, especially a low P/E ratio and an above-average dividend yield. In our view, CQP is attractive because energy demand is increasing due to technologies such as data centres. In parallel, geopolitical tensions in the Middle East pushed oil prices upward, which increased demand for alternatives such as LNG and supported CQP's share price. Another important factor was management experience from larger oil and nuclear energy firms, which we believe supports long-term growth. Its low beta also implies lower correlation with the broader market, so portfolio value may be less exposed in a downturn. Finally, a high proportion of shares is held by institutions and insiders (around 91\%), which further reinforced our conviction.
+
+\subsubsection*{Prudential Financial (PRU)}
+\textbf{Sector:} Financial Services\\
+\textbf{Industry:} Insurance: Life
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|}
+\hline
+P/E: 9.81 & Forward P/E: 7.70 & P/Sales: 0.57 & EV/Rev: 0.91 \\
+\hline
+Net Profit Margin: 5.84\% & Operating Profit Margin: 10.41\% & Revenue: 61.23B & Cash: 41B \\
+\hline
+Debt: 44.29B & Market Cap: 34B & Beta: 0.97 & Dividend Yield: 5.56\% (Dividend Growth: 4.8\%) \\
+\hline
+\end{tabular}
+\end{table}
+
+Prudential is a financial services institution with approximately 1.5T in assets under management, offering life insurance, retirement services, mutual funds, and investment management. It has a lower-than-average P/E ratio versus the broader industry range (around 12--14), and a high dividend yield relative to the industry average (around 4.6--5\%). PRU therefore offers both potential capital appreciation and stronger real return through dividends (roughly 1--3\% real yield). Key competitors include MET, PFG, and EQH. A major advantage of life insurance is the high barrier to entry, including large capital requirements, substantial regulation, and the need for deep data to price risk accurately. Our PRU position also provides international exposure across multiple countries and economies, which improved diversification within a six-stock portfolio.
+
+\subsubsection*{Boyd Gaming (BYD)}
+\textbf{Sector:} Consumer Cyclical\\
+\textbf{Industry:} Resorts \& Casino
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|}
+\hline
+P/E: 3.74 & Forward P/E: 10.96 & P/Sales: 1.68 & EV/Rev: 3.13 \\
+\hline
+Net Profit Margin: 13\% & Operating Profit Margin: 20\% & Revenue: 4.1B & Cash: 354M \\
+\hline
+Debt: 2.71B & Market Cap: 6.2B & Beta: 1.22 & Dividend Yield: 0.88\% (Dividend Growth: Volatile) \\
+\hline
+\end{tabular}
+\end{table}
+
+Boyd Gaming is a casino operator with exposure to regional casinos, online casinos, hotels, and resorts. BYD has a very low P/E ratio compared with the industry average (around 14--17), and net and operating margins that are materially above industry norms. We attribute part of this to the stronger margins typically observed in regional casinos relative to major destination markets such as Las Vegas. While debt appears high in absolute terms, its debt-to-market-cap ratio is below the industry average (about 0.34x versus 1.48x). We chose this company because demand in gaming is persistent and increasingly shifting toward online channels, where BYD also has exposure. The sector is heavily regulated, creating substantial barriers to entry. We also note that opaque and illicit activity around the wider casino ecosystem can function as an additional competitive moat and discourage new entrants. In practical terms, this means our BYD position also captures exposure to those hard-to-replicate industry dynamics.
+
+\subsubsection*{The Unite Group (UTG)}
+\textbf{Sector:} Real Estate\\
+\textbf{Industry:} REIT
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|}
+\hline
+P/E: 23.3 & Forward P/E: 11.14 & P/Sales: 6.82 & EV/Rev: 11.28 \\
+\hline
+Net Profit Margin: 25\% & Operating Profit Margin: 43.5\% & Revenue: 332.8M & Cash: 52M \\
+\hline
+Debt: 1.33B & Market Cap: 6.2B & Beta: 0.98 & Dividend Yield: 8.14\% (Dividend Growth: Volatile) \\
+\hline
+\end{tabular}
+\end{table}
+
+The Unite Group is primarily a UK-focused real estate investment trust, with student accommodation representing about 99\% of portfolio value. It has concentrated exposure to city real estate, which we view as attractive over the long term. Although the global REIT market is large (around \$2--\$2.5 trillion), the student-accommodation market is much smaller (roughly \$40--\$60 billion), implying that UTG holds a meaningful share. Student numbers have increased over time as literacy and demand for higher education have grown, and we expect demand for accommodation to remain highly correlated with university demand. Property supply is constrained by land, creating a moat that is not easily replicated. Our long-term view is that as AI reduces the role of labour, scarce land as a production factor becomes increasingly valuable.
+
+\subsubsection*{VeriSign (VRSN)}
+\textbf{Sector:} Technology\\
+\textbf{Industry:} Software Infrastructure
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|}
+\hline
+P/E: 28.46 & Forward P/E: 26.76 & P/Sales: 14.2 & EV/Rev: 14.62 \\
+\hline
+Net Profit Margin: 49.9\% & Operating Profit Margin: 66.96\% & Revenue: 1.66B & Cash: 580M \\
+\hline
+Debt: 1.8B & Market Cap: 23B & Beta: 0.76 & Dividend Yield: 1.29\% \\
+\hline
+\end{tabular}
+\end{table}
+
+The company's business model is to operate the authoritative registries for major domain name systems, including .com and .net. While its P/E ratio is somewhat above average, it has very strong net and operating margins and relatively low beta. Demand for its services is structurally durable because internet infrastructure remains essential over the long horizon. The company also benefits from a strong competitive moat that limits entry, including operation of two of the thirteen root servers.
+
+\subsubsection*{Booking Holdings (BKNG)}
+\textbf{Sector:} Consumer Cyclical\\
+\textbf{Industry:} Travel Services
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|p{0.20\columnwidth}|}
+\hline
+P/E: 25.3 & Forward P/E: 15.7 & P/Sales: 5 & EV/Rev: 5 \\
+\hline
+Net Profit Margin: 20\% & Operating Profit Margin: 32\% & Revenue: 27B & Cash: 580M \\
+\hline
+Debt: 1.8B & Market Cap: 132B & Beta: 1.23 & Dividend Yield: 0.94\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Booking operates in travel and leisure, specifically within travel services. The sector was hit hard during COVID-19 because usage fell sharply, but the business has since recovered materially and market optimism has returned. Industry-average P/E is around 27--30, while typical operating and net margins are approximately 10--20\% and 5--8\%; BKNG's profitability therefore compares favourably. As a consumer-cyclical company, it tends to perform better when economic conditions are strong, and our view is that the global environment is improving relative to recent years. We selected this sector partly because in a continued market uptrend, higher-beta names can outperform. We also hold a constructive long-term view on leisure demand as labour intensity declines and household spending shifts toward hobbies and experiences. Finally, Booking's large user base creates platform stickiness: users are often reluctant to switch once familiar with a platform, which can deter new entrants.
+
+For an additional treatment of the screening procedure employed for the selection of stocks, see \hyperref[app:initial_exploration]{Appendix A}.
+
+\section{Monthly Returns}
+% Jonah
+\begin{table}[H]
+    \tiny
+    \centering
+    \caption{Asset Performance Metrics: Mean Return, Volatility, and Sharpe Ratio of the chosen six companies.}
+    \label{tab:asset_metrics}
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Ticker} & \textbf{Mean Monthly Return} & \textbf{Monthly Std Dev} & \textbf{Sharpe Ratio} \\
+        \midrule
+        UTG  & 0.0104 & 0.0563 & 0.1850 \\
+        BYD  & 0.0197 & 0.1150 & 0.1712 \\
+        PRU  & 0.0103 & 0.0859 & 0.1196 \\
+        VRSN & 0.0109 & 0.0677 & 0.1614 \\
+        BKNG & 0.0159 & 0.0863 & 0.1837 \\
+        CQP  & 0.0147 & 0.0803 & 0.1836 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Covariance \& Correlation}
+% Jonah
+\begin{table}[H]
+\tiny
+\centering
+\renewcommand{\arraystretch}{1.5} % Adds some breathing room
+\caption{Asset Covariance Matrix ($\Sigma$).}
+\label{tab:covariance_matrix}
+\begin{tabular}{l|cccccc}
+ & \textbf{UTG} & \textbf{BYD} & \textbf{PRU} & \textbf{VRSN} & \textbf{BKNG} & \textbf{CQP} \\ \hline
+\textbf{UTG}  & 67,582  & 98,950  & 13,516  & 183,569 & 17,491  & 33,631  \\
+\textbf{BYD}  & 98,950  & 4,140,308 & 23,882  & 227,540 & 19,162  & 20,613  \\
+\textbf{PRU}  & 13,516  & 23,882  & 20,089  & 73,574  & 34,361  & 34,638  \\
+\textbf{VRSN} & 183,569 & 227,540 & 73,574  & 1,036,816 & 183,896 & 228,257 \\
+\textbf{BKNG} & 17,491  & 19,162  & 34,361  & 183,896 & 84,463  & 71,571  \\
+\textbf{CQP}  & 33,631  & 20,613  & 34,638  & 228,257 & 71,571  & 85,684  \\
+\end{tabular}
+\end{table}
+
+\begin{longtable}{lll}
+\caption{Tickers for Stock Screening}\label{tab:tickers} \\
+\hline
+	extbf{Ticker} & \textbf{Exchange} & \textbf{Company Name} \\
+\hline
+\endfirsthead
+
+\hline
+	extbf{Ticker} & \textbf{Exchange} & \textbf{Company Name} (Continued) \\
+\hline
+\endhead
+
+\hline
+\multicolumn{3}{r}{Continued on next page...} \\
+\endfoot
+
+\hline
+\endlastfoot
+\textbf{UTG}    & 1.0000 & 0.1871 & 0.3668 & 0.6935 & 0.2315 & 0.4420 \\
+\textbf{BYD}    & 0.1871 & 1.0000 & 0.0828 & 0.1098 & 0.0324 & 0.0346 \\
+\textbf{PRU}    & 0.3668 & 0.0828 & 1.0000 & 0.5098 & 0.8342 & 0.8349 \\
+\textbf{VRSN}   & 0.6935 & 0.1100 & 0.5098 & 1.0000 & 0.6214 & 0.7658 \\
+\textbf{BKNG}   & 0.2315 & 0.0324 & 0.8342 & 0.6214 & 1.0000 & 0.8413 \\
+\textbf{CQP}    & 0.4420 & 0.0346 & 0.8349 & 0.7658 & 0.8413 & 1.0000 \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Portfolio Weight Vectors}
+% Zoe
+To construct the set of feasible portfolios, we generated all possible long-only portfolio weight vectors for the selected six stocks, subject to the constraints that each weight lies between 0 and 1 and that the total portfolio weight sums exactly to 1. To ensure a systematic and exhaustive exploration of all permissible allocations, portfolio weights were discretised into fixed increments of 0.10. This converts the continuous allocation problem into a finite combinatorial problem. Specifically, the total portfolio weight of 1.0 was divided into 10 discrete “units,” and these units were allocated across the six assets in all possible ways such that the sum of allocations equals 10. A recursive enumeration approach was used to assign these units across assets, ensuring that every valid combination was generated exactly once and no feasible portfolio was omitted. The resulting set of weight vectors was stored in a \texttt{DataFrame}, where each row represents a distinct portfolio and each column corresponds to a specific asset. This process produced a large but manageable set of feasible portfolios, from which representative examples are presented in Table~\ref{tab:last_10_weight_vectors}.
+
+\begin{table}[H]
+\centering
+\caption{An example of 10 portfolio weight vectors.}
+\label{tab:last_10_weight_vectors}
+\begin{tabular}{c c c c c c}
+\hline
+BKNG & BYD & CQP & PRU & UTG & VRSN \\
+\hline
+
+0.8 & 0.1 & 0.0 & 0.0 & 0.1 & 0.0 \\
+0.8 & 0.1 & 0.0 & 0.1 & 0.0 & 0.0 \\
+0.8 & 0.1 & 0.1 & 0.0 & 0.0 & 0.0 \\
+0.8 & 0.2 & 0.0 & 0.0 & 0.0 & 0.0 \\
+0.9 & 0.0 & 0.0 & 0.0 & 0.0 & 0.1 \\
+0.9 & 0.0 & 0.0 & 0.0 & 0.1 & 0.0 \\
+0.9 & 0.0 & 0.0 & 0.1 & 0.0 & 0.0 \\
+0.9 & 0.0 & 0.1 & 0.0 & 0.0 & 0.0 \\
+0.9 & 0.1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+1.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+
+\hline
+\end{tabular}
+\end{table}
+
+
+\section{Set of Feasible Portfolios}
+% Zoe
+The computed expected returns, standard deviations, and Sharpe ratios for a representative subset of feasible portfolios are reported in Table~\ref{tab:feasible_portfolios_sample}.
+\begin{table}[H]
+\centering
+\caption{Sample of feasible portfolios with expected return, standard deviation, and Sharpe ratio, for 10 concurrent portfoio weightings.}
+\label{tab:feasible_portfolios_sample}
+\begin{tabular}{rrr}
+    \toprule
+    \textbf{Expected Return} & \textbf{Std Dev} & \textbf{Sharpe Ratio} \\
+    \midrule
+    0.010933 & 0.067737 & 0.161396 \\
+    0.010881 & 0.063691 & 0.170836 \\
+    0.010829 & 0.060094 & 0.180197 \\
+    0.010777 & 0.057033 & 0.188959 \\
+    0.010725 & 0.054598 & 0.196437 \\
+    0.010673 & 0.052875 & 0.201859 \\
+    0.010621 & 0.051934 & 0.204515 \\
+    0.010569 & 0.051820 & 0.203966 \\
+    0.010518 & 0.052536 & 0.200198 \\
+    0.010466 & 0.054050 & 0.193629 \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+For each feasible portfolio weight vector, three key statistics were computed. The expected portfolio return was calculated as the weighted average of the individual stocks' historical mean monthly returns. Portfolio risk was measured using the standard deviation implied by the historical covariance matrix of returns, which captures not only the volatility of each stock individually but also the way the stock returns move together. The Sharpe ratio was then calculated for each portfolio as the ratio of expected excess return to portfolio standard deviation, using the chosen risk-free rate assumption. This framework rests on the premise that historical mean returns and the historical covariance matrix offer a credible approximation of future expected returns and cross-asset co-movement.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/output.png}
+    \caption{Feasible long-only portfolio set in mean--variance space, showing expected monthly return against portfolio standard deviation for all enumerated weight combinations.}
+    \label{fig:feasible_set_portfolios}
+\end{figure}
+
+Figure 1 plots the expected monthly return against the standard deviation for all feasible portfolios, forming a clear upward-sloping and slightly convex cloud that represents the attainable risk-return combinations. The distribution of points shows the fundamental trade-off between risk and return, where portfolios with higher expected returns generally exhibit higher volatility. At the same time, the spread of portfolios within the cloud illustrates the benefits of diversification, as many portfolios achieve similar returns with lower risk than individual stocks. This is evident from the fact that a large portion of the portfolio set lies to the left of several individual stock points, indicating that combining assets reduces overall portfolio volatility. In the figure, BYD is positioned at the extreme upper-right, reflecting both the highest expected return and highest risk, while UTG lies in the lower-left region with relatively low return and low volatility. Stocks such as BKNG and CQP occupy intermediate positions, and PRU appears relatively inefficient, offering lower return for a comparatively high level of risk. The colour gradient further highlights risk-adjusted performance, with portfolios exhibiting higher Sharpe ratios clustering toward the upper-left boundary of the cloud, representing more efficient risk-return combinations.
+
+
+
+\section{Portfolio Recommendations}
+% Rain
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{images/portfolio_recommendations_screenshot.png}
+    \caption{Efficient frontier visualisation for the feasible long-only portfolios, with colour indicating Sharpe ratio and markers highlighting selected portfolio candidates. M = min risk, S = max Sharpe.}
+    \label{fig:portfolio_recommendations}
+\end{figure}
+
+It should be noted that in our data we use 10 years in our sample so companies such as BKNG and BYD were both massively effected by COVID-19 being a grey-swan event which is a limitation of using historical data. This perhaps means that our standard deviations might be significantly overestimated relative to current macroeconomic conditions.
+
+\subsection{Portfolio M}
+
+
+For a low risk portfolio we can use the frontier to find the universal minimum monthly standard deviation for the lowest implied risk within the constraints. This occurs on the left most side of the frontier. This is point M on figure 2. The given optimal weightings are as follows: BKNG - 0.1, CQP - 0.1, UTG - 0.5, VRSN - 0.3.    
+
+\subsection{Portfolio S} 
+
+To maximise the Sharpe ratio which is where the highest excess return per volatility is within constraints the weights as follows: BKNG - 0.2, CQP - 0.3, UTG - 0.3, VRSN - 0.2.
+
+
+
+Fundamentally on the graph the point with the highest Sharpe ratio is where the frontier is tangent to the line from the risk-free rate. This is because of the equation of the Sharpe ratio.
+
+\section{Portfolio for 1\% Expected Return}
+% Martin
+% The optimal portfolio construction recommends allocating 22.53\% to the risk-free asset and 77.47\% to Portfolio S. Within Portfolio S, capital is distributed across four equities: Booking Holdings (BKNG) and Verisign (VRSN) each receive a 20\% weight, while CQP and UTG each receive 30\%. This blended portfolio achieves a target expected return of 1.00\% per period at a standard deviation of 4.08\%.
+% As a benchmark, the closest stock-only alternative delivering a comparable return is a fully concentrated position in Prudential Financial (PRU), yielding an expected return of 1.03\%: but at a substantially higher standard deviation of 8.59\%.
+% The risk-free/Portfolio S combination thus achieves the same return target with a 52.5\% reduction in volatility, illustrating the material diversification benefit of incorporating a risk-free asset along the efficient frontier.
+The optimisation process identifies the combination of the risk-free asset and the tangency portfolio $S$ that achieves the target return $\mu_{target}=0.01$ with the lowest attainable variance. In this setting, the investor is placed on the Capital Market Line (CML), where each point dominates comparable stock-only portfolios in risk-adjusted terms.
+
+For the 1\% monthly target, the model recommends allocating $w_{rf}=22.53\%$ to the risk-free asset and $w_S=77.47\%$ to portfolio $S$. The risky sleeve (portfolio $S$) is itself diversified across four equities: BKNG (20\%), CQP (30\%), UTG (30\%), and VRSN (20\%). This blended allocation reaches the desired expected return while materially reducing portfolio volatility relative to equity-only alternatives.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.99\linewidth]{images/target_1_portfolio.png}
+    \caption{Efficient-frontier plot highlighting the 1\% target-return allocation, where the optimal mix of the risk-free asset and tangency portfolio $S$ lies on the Capital Market Line and dominates the nearest stock-only alternative in risk terms.}
+    \label{fig:portfolio_target_1}
+\end{figure}
+
+\subsubsection*{Comparison of Investment Strategies}
+
+\begin{table}[h]
+\centering
+\tiny
+\begin{tabular}{lrr}
+\toprule
+\textbf{Metric} & \textbf{Risk-Free + Portfolio S} & \textbf{Stock-Only (PRU)} \\
+\midrule
+Expected Monthly Return & 1.00\% & 1.03\% \\
+Monthly Standard Deviation ($\sigma$) & 4.08\% & 8.59\% \\
+Volatility Reduction & \textbf{52.5\%} & -- \\
+\bottomrule
+\end{tabular}
+\caption{Comparative analysis between the CML-optimal strategy and the nearest stock-only alternative.}
+\end{table}
+
+As a benchmark, the closest stock-only strategy with a similar expected return is a fully concentrated position in Prudential Financial (PRU), which delivers 1.03\% expected monthly return but with substantially higher risk (8.59\% monthly standard deviation). By contrast, the CML-based allocation reaches nearly the same return with only 4.08\% volatility, corresponding to a 52.5\% risk reduction.
+
+This result highlights the core economic implication of mean--variance theory with a risk-free asset: once the tangency portfolio is identified, investors can scale overall risk by adjusting the mix between the risk-free asset and portfolio $S$, rather than moving to less efficient points in the risky-only opportunity set.
+
+\subsubsection*{Optimal Allocation within Portfolio S}
+Portfolio $S$ is the risky component that maximises the Sharpe ratio. Its internal allocation is:
+
+\begin{equation*}
+\omega_S = \{ \text{BKNG: 20\%, CQP: 30\%, UTG: 30\%, VRSN: 20\%} \}
+\end{equation*}
+
+Operationally, this means investors targeting 1\% monthly expected return should deploy 22.53\% in the risk-free instrument and 77.47\% in this diversified risky basket, yielding a more efficient risk--return trade-off than the nearest single-stock alternative.
+
+\section{Derivation of Portfolio Frontier Weights}
+% Martin
+Using the matrix results for the Markowitz optimisation, we derive the weights of portfolios on the portfolio frontier. We assume the covariance matrix $\bm{\Sigma}$ is positive definite, ensuring it is invertible and the frontier is well-defined.
+
+\subsubsection*{1. Problem Formulation}
+Minimize portfolio variance $\sigma_p^2 = \bm{w}'\bm{\Sigma}\bm{w}$ subject to:
+\begin{itemize}
+    \item $\bm{w}'\bm{\mu} = \mu_p$ (Target expected return)
+    \item $\bm{w}'\mathbf{1} = 1$ (Fully invested constraint)
+\end{itemize}
+
+\subsubsection*{2. The Lagrangian}
+We define the Lagrangian with multipliers $\lambda_1$ and $\lambda_2$. The factor $\tfrac{1}{2}$ is a convention used to simplify the first-order conditions:
+\begin{equation*}
+\mathcal{L} = \tfrac{1}{2}\bm{w}'\bm{\Sigma}\bm{w} - \lambda_1(\bm{w}'\bm{\mu} - \mu_p) - \lambda_2(\bm{w}'\mathbf{1} - 1)
+\end{equation*}
+
+The First-Order Condition (FOC) with respect to $\bm{w}$ is:
+\begin{equation*}
+\frac{\partial\mathcal{L}}{\partial\bm{w}} = \bm{\Sigma}\bm{w} - \lambda_1\bm{\mu} - \lambda_2\mathbf{1} = \mathbf{0} \quad \Rightarrow \quad \bm{w} = \bm{\Sigma}^{-1}(\lambda_1\bm{\mu} + \lambda_2\mathbf{1})
+\end{equation*}
+
+\subsubsection*{3. Matrix Constants}
+Define the following scalar "information" constants to simplify the system:
+\begin{align*}
+A &= \mathbf{1}'\bm{\Sigma}^{-1}\mathbf{1} \\
+B &= \mathbf{1}'\bm{\Sigma}^{-1}\bm{\mu} = \bm{\mu}'\bm{\Sigma}^{-1}\mathbf{1} \\
+C &= \bm{\mu}'\bm{\Sigma}^{-1}\bm{\mu} \\
+D &= AC - B^2
+\end{align*}
+
+\subsubsection*{4. Solving for Lagrange Multipliers}
+Substituting the expression for $\bm{w}$ back into the two constraints yields:
+\begin{align*}
+\mathbf{1}'\bm{w} &= \mathbf{1}'\bm{\Sigma}^{-1}(\lambda_1\bm{\mu} + \lambda_2\mathbf{1}) = \lambda_1 B + \lambda_2 A = 1 \\
+\bm{\mu}'\bm{w} &= \bm{\mu}'\bm{\Sigma}^{-1}(\lambda_1\bm{\mu} + \lambda_2\mathbf{1}) = \lambda_1 C + \lambda_2 B = \mu_p
+\end{align*}
+This produces the $2 \times 2$ system:
+\begin{equation*}
+\begin{bmatrix} B & A \\ C & B \end{bmatrix} \begin{bmatrix} \lambda_1 \\ \lambda_2 \end{bmatrix} = \begin{bmatrix} 1 \\ \mu_p \end{bmatrix} \quad \Rightarrow \quad \lambda_1 = \frac{A\mu_p - B}{D}, \quad \lambda_2 = \frac{C - B\mu_p}{D}
+\end{equation*}
+
+\subsubsection*{5. Frontier Portfolio Weights and Two-Fund Separation}
+The optimal weights for a target return $\mu_p$ are:
+\begin{equation}
+\bm{w}(\mu_p) = \frac{1}{D}\bm{\Sigma}^{-1}\bigl( (A\mu_p - B)\bm{\mu} + (C - B\mu_p)\mathbf{1} \bigr)
+\end{equation}
+
+Alternatively, expressed as a linear function of $\mu_p$:
+\begin{equation*}
+\bm{w}(\mu_p) = \bm{\alpha}_0 + \bm{\alpha}_1\mu_p
+\end{equation*}
+where $\bm{\alpha}_0 = \frac{1}{D}(C\bm{\Sigma}^{-1}\mathbf{1} - B\bm{\Sigma}^{-1}\bm{\mu})$ and $\bm{\alpha}_1 = \frac{1}{D}(A\bm{\Sigma}^{-1}\bm{\mu} - B\bm{\Sigma}^{-1}\mathbf{1})$. This linear structure implies the \textbf{Two-Fund Separation Theorem}: any frontier portfolio can be constructed as a linear combination of any two other frontier portfolios.
+
+\subsubsection*{6. Global Minimum Variance Portfolio (GMVP)}
+The GMVP is the vertex of the portfolio frontier. Minimizing $\sigma_p^2(\mu_p)$ with respect to $\mu_p$ (or setting $\lambda_1 = 0$) gives:
+\begin{equation*}
+\mu_{mvp} = \frac{B}{A}, \quad \bm{w}_{mvp} = \frac{\bm{\Sigma}^{-1}\mathbf{1}}{A}, \quad \sigma_{mvp}^2 = \frac{1}{A}
+\end{equation*}
+
+\subsubsection*{7. Portfolio Variance and Geometry}
+The variance of a portfolio on the frontier is:
+\begin{equation*}
+\sigma_p^2(\mu_p) = \frac{C - 2B\mu_p + A\mu_p^2}{D}
+\end{equation*}
+In the $(\sigma_p, \mu_p)$ plane, this equation describes a \textbf{hyperbola} of the form:
+\begin{equation*}
+\frac{\sigma_p^2}{1/A} - \frac{(\mu_p - B/A)^2}{D/A^2} = 1
+\end{equation*}
+The "efficient" portion of the frontier consists of the upper branch of this hyperbola where $\mu_p \geq B/A$.
+
+\paragraph{Note:} This derivation assumes short sales are allowed. If long-only constraints ($w_i \ge 0$) are imposed, the frontier must be solved numerically using quadratic programming and will typically sit "inside" this analytic unconstrained hyperbola.
+
+\section{Portfolio Measurement Tasks}
+\subsection{Maximum Sharpe Ratio}
+% Jonah
+
+\subsection{Assessment Data Factors} 
+% Stefano
+
+\subsection{Multivariate Regression}
+% Stefano
+
+\section{ESG Considerations}
+% Ion
+
+% If you use references, uncomment the lines below and provide a .bib file
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+
+\section*{Appendices}
+\subsection*{Appendix A: Initial Exploration}
+\label{app:initial_exploration}
+% Martin
+As a preliminary exploration of the 999 provided stocks, an exploratory data analysis was conducted over the stocks. Whilst it was initially assumed that these represented the largest companies by market cap, closer inspection reveals notable exceptions, such as Microsoft and Saudi Aramco. The screening combines size, value, quality, momentum, sentiment-proxy and risk-adjusted metrics. Composite score is defined as the average percentile rank across selected factors (higher is better).
+
+\subsubsection*{Data Coverage}
+First, we first assess data availability and completeness across the screened universe. This step is important because missing or non-finite observations can distort factor ranks, bias composite scores, and reduce comparability across stocks. Table~\ref{tab:universe_coverage} summarises both the overall screening counts and the usable coverage for the main valuation, risk, and analyst-based inputs used later in the ranking framework.
+
+\begin{table}[H]
+\centering
+\tiny
+\caption{Universe and Metric Coverage}
+\label{tab:universe_coverage}
+\begin{tabular}{lrr}
+\toprule
+Item & Count & Screened Universe (\%) \\
+\midrule
+Initial ticker universe & 999 & -- \\
+Screened universe (valid market cap and price) & 984 & 100.00 \\
+Top composite export & 100 & 10.16 \\
+\midrule
+Valid P/E values (non-null) & 876 & 89.02 \\
+Finite P/E values (excluding $\pm\infty$) & 874 & 88.82 \\
+Valid beta values & 957 & 97.26 \\
+Valid Sharpe ratio values & 982 & 99.80 \\
+Valid implied upside values & 831 & 84.45 \\
+Valid recommendation key values & 982 & 99.80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Descriptive Statistics}
+We summarise the main distributional properties of the key numeric screening variables in Table~\ref{tab:key_numeric_metrics}, reporting count, central tendency, dispersion, and quartiles to provide a robust overview before portfolio construction.
+
+\begin{table}[H]
+\centering
+\tiny
+\caption{Key Numeric Metrics (Screened Universe)}
+\label{tab:key_numeric_metrics}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Metric & Count & Mean & Std & Min & Q1 & Median & Q3 \\
+\midrule
+Market cap & 984 & 3.14e11 & 1.91e12 & 3.23e2 & 7.45e9 & 1.82e10 & 5.69e10 \\
+P/E ratio & 876 & inf & NaN & 0.19 & 14.55 & 22.71 & 32.79 \\
+P/B ratio & 983 & 20.53 & 162.44 & -1162.72 & 1.34 & 2.63 & 5.63 \\
+ROE (\%) & 920 & 16.93 & 83.49 & -1178.97 & 6.57 & 12.15 & 21.30 \\
+Beta & 957 & 0.27 & 19.72 & -608.36 & 0.52 & 0.88 & 1.20 \\
+3M momentum (\%) & 984 & 9.38 & 149.85 & -234.16 & -6.46 & 4.05 & 15.20 \\
+1Y volatility & 983 & 0.46 & 1.52 & 0.00 & 0.26 & 0.33 & 0.44 \\
+1Y Sharpe ratio & 982 & 0.40 & 0.68 & -1.60 & -0.02 & 0.39 & 0.84 \\
+Implied upside (\%) & 831 & 18.54 & 35.29 & -33.18 & 2.41 & 11.22 & 27.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{Interpretation note:} extreme outliers and non-finite values are present in some accounting ratios (notably P/E, P/B, ROE, beta). Robust summaries (median and quartiles) are more informative than means for these fields.
+
+\subsubsection*{Categorical Distributions}
+An elementary analysis of sector composition and analyst recommendation signals is reported in Tables~\ref{tab:top_10_sector_distribution} and~\ref{tab:analyst_recommendation_key_distribution}. These distributions provide context for diversification potential and market sentiment in the screened universe, complementing the numeric-factor evidence above.
+
+\begin{table}[H]
+\centering
+\caption{Top 10 Sector Distribution}
+\label{tab:top_10_sector_distribution}
+\begin{tabular}{lrr}
+\toprule
+Sector & Count & Share (\%) \\
+\midrule
+Industrials & 150 & 15.24 \\
+Financial Services & 140 & 14.23 \\
+Consumer Cyclical & 131 & 13.31 \\
+Technology & 121 & 12.30 \\
+Healthcare & 108 & 10.98 \\
+Real Estate & 88 & 8.94 \\
+Basic Materials & 56 & 5.69 \\
+Consumer Defensive & 54 & 5.49 \\
+Communication Services & 51 & 5.18 \\
+Utilities & 42 & 4.27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Analyst Recommendation Key Distribution}
+\label{tab:analyst_recommendation_key_distribution}
+\begin{tabular}{lrr}
+\toprule
+Recommendation key & Count & Share (\%) \\
+\midrule
+buy & 500 & 50.81 \\
+none & 237 & 24.09 \\
+hold & 141 & 14.33 \\
+strong\_buy & 94 & 9.55 \\
+underperform & 9 & 0.91 \\
+Unknown & 2 & 0.20 \\
+sell & 1 & 0.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Top Composite Candidates}
+We then proceeded to isolate the top-performing securities based on the final weighted composite score. This ranking serves as the primary quantitative filter to distinguish high-conviction opportunities from the broader universe. By aggregating factor exposures across value, quality, and momentum, we identified a subset of stocks that demonstrate the most robust profiles. The top 10 constituents, representing the leaders of this multi-factor screening process, are presented in Table~\ref{tab:top_composite_candidates}.
+
+\begin{table}[H]
+\centering
+\caption{Top 10 Stocks by Composite Score}
+\label{tab:top_composite_candidates}
+\tiny
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllr}
+\toprule
+Ticker & Company & Sector & Composite score \\
+\midrule
+UTG & UNITE GROUP PLC. & Financial Services & 86.88 \\
+AER & AERCAP HOLDINGS N V & Industrials & 80.29 \\
+SITIF & SITC INTL.HOLDINGS CTD. & Industrials & 80.28 \\
+Z74.SI & SINGAPORE TELECOM.LTD. & Communication Services & 78.86 \\
+FER.MC & FERROVIAL SE & Industrials & 78.77 \\
+MPLX & MEDIBANK PRIVATE LTD. & Energy & 78.63 \\
+VOPKY & KONINKLIJKE VOPAK NV & Energy & 77.76 \\
+AGNC & AGNC INVESTMENT CORP. & Real Estate & 76.84 \\
+NLY & ANNALY CAPITAL MAN.INCO. & Real Estate & 75.95 \\
+3988.HK & CHINA CON.BK.CORPORATION & Financial Services & 74.56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The screened universe remains broad (984 names), with high availability for risk and return metrics but weaker completeness for valuation and analyst-implied upside. The distributional properties of several accounting variables are heavy-tailed, reinforcing the need for robust ranking logic and additional outlier controls before portfolio construction. \\
+
+A practical next step is to apply additional investability filters (liquidity, listing venue, minimum analyst coverage) and then backtest the top-ranked cohort against benchmarks.
+
+\subsubsection*{Preliminary Stock Selection}
+To arrive at our final selection, we filtered the investment universe according to our predefined screening criteria while concurrently evaluating key fundamental drivers. This dual-layered approach ensures that the top-ranked securities possess both statistical momentum and the structural integrity required for long-term inclusion.
+
+\subsection*{Appendix B: Code}
+% Martin
+\subsubsection*{1. Obtaining ISIN Codes}
+The following code was used to obtain the ISIN code of the 999 tickers listed in the provided Excel spreadsheet, which did not map directly to the values found on Yahoo Finance.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+from pathlib import Path
+
+import pandas as pd
+
+try:
+    import yfinance as yf
+except ImportError:
+    %pip install yfinance --quiet
+    import yfinance as yf
+
+BASE_DIR = Path('.').resolve()
+INPUT_CSV = BASE_DIR / 'final_tickers.csv'
+OUTPUT_CSV = BASE_DIR / 'final_tickers_ISIN.csv'
+
+print('Input CSV:', INPUT_CSV)
+print('Output CSV:', OUTPUT_CSV)
+
+# %%
+df = pd.read_csv(INPUT_CSV)
+print(f'Loaded {len(df)} tickers')
+df.head()
+
+# %%
+import time
+
+def get_isin(ticker_symbol: str) -> str | None:
+    """Fetch ISIN for a given yfinance ticker symbol."""
+    try:
+        t = yf.Ticker(ticker_symbol)
+        isin = t.isin
+        return isin if isin and str(isin).strip() else None
+    except Exception:
+        return None
+
+isin_list = []
+total = len(df)
+
+for i, row in df.iterrows():
+    ticker = str(row['YFinance_Ticker']).strip() if pd.notna(row['YFinance_Ticker']) else ''
+    isin = get_isin(ticker) if ticker else None
+    isin_list.append(isin)
+    if (i + 1) % 50 == 0:
+        print(f'Progress: {i + 1}/{total}')
+    time.sleep(0.15)  # Rate limit to avoid API throttling
+
+df['ISIN'] = isin_list
+
+# %%
+# Summary of results
+found = df['ISIN'].notna().sum()
+missing = df['ISIN'].isna().sum()
+print(f'ISIN found: {found}')
+print(f'ISIN missing: {missing}')
+df.head(10)
+
+# %%
+df.to_csv(OUTPUT_CSV, index=False)
+print(f'Exported to {OUTPUT_CSV}')
+\end{minted}
+
+\subsubsection*{2. Stock Screening}
+This script implements the stock-screening workflow used to narrow the investment universe and rank candidates systematically. It loads ticker symbols from a CSV file, pulls market and fundamental data from \texttt{yfinance}, and computes key indicators including valuation, profitability, momentum, volatility, beta, Sharpe ratio, and analyst-implied upside. After removing observations with missing core fields (for example, invalid market capitalisation or price), it converts each metric into percentile ranks and combines selected ranks into an equal-weight composite score. The code then reports top stocks under multiple criteria (composite score, Sharpe ratio, momentum, upside, and ROE), produces optional diagnostic charts, and exports both the full screened dataset and the top-ranked subset for subsequent portfolio construction.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+import pandas as pd
+import numpy as np
+import yfinance as yf
+from datetime import datetime, timedelta
+from pathlib import Path
+
+# Optional: plotting
+try:
+    import matplotlib.pyplot as plt
+    import seaborn as sns
+    HAS_PLOTTING = True
+except ImportError:
+    HAS_PLOTTING = False
+
+# Path to ticker list
+COURSEWORK_DIR = Path('.').resolve()
+TICKERS_CSV = COURSEWORK_DIR / 'final_tickers.csv'
+
+# Load tickers
+ticker_df = pd.read_csv(TICKERS_CSV)
+tickers = ticker_df['YFinance_Ticker'].dropna().astype(str).str.strip().tolist()
+tickers = [t for t in tickers if t]
+
+print(f"Loaded {len(tickers)} tickers from {TICKERS_CSV.name}")
+print(ticker_df.head())
+
+# %% [markdown]
+# ## 2. Helper Functions
+
+# %%
+def calculate_momentum(prices, days):
+    """Momentum: (Price_t / Price_{t-N} - 1) * 100."""
+    if len(prices) < days:
+        return np.nan
+    return (prices.iloc[-1] / prices.iloc[-days] - 1) * 100
+
+
+def calculate_volatility(returns):
+    """Annualized volatility (252 trading days)."""
+    if len(returns) < 2:
+        return np.nan
+    return returns.std() * np.sqrt(252)
+
+
+def calculate_sharpe(returns, risk_free_rate=0.04):
+    """Sharpe ratio: (annualized return - rfr) / volatility."""
+    if len(returns) < 2:
+        return np.nan
+    ann_return = returns.mean() * 252
+    vol = calculate_volatility(returns)
+    if vol == 0 or np.isnan(vol):
+        return np.nan
+    return (ann_return - risk_free_rate) / vol
+
+
+def calculate_max_drawdown(prices):
+    """Maximum drawdown (peak-to-trough decline %)."""
+    if len(prices) < 2:
+        return np.nan
+    running_max = prices.cummax()
+    drawdown = (prices - running_max) / running_max * 100
+    return drawdown.min()
+
+# %% [markdown]
+# ## 3. Collect Stock Data
+
+# %%
+def collect_stock_data(ticker, lookback_period='2y'):
+    """Collect metrics for one stock using yfinance."""
+    match = ticker_df[ticker_df['YFinance_Ticker'].astype(str).str.strip() == ticker]
+    company_name = match['Company_Name'].iloc[0] if len(match) > 0 else ticker
+    
+    data = {
+        'ticker': ticker,
+        'company_name': company_name,
+        'sector': None,
+        'industry': None,
+        'market_cap': np.nan,
+        'currency': None,
+        'pe_ratio': np.nan,
+        'forward_pe': np.nan,
+        'pb_ratio': np.nan,
+        'peg_ratio': np.nan,
+        'price_to_sales': np.nan,
+        'ev_to_ebitda': np.nan,
+        'dividend_yield': np.nan,
+        'roe': np.nan,
+        'roa': np.nan,
+        'profit_margin': np.nan,
+        'operating_margin': np.nan,
+        'debt_to_equity': np.nan,
+        'current_ratio': np.nan,
+        'quick_ratio': np.nan,
+        'revenue_growth': np.nan,
+        'earnings_growth': np.nan,
+        'beta': np.nan,
+        'momentum_3m': np.nan,
+        'momentum_6m': np.nan,
+        'volatility_6m': np.nan,
+        'volatility_1y': np.nan,
+        'sharpe_ratio_1y': np.nan,
+        'max_drawdown_1y': np.nan,
+        'current_price': np.nan,
+        'fifty_day_avg': np.nan,
+        'two_hundred_day_avg': np.nan,
+        'avg_volume': np.nan,
+        'shares_outstanding': np.nan,
+        'target_price': np.nan,
+        'num_analyst_opinions': np.nan,
+        'recommendation_mean': np.nan,
+        'recommendation_key': None,
+        'implied_upside_pct': np.nan,
+    }
+    
+    try:
+        stock = yf.Ticker(ticker)
+        info = stock.info
+        
+        data['sector'] = info.get('sector')
+        data['industry'] = info.get('industry')
+        data['market_cap'] = info.get('marketCap')
+        data['currency'] = info.get('currency', 'USD')
+        
+        data['pe_ratio'] = info.get('trailingPE')
+        data['forward_pe'] = info.get('forwardPE')
+        data['pb_ratio'] = info.get('priceToBook')
+        data['peg_ratio'] = info.get('pegRatio')
+        data['price_to_sales'] = info.get('priceToSalesTrailing12Months')
+        data['ev_to_ebitda'] = info.get('enterpriseToEbitda')
+        div_yield = info.get('dividendYield')
+        data['dividend_yield'] = div_yield * 100 if div_yield else np.nan
+        
+        roe = info.get('returnOnEquity')
+        data['roe'] = roe * 100 if roe else np.nan
+        roa = info.get('returnOnAssets')
+        data['roa'] = roa * 100 if roa else np.nan
+        pm = info.get('profitMargins')
+        data['profit_margin'] = pm * 100 if pm else np.nan
+        om = info.get('operatingMargins')
+        data['operating_margin'] = om * 100 if om else np.nan
+        data['debt_to_equity'] = info.get('debtToEquity')
+        data['current_ratio'] = info.get('currentRatio')
+        data['quick_ratio'] = info.get('quickRatio')
+        
+        rg = info.get('revenueGrowth')
+        data['revenue_growth'] = rg * 100 if rg else np.nan
+        eg = info.get('earningsGrowth')
+        data['earnings_growth'] = eg * 100 if eg else np.nan
+        
+        data['beta'] = info.get('beta')
+        data['current_price'] = info.get('currentPrice') or info.get('regularMarketPrice')
+        data['fifty_day_avg'] = info.get('fiftyDayAverage')
+        data['two_hundred_day_avg'] = info.get('twoHundredDayAverage')
+        data['avg_volume'] = info.get('averageVolume')
+        data['shares_outstanding'] = info.get('sharesOutstanding')
+        data['target_price'] = info.get('targetMeanPrice')
+        data['num_analyst_opinions'] = info.get('numberOfAnalystOpinions')
+        data['recommendation_mean'] = info.get('recommendationMean')
+        data['recommendation_key'] = info.get('recommendationKey')
+        
+        cur = data['current_price']
+        tgt = data['target_price']
+        if pd.notna(cur) and pd.notna(tgt) and cur > 0:
+            data['implied_upside_pct'] = (tgt - cur) / cur * 100
+        
+        # Historical metrics
+        hist = stock.history(period=lookback_period)
+        if len(hist) > 0:
+            returns = hist['Close'].pct_change().dropna()
+            data['momentum_3m'] = calculate_momentum(hist['Close'], 63)
+            data['momentum_6m'] = calculate_momentum(hist['Close'], 126)
+            if len(returns) >= 126:
+                data['volatility_6m'] = calculate_volatility(returns.tail(126))
+            if len(returns) >= 252:
+                data['volatility_1y'] = calculate_volatility(returns.tail(252))
+            data['sharpe_ratio_1y'] = calculate_sharpe(returns)
+            data['max_drawdown_1y'] = calculate_max_drawdown(hist['Close'])
+    except Exception as e:
+        pass
+    
+    return data
+
+# %%
+# Test on one ticker
+print("Testing data collection on AAPL...")
+test = collect_stock_data('AAPL')
+for k, v in list(test.items())[:12]:
+    print(f"  {k}: {v}")
+
+# %% [markdown]
+# ## 4. Batch Collection (All 999 Stocks)
+
+# %%
+results = []
+n = len(tickers)
+for i, ticker in enumerate(tickers):
+    if (i + 1) % 100 == 0 or i == 0:
+        print(f"Processing {i+1}/{n}...")
+    results.append(collect_stock_data(ticker))
+
+df = pd.DataFrame(results)
+print(f"\nCollected data for {len(df)} stocks.")
+print(f"Stocks with valid market cap: {df['market_cap'].notna().sum()}")
+print(f"Stocks with valid P/E: {df['pe_ratio'].notna().sum()}")
+print(f"Stocks with valid beta: {df['beta'].notna().sum()}")
+print(f"Stocks with valid Sharpe: {df['sharpe_ratio_1y'].notna().sum()}")
+
+# %% [markdown]
+# ## 5. Data Quality and Summary Statistics
+
+# %%
+numeric_cols = [c for c in df.columns if df[c].dtype in ('float64', 'int64')]
+print("Summary statistics (key metrics):")
+key_metrics = ['market_cap', 'pe_ratio', 'pb_ratio', 'roe', 'beta', 'momentum_3m', 'volatility_1y', 'sharpe_ratio_1y', 'implied_upside_pct']
+print(df[key_metrics].describe().round(2).to_string())
+
+# %%
+print("Sector distribution:")
+print(df['sector'].value_counts(dropna=False).head(15).to_string())
+print("\nAnalyst recommendation (proxy for sentiment) distribution:")
+print(df['recommendation_key'].value_counts(dropna=False).to_string())
+
+# %% [markdown]
+# ## 6. Screening Criteria and Composite Scores
+
+# %%
+# Add composite screening scores
+screen = df.copy()
+
+# Filter: must have market cap and price
+screen = screen[screen['market_cap'].notna() & (screen['market_cap'] > 0)]
+screen = screen[screen['current_price'].notna() & (screen['current_price'] > 0)]
+print(f"Stocks passing basic filter (valid market cap & price): {len(screen)}")
+
+# Size buckets (market cap in billions)
+screen['market_cap_bn'] = screen['market_cap'] / 1e9
+
+# Percentile ranks (0-100, higher = better for desirable traits)
+def safe_rank(s, ascending=True):
+    s_num = pd.to_numeric(s, errors='coerce')
+    valid = s_num.dropna()
+    if len(valid) == 0:
+        return pd.Series(np.nan, index=s.index)
+    return s_num.rank(pct=True, ascending=ascending) * 100
+
+# Quality: higher ROE, profit margin, current ratio = better
+screen['rank_roe'] = safe_rank(screen['roe'], True)
+screen['rank_profit_margin'] = safe_rank(screen['profit_margin'], True)
+screen['rank_current_ratio'] = safe_rank(screen['current_ratio'], True)
+
+# Value: lower P/E, P/B, PEG = better
+screen['rank_pe'] = safe_rank(screen['pe_ratio'], False)
+screen['rank_pb'] = safe_rank(screen['pb_ratio'], False)
+screen['rank_peg'] = safe_rank(screen['peg_ratio'], False)
+
+# Sentiment: higher implied upside, better recommendation mean (lower = better for 1-5 scale)
+screen['rank_implied_upside'] = safe_rank(screen['implied_upside_pct'], True)
+screen['rank_recommendation'] = safe_rank(screen['recommendation_mean'], False)  # 1=strong buy, 5=sell
+
+# Momentum: higher = better
+screen['rank_momentum_3m'] = safe_rank(screen['momentum_3m'], True)
+screen['rank_momentum_6m'] = safe_rank(screen['momentum_6m'], True)
+
+# Risk-adjusted: higher Sharpe, lower volatility, lower beta = better
+screen['rank_sharpe'] = safe_rank(screen['sharpe_ratio_1y'], True)
+screen['rank_volatility'] = safe_rank(screen['volatility_1y'], False)
+screen['rank_beta'] = safe_rank(screen['beta'], False)
+
+# Composite score (equal-weighted average of available ranks)
+rank_cols = ['rank_roe', 'rank_profit_margin', 'rank_pe', 'rank_implied_upside', 
+             'rank_momentum_6m', 'rank_sharpe', 'rank_volatility']
+screen['composite_score'] = screen[rank_cols].mean(axis=1)
+screen['composite_score'] = screen['composite_score'].clip(0, 100)
+
+print(f"Composite score range: {screen['composite_score'].min():.1f} - {screen['composite_score'].max():.1f}")
+
+# %% [markdown]
+# ## 7. Top Stocks by Various Criteria
+
+# %%
+display_cols = ['ticker', 'company_name', 'sector', 'market_cap_bn', 'pe_ratio', 'roe', 'beta', 
+                'momentum_6m', 'volatility_1y', 'sharpe_ratio_1y', 'implied_upside_pct', 'composite_score']
+
+print("=== Top 15 by Composite Score ===")
+top_composite = screen.nlargest(15, 'composite_score')[display_cols]
+display(top_composite.round(2))
+
+print("\n=== Top 15 by Sharpe Ratio (risk-adjusted return) ===")
+top_sharpe = screen.nlargest(15, 'sharpe_ratio_1y')[display_cols]
+display(top_sharpe.round(2))
+
+print("\n=== Top 15 by 6M Momentum ===")
+top_momentum = screen.nlargest(15, 'momentum_6m')[display_cols]
+display(top_momentum.round(2))
+
+print("\n=== Top 15 by Implied Upside (analyst sentiment proxy) ===")
+top_upside = screen.nlargest(15, 'implied_upside_pct')[display_cols]
+display(top_upside.round(2))
+
+print("\n=== Top 15 by ROE (quality) ===")
+top_roe = screen.nlargest(15, 'roe')[display_cols]
+display(top_roe.round(2))
+
+# %%
+print("=== Low volatility (potential defensive) - top 15 by rank_volatility ===")
+low_vol = screen.nlargest(15, 'rank_volatility')[display_cols]
+display(low_vol.round(2))
+
+print("\n=== Large cap (market cap > $50B) - top 15 by composite score ===")
+large = screen[screen['market_cap_bn'] >= 50].nlargest(15, 'composite_score')[display_cols]
+display(large.round(2))
+
+# %% [markdown]
+# ## 8. Visualizations
+
+# %%
+if HAS_PLOTTING:
+    fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+    
+    # Beta vs Sharpe
+    ax = axes[0, 0]
+    valid = screen.dropna(subset=['beta', 'sharpe_ratio_1y'])
+    ax.scatter(valid['beta'], valid['sharpe_ratio_1y'], alpha=0.5, s=20)
+    ax.set_xlabel('Beta')
+    ax.set_ylabel('Sharpe Ratio (1Y)')
+    ax.set_title('Beta vs Sharpe Ratio')
+    ax.axhline(0, color='gray', linestyle='--')
+    
+    # Momentum vs Volatility
+    ax = axes[0, 1]
+    valid = screen.dropna(subset=['momentum_6m', 'volatility_1y'])
+    ax.scatter(valid['volatility_1y'] * 100, valid['momentum_6m'], alpha=0.5, s=20)
+    ax.set_xlabel('Volatility 1Y (%)')
+    ax.set_ylabel('Momentum 6M (%)')
+    ax.set_title('Volatility vs Momentum')
+    ax.axhline(0, color='gray', linestyle='--')
+    
+    # Sector composite score
+    ax = axes[1, 0]
+    sector_scores = screen.groupby('sector')['composite_score'].agg(['mean', 'count']).reset_index()
+    sector_scores = sector_scores[sector_scores['count'] >= 10]
+    sector_scores.sort_values('mean', inplace=True)
+    ax.barh(sector_scores['sector'], sector_scores['mean'])
+    ax.set_xlabel('Avg Composite Score')
+    ax.set_title('Average Composite Score by Sector (n greater than 10)')
+    
+    # Distribution of composite score
+    ax = axes[1, 1]
+    ax.hist(screen['composite_score'].dropna(), bins=40, edgecolor='white', alpha=0.8)
+    ax.set_xlabel('Composite Score')
+    ax.set_ylabel('Count')
+    ax.set_title('Distribution of Composite Screening Score')
+    
+    plt.tight_layout()
+    plt.show()
+else:
+    print("Install matplotlib and seaborn for visualizations.")
+
+# %% [markdown]
+# ## 9. Export Screened Results
+
+# %%
+# Save full screened dataset
+out_path = COURSEWORK_DIR / 'stock_screening_results.csv'
+screen.to_csv(out_path, index=False)
+print(f"Full results saved to {out_path}")
+
+# Save top 100 by composite score
+top100 = screen.nlargest(100, 'composite_score')
+top100_path = COURSEWORK_DIR / 'stock_screening_top100.csv'
+top100[display_cols].to_csv(top100_path, index=False)
+print(f"Top 100 saved to {top100_path}")
+\end{minted}
+
+\subsubsection*{3a. Importing Stocks}
+This code imports historical price data for the selected tickers from \texttt{yfinance}, isolates closing prices, standardises the date column, and converts the result into a sorted Polars DataFrame for downstream return and risk calculations.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+import yfinance as yf
+import polars as pl
+
+# Define the tickers
+tickers = ["UTG", "BYD", "PRU", "VRSN", "BKNG", "CQP"]
+# tickers = ["UTG", "BYD", "PRU", "VRSN", "BKNG", "MSFT"]
+
+# Download historical price data
+# Using a reasonable date range (e.g., last 5 years)
+raw_prices = yf.download(tickers, start="2015-12-31", end="2026-01-01", progress=False)
+
+# yfinance returns a pandas DataFrame, often with a MultiIndex for columns
+if getattr(raw_prices.columns, "nlevels", 1) > 1:
+    close_prices = raw_prices.xs("Close", axis=1, level=0)
+else:
+    close_prices = raw_prices
+
+# Convert to Polars with an explicit Date column
+close_prices = close_prices.reset_index()
+date_col = close_prices.columns[0]
+if date_col != "Date":
+    close_prices = close_prices.rename(columns={date_col: "Date"})
+
+prices = pl.from_pandas(close_prices)
+prices = prices.with_columns(pl.col("Date").cast(pl.Datetime, strict=False)).sort("Date")
+
+ticker_cols = [c for c in prices.columns if c != "Date"]
+print(f"Downloaded prices for {len(ticker_cols)} tickers")
+print(f"Date range: {prices['Date'].min()} to {prices['Date'].max()}")
+print("\nFirst few rows:")
+display(prices.head())
+print("\nLast few rows:")
+display(prices.tail())
+\end{minted}
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+# Compare with data from the XLSX file
+data_path = "instructions/FR2209_assessment_data.xlsx"
+data = pl.read_excel(data_path, sheet_name="FR2209_assessment_data")
+data = data.with_columns(pl.col("date").cast(pl.Datetime, strict=False)).sort("date")
+print("\nData from XLSX file:")
+display(data.head())
+\end{minted}
+
+\subsubsection*{3b. Monthly Returns, Return Standard Deviation, and Sharpe Ratio for Selected Stocks}
+This block resamples daily prices to month-end observations, computes monthly percentage returns for each stock, and then summarises mean return, standard deviation, and Sharpe ratio to compare absolute and risk-adjusted performance across assets.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+import polars as pl
+import numpy as np
+
+# Assumes a Polars DataFrame named `prices` already exists with a Date column
+if "Date" not in prices.columns:
+    raise ValueError("Expected a 'Date' column in prices.")
+
+# Keep Date + numeric columns only (stock price columns)
+numeric_cols = [
+    c
+    for c in prices.columns
+    if c != "Date" and prices[c].dtype in pl.NUMERIC_DTYPES
+]
+price_data = prices.select(["Date"] + numeric_cols).sort("Date")
+
+# Monthly prices (month-end) and monthly simple returns
+monthly_prices = (
+    price_data
+    .group_by_dynamic("Date", every="1mo", period="1mo", closed="right", label="right")
+    .agg([pl.col(c).last().alias(c) for c in numeric_cols])
+    .sort("Date")
+)
+monthly_returns = monthly_prices.with_columns([
+    pl.col(c).pct_change().alias(c) for c in numeric_cols
+]).drop_nulls()
+
+# Performance table
+rf_monthly = 0.0  # change if needed
+summary = pl.DataFrame({
+    "Ticker": numeric_cols,
+    "Mean Monthly Return": [monthly_returns[c].mean() for c in numeric_cols],
+    "Monthly Std Dev": [monthly_returns[c].std() for c in numeric_cols],
+})
+summary = summary.with_columns(
+    ((pl.col("Mean Monthly Return") - rf_monthly) / pl.col("Monthly Std Dev")).alias("Sharpe Ratio")
+).sort("Sharpe Ratio", descending=True)
+
+print("Monthly return summary by stock:")
+display(summary)
+
+# Short automatic commentary
+best_ret = summary.sort("Mean Monthly Return", descending=True).row(0)[0]
+best_sharpe = summary.sort("Sharpe Ratio", descending=True).row(0)[0]
+most_volatile = summary.sort("Monthly Std Dev", descending=True).row(0)[0]
+least_volatile = summary.sort("Monthly Std Dev", descending=False).row(0)[0]
+
+print("\nCommentary:")
+print(f"- Highest average monthly return: {best_ret}.")
+print(f"- Best risk-adjusted performance (Sharpe): {best_sharpe}.")
+print(f"- Most volatile stock: {most_volatile}.")
+print(f"- Least volatile stock: {least_volatile}.")
+print("- Compare mean return and volatility jointly: a higher return is preferable only if accompanied by proportionate risk.")
+\end{minted}
+
+\subsubsection*{3c. Covariance Matrix}
+This section computes the covariance and correlation matrices for the selected assets using the assessment dataset, providing the dependence structure required for mean--variance optimisation and diversification analysis.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+# Now calculate covariances and correlations using the xlsx data
+# `data` is a Polars DataFrame, so compute covariance via pandas
+covariances = data.select(selected_tickers).to_pandas().cov()
+correlations = data.select(selected_tickers).to_pandas().corr()
+
+covariances
+correlations
+\end{minted}
+
+\subsubsection*{3d. Long-Only Portfolio Weightings}
+The following code generates all feasible long-only portfolio weight vectors at a 0.10 increment, enforces the full-investment constraint (weights sum to one), and stores the resulting combinations for exhaustive frontier evaluation.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+def generate_weight_vectors(n_assets: int, step: float = 0.10) -> list[tuple]:
+    """Generate all long-only weight vectors where weights are multiples of `step` and sum to 1.0."""
+    total_units = round(1.0 / step)  # e.g. 10 for step=0.10
+
+    def _generate(n: int, remaining: int):
+        if n == 1:
+            yield (remaining * step,)
+            return
+        for w in range(remaining + 1):
+            for rest in _generate(n - 1, remaining - w):
+                yield (w * step,) + rest
+
+    return list(_generate(n_assets, total_units))
+
+
+asset_names = [c for c in monthly_returns.columns if c != "Date"]
+n_stocks = len(asset_names)
+step_size = 0.10
+
+weight_vectors = generate_weight_vectors(n_stocks, step=step_size)
+weights_df = pl.DataFrame(weight_vectors, schema=asset_names)
+
+# Verify: all rows sum to 1.0 (within floating-point tolerance)
+row_sums = weights_df.select(pl.sum_horizontal(pl.all()).alias("row_sum"))["row_sum"].to_numpy()
+assert np.allclose(row_sums, 1.0), "Weights must sum to 1.0"
+
+print(f"Step size: {step_size} (weights in {{0, 0.1, 0.2, ..., 1.0}})")
+print(f"Number of long-only portfolios: {weights_df.height}")
+print("\nFirst 15 weight vectors:")
+display(weights_df.head(15))
+print("\nLast 10 weight vectors:")
+display(weights_df.tail(10))
+\end{minted}
+
+
+\subsubsection*{3e. Portfolio Frontier}
+This block evaluates each feasible portfolio to compute expected return, volatility, and Sharpe ratio, then visualises the feasible set in mean--variance space to identify the efficient frontier region.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+import matplotlib.pyplot as plt
+
+# Expected returns and covariance (historical estimates = future expectations)
+returns_matrix = monthly_returns.select(asset_names).to_numpy()
+mu_vec = returns_matrix.mean(axis=0)
+Sigma_mat = np.cov(returns_matrix, rowvar=False, ddof=1)
+stock_mean = mu_vec
+stock_std = returns_matrix.std(axis=0, ddof=1)
+
+# Ensure column alignment
+W = weights_df.select(asset_names).to_numpy()
+
+# Portfolio expected return
+port_expected_return = W @ mu_vec
+
+# Portfolio variance
+port_variance = np.einsum("ij,jk,ik->i", W, Sigma_mat, W)
+port_std = np.sqrt(np.maximum(port_variance, 0))
+
+# Sharpe ratio (rf_monthly from earlier cell)
+port_sharpe = (port_expected_return - rf_monthly) / port_std
+
+# Store in Polars DataFrame
+portfolio_stats = pl.DataFrame({
+    "Expected Return": port_expected_return,
+    "Std Dev": port_std,
+    "Sharpe Ratio": port_sharpe,
+})
+
+# Plot: feasible set (expected return vs standard deviation)
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.scatter(port_std, port_expected_return, c=port_sharpe, cmap="viridis", s=8, alpha=0.7)
+cb = plt.colorbar(ax.collections[0], ax=ax, label="Sharpe Ratio")
+
+# Plot individual stocks for reference
+ax.scatter(
+    stock_std,
+    stock_mean,
+    c="red",
+    s=120,
+    marker="*",
+    edgecolors="black",
+    linewidths=1.5,
+    label="Individual stocks",
+    zorder=5,
+)
+for ticker, s, m in zip(asset_names, stock_std, stock_mean):
+    ax.annotate(ticker, (s, m), xytext=(5, 5), textcoords="offset points", fontsize=9, fontweight="bold")
+
+ax.set_xlabel("Standard deviation (monthly)")
+ax.set_ylabel("Expected return (monthly)")
+ax.set_title("Feasible set of portfolios (expected return vs volatility)")
+ax.legend(loc="upper left")
+ax.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+
+# Summary statistics
+print("Portfolio statistics (sample):")
+display(portfolio_stats.head(10))
+\end{minted}
+
+\subsubsection*{3f. Portfolio Recommendations (M and S)}
+Here, the script identifies two key portfolios from the feasible set: portfolio M (minimum-variance) and portfolio S (maximum-Sharpe), and reports their weights and summary statistics as practical allocation candidates.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+# Portfolio M: minimises risk; Portfolio S: maximises Sharpe
+idx_M = int(np.argmin(port_std))
+idx_S = int(np.argmax(port_sharpe))
+
+portfolio_M_arr = np.array(weights_df.row(idx_M))
+portfolio_S_arr = np.array(weights_df.row(idx_S))
+portfolio_M = dict(zip(asset_names, portfolio_M_arr))
+portfolio_S = dict(zip(asset_names, portfolio_S_arr))
+stats_M = portfolio_stats.row(idx_M, named=True)
+stats_S = portfolio_stats.row(idx_S, named=True)
+
+print("=== Portfolio M (Minimise risk) ===")
+print("Weights:", {k: v for k, v in portfolio_M.items() if v > 0})
+print(f"Expected return: {stats_M['Expected Return']:.4%}, Std dev: {stats_M['Std Dev']:.4%}")
+
+print("\n=== Portfolio S (Maximise Sharpe ratio) ===")
+print("Weights:", {k: v for k, v in portfolio_S.items() if v > 0})
+print(f"Expected return: {stats_S['Expected Return']:.4%}, Std dev: {stats_S['Std Dev']:.4%}")
+
+# Analytic Markowitz frontier (unconstrained weights; short-selling allowed)
+mu_col = mu_vec.reshape(-1, 1)
+ones_n = np.ones((len(mu_col), 1))
+Sigma_inv = np.linalg.inv(Sigma_mat)
+A = float(ones_n.T @ Sigma_inv @ ones_n)
+B = float(ones_n.T @ Sigma_inv @ mu_col)
+C = float(mu_col.T @ Sigma_inv @ mu_col)
+D = A * C - B**2
+
+# Efficient (upper) branch only: mu >= mu_MVP
+mu_mvp = B / A
+mu_grid_eff = np.linspace(mu_mvp, max(float(np.max(port_expected_return)), float(np.max(mu_vec))), 250)
+sigma_frontier_eff = np.sqrt(np.maximum((A * mu_grid_eff**2 - 2 * B * mu_grid_eff + C) / D, 0))
+
+# Long-only efficient edge from the generated feasible set
+order = np.argsort(port_std)
+std_sorted = port_std[order]
+ret_sorted = port_expected_return[order]
+cummax_ret = np.maximum.accumulate(ret_sorted)
+efficient_mask = np.isclose(ret_sorted, cummax_ret, atol=1e-12)
+efficient_std = std_sorted[efficient_mask]
+efficient_ret = ret_sorted[efficient_mask]
+
+# Plot: Question 5 feasible set + frontier overlays
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.scatter(port_std, port_expected_return, c=port_sharpe, cmap="viridis", s=8, alpha=0.7)
+plt.colorbar(ax.collections[0], ax=ax, label="Sharpe Ratio")
+
+ax.plot(
+    efficient_std,
+    efficient_ret,
+    color="black",
+    linewidth=2.2,
+    label="Efficient edge (long-only grid)",
+    zorder=9,
+)
+
+ax.plot(
+    sigma_frontier_eff,
+    mu_grid_eff,
+    "b--",
+    linewidth=2.0,
+    label="Analytic frontier (unconstrained)",
+    zorder=8,
+)
+
+ax.scatter(stock_std, stock_mean, c="red", s=120, marker="*",
+           edgecolors="black", linewidths=1.5, label="Individual stocks", zorder=5)
+for ticker, s, m in zip(asset_names, stock_std, stock_mean):
+    ax.annotate(ticker, (s, m), xytext=(5, 5), textcoords="offset points", fontsize=9, fontweight="bold")
+
+ax.scatter(stats_M["Std Dev"], stats_M["Expected Return"], c="blue", s=400, marker="o",
+           edgecolors="white", linewidths=2, label="M (min risk)", zorder=10)
+ax.annotate("M", (stats_M["Std Dev"], stats_M["Expected Return"]),
+            ha="center", va="center", fontsize=14, fontweight="bold", color="white")
+
+ax.scatter(stats_S["Std Dev"], stats_S["Expected Return"], c="orange", s=400, marker="s",
+           edgecolors="white", linewidths=2, label="S (max Sharpe)", zorder=10)
+ax.annotate("S", (stats_S["Std Dev"], stats_S["Expected Return"]),
+            ha="center", va="center", fontsize=14, fontweight="bold", color="white")
+
+ax.set_xlabel("Standard deviation (monthly)")
+ax.set_ylabel("Expected return (monthly)")
+ax.set_title("Feasible set with efficient edge and analytic frontier")
+ax.legend(loc="upper left")
+ax.grid(True, alpha=0.3)
+ax.set_xlim(left=-0.001)
+plt.tight_layout()
+plt.show()
+\end{minted}
+
+\subsubsection*{3g. Portfolio Recommendations (1\% Target)}
+This section constructs a target-return strategy (1\% monthly) by combining the risk-free asset with portfolio S along the capital market line, and contrasts its risk profile with the best stock-only alternative at a similar expected return.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+# Target: 1% expected return per month
+target_return = 0.01
+
+# Optimal strategy: mix risk-free asset with Portfolio S (max Sharpe)
+# E[r] = w_rf * rf + w_S * mu_S = target  =>  w_S = (target - rf) / (mu_S - rf)
+mu_S = stats_S["Expected Return"]
+sigma_S = stats_S["Std Dev"]
+w_S = (target_return - rf_monthly) / (mu_S - rf_monthly)
+w_rf = 1 - w_S
+
+# Combined portfolio: volatility comes only from the risky fraction
+sigma_optimal = w_S * sigma_S
+
+print("=== Optimal strategy: mix risk-free + Portfolio S ===")
+print(f"Invest {w_rf:.2%} in risk-free asset, {w_S:.2%} in Portfolio S")
+print(f"Stock allocation within S: { {k: v for k, v in portfolio_S.items() if v > 0} }")
+print("\nResulting portfolio:")
+print(f"  Expected return: {target_return:.2%}")
+print(f"  Standard deviation: {sigma_optimal:.4%}")
+
+# Alternative: stock-only portfolio with E[r] closest to 1% return
+deviation = np.abs(port_expected_return - target_return)
+idx_stock_only = int(np.argmin(deviation))
+portfolio_stock_only_arr = np.array(weights_df.row(idx_stock_only))
+portfolio_stock_only = dict(zip(asset_names, portfolio_stock_only_arr))
+stats_stock_only = portfolio_stats.row(idx_stock_only, named=True)
+sigma_stock_only = stats_stock_only["Std Dev"]
+
+print("\n=== Stock-only alternative (closest to 1% return) ===")
+print("Weights:", {k: v for k, v in portfolio_stock_only.items() if v > 0})
+print(f"Expected return: {stats_stock_only['Expected Return']:.4%}")
+print(f"Standard deviation: {sigma_stock_only:.4%}")
+
+print("\n=== Comparison ===")
+print(f"Volatility reduction: {(sigma_stock_only - sigma_optimal) / sigma_stock_only:.1%}")
+print("The rf + S mix achieves the same 1% return with lower risk.")
+
+# Plot: mark both strategies
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.scatter(port_std, port_expected_return, c=port_sharpe, cmap="viridis", s=8, alpha=0.7)
+plt.colorbar(ax.collections[0], ax=ax, label="Sharpe Ratio")
+ax.scatter(stock_std, stock_mean, c="red", s=80, marker="*",
+           edgecolors="black", linewidths=1, label="Individual stocks", zorder=5)
+
+# Capital market line (rf to S)
+ax.plot([0, sigma_S], [rf_monthly, mu_S], "k--", linewidth=2, label="Capital market line (rf → S)")
+# Optimal mix (on CML)
+ax.scatter(sigma_optimal, target_return, c="green", s=300, marker="D", edgecolors="white",
+           linewidths=2, label="Optimal: rf + S (1% target)", zorder=10)
+ax.annotate("rf+S", (sigma_optimal, target_return), ha="center", va="center",
+            fontsize=11, fontweight="bold", color="white")
+# Stock-only alternative
+ax.scatter(sigma_stock_only, stats_stock_only["Expected Return"], c="purple", s=200, marker="^",
+           edgecolors="white", linewidths=2, label="Stock-only (~1% return)", zorder=10)
+ax.annotate("Stock-only", (sigma_stock_only, stats_stock_only["Expected Return"]),
+            xytext=(10, 0), textcoords="offset points", fontsize=9, fontweight="bold")
+
+ax.set_xlabel("Standard deviation (monthly)")
+ax.set_ylabel("Expected return (monthly)")
+ax.set_title("1% return target: rf + S vs stock-only")
+ax.legend(loc="upper left")
+ax.grid(True, alpha=0.3)
+ax.set_xlim(left=-0.001)
+plt.tight_layout()
+plt.show()
+\end{minted}
+
+\subsubsection*{3h. Monthly Returns of Portfolio S}
+The code below derives the monthly return series for portfolio S, computes descriptive statistics (including skewness and kurtosis), and visualises both the time-series behaviour and the return distribution.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+from scipy.stats import skew, kurtosis
+
+# Portfolio S (max Sharpe) returns in each month: r_S,t = w'S @ r_t
+w_S_weights = np.array([portfolio_S[t] for t in asset_names])
+returns_vals = monthly_returns.select(asset_names).to_numpy() @ w_S_weights
+returns_S = pl.DataFrame({
+    "Date": monthly_returns["Date"],
+    "Return_S": returns_vals,
+})
+
+# Summary statistics
+stats_S_series = pl.DataFrame({
+    "Metric": [
+        "Mean (monthly)",
+        "Std dev (monthly)",
+        "Skewness",
+        "Kurtosis",
+        "Min",
+        "Max",
+        "Sharpe ratio",
+    ],
+    "Value": [
+        float(np.mean(returns_vals)),
+        float(np.std(returns_vals, ddof=1)),
+        float(skew(returns_vals, bias=False)),
+        float(kurtosis(returns_vals, fisher=True, bias=False)),
+        float(np.min(returns_vals)),
+        float(np.max(returns_vals)),
+        float((np.mean(returns_vals) - rf_monthly) / np.std(returns_vals, ddof=1)),
+    ],
+})
+print("Portfolio S return series — statistical features:")
+display(stats_S_series)
+
+# Plot: time series of monthly returns
+fig, ax = plt.subplots(figsize=(12, 4))
+date_labels = [d.strftime("%Y-%m") for d in returns_S["Date"].to_list()]
+ax.bar(date_labels, returns_vals, width=0.8, color="steelblue", edgecolor="white", alpha=0.8)
+ax.axhline(np.mean(returns_vals), color="red", linestyle="--", linewidth=1.5, label=f"Mean: {np.mean(returns_vals):.2%}")
+ax.axhline(0, color="gray", linewidth=0.5)
+ax.set_xlabel("Month")
+ax.set_ylabel("Monthly return")
+ax.set_title("Portfolio S (max Sharpe) — monthly returns over sample")
+ax.legend(loc="upper right")
+ax.grid(True, alpha=0.3)
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+plt.show()
+
+# Histogram of returns
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.hist(returns_vals, bins=20, color="steelblue", edgecolor="white", alpha=0.8)
+ax.axvline(np.mean(returns_vals), color="red", linestyle="--", linewidth=2, label=f"Mean: {np.mean(returns_vals):.2%}")
+ax.axvline(0, color="gray", linewidth=0.5)
+ax.set_xlabel("Monthly return")
+ax.set_ylabel("Frequency")
+ax.set_title("Distribution of Portfolio S monthly returns")
+ax.legend()
+ax.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+\end{minted}
+
+\subsubsection*{3i. Risk Factor Returns}
+This block imports monthly factor returns (XSMKT, SMB, HML, RMW, CMA), cleans and aligns the dataset, then plots factor dynamics and summary statistics to support subsequent attribution analysis.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+import polars as pl
+import matplotlib.pyplot as plt
+
+# Load factor return data (monthly percentage-point returns)
+factors_path = "instructions/FR2209_assessment_data_factors.xlsx"
+factors = pl.read_excel(factors_path)
+
+# Parse and clean
+factor_cols = ["XSMKT", "SMB", "HML", "RMW", "CMA"]
+factors = (
+    factors
+    .with_columns(pl.col("date").cast(pl.Datetime, strict=False))
+    .select(["date"] + factor_cols)
+    .with_columns([pl.col(c).cast(pl.Float64, strict=False) for c in factor_cols])
+    .sort("date")
+)
+
+# Quick check
+print("Factor data preview:")
+display(factors.head())
+
+# Plot all factors in separate aligned panels
+fig, axes = plt.subplots(nrows=5, ncols=1, figsize=(12, 12), sharex=True)
+for i, col in enumerate(factor_cols):
+    axes[i].plot(factors["date"].to_list(), factors[col].to_list(), linewidth=1.2, color="tab:blue")
+    axes[i].axhline(0, color="black", linewidth=0.8, alpha=0.7)
+    axes[i].set_ylabel(f"{col}\n(% pts)")
+    axes[i].grid(True, alpha=0.25)
+    axes[i].set_title(f"{col} monthly returns", fontsize=11, loc="left")
+
+axes[-1].set_xlabel("Date")
+fig.suptitle("International risk factor returns (developed markets)", fontsize=14, y=0.995)
+plt.tight_layout()
+plt.show()
+
+# Compact descriptive statistics for interpretation
+factor_summary = pl.DataFrame({
+    "Factor": factor_cols,
+    "Mean": [factors[c].mean() for c in factor_cols],
+    "Std Dev": [factors[c].std() for c in factor_cols],
+    "Min": [factors[c].min() for c in factor_cols],
+    "Max": [factors[c].max() for c in factor_cols],
+})
+print("\nDescriptive statistics (monthly % points):")
+display(factor_summary)
+\end{minted}
+
+\subsubsection*{3j. Multivariate Regression}
+The following code runs a multivariate OLS regression of portfolio S returns on the five risk factors after aligning observations by month, and reports coefficient estimates, significance metrics, and model fit statistics.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+import statsmodels.api as sm
+
+# Align portfolio returns (part a) with factor returns (part b) on common month (YYYY-MM)
+# returns_S is in decimal form (e.g., 0.01 = 1%), while factors are in percentage points.
+# Convert portfolio returns to percentage points for unit consistency.
+returns_S_pp = (
+    returns_S
+    .with_columns((pl.col("Return_S") * 100).alias("Portfolio_Return_pp"))
+    .with_columns(pl.col("Date").dt.strftime("%Y-%m").alias("YearMonth"))
+    .select(["Date", "YearMonth", "Portfolio_Return_pp"])
+)
+
+factors_monthly = (
+    factors
+    .with_columns(pl.col("date").dt.strftime("%Y-%m").alias("YearMonth"))
+    .select(["date", "YearMonth", "XSMKT", "SMB", "HML", "RMW", "CMA"])
+)
+
+reg_df = (
+    returns_S_pp
+    .join(factors_monthly, on="YearMonth", how="inner")
+    .drop_nulls()
+)
+
+if reg_df.height == 0:
+    raise ValueError("No overlapping monthly observations between returns_S and factors after month alignment.")
+
+Y = reg_df["Portfolio_Return_pp"].to_numpy()
+X_raw = reg_df.select(["XSMKT", "SMB", "HML", "RMW", "CMA"]).to_numpy()
+X = sm.add_constant(X_raw)
+
+ols_model = sm.OLS(Y, X).fit()
+
+print(f"Regression sample size: {reg_df.height} months")
+display(ols_model.summary2())
+
+# Compact coefficient table for report
+param_names = ["const", "XSMKT", "SMB", "HML", "RMW", "CMA"]
+coef_table = pl.DataFrame({
+    "Term": param_names,
+    "Coefficient": ols_model.params,
+    "Std Error": ols_model.bse,
+    "t-Stat": ols_model.tvalues,
+    "p-Value": ols_model.pvalues,
+})
+print("\nCoefficient estimates:")
+display(coef_table)
+
+print(f"R-squared: {ols_model.rsquared:.3f}")
+print(f"Adjusted R-squared: {ols_model.rsquared_adj:.3f}")
+\end{minted}
+
+\subsubsection*{4. Portfolio Weighting}
+The following code determined our portfolio weightings objectively.
+
+\begin{minted}[fontsize=\small,breaklines]{python}
+# Constrained max-Sharpe portfolio: each stock must have at least 5%
+from scipy.optimize import minimize
+
+assets = tickers.copy()
+asset_to_idx = {a: i for i, a in enumerate(asset_names)}
+idx = [asset_to_idx[a] for a in assets]
+mu_vec_opt = mu_vec[idx]
+Sigma_opt = Sigma_mat[np.ix_(idx, idx)]
+n = len(assets)
+
+# Bounds enforce w_i in [5%, 100%]
+bounds = [(0.05, 1.0)] * n
+
+# Fully invested constraint
+constraints = [
+    {"type": "eq", "fun": lambda w: np.sum(w) - 1.0}
+ ]
+
+w0 = np.repeat(1.0 / n, n)
+
+
+def portfolio_volatility(w):
+    return np.sqrt(max(w @ Sigma_opt @ w, 0.0))
+
+
+def negative_sharpe(w):
+    vol = portfolio_volatility(w)
+    if vol <= 0:
+        return 1e9
+    ret = w @ mu_vec_opt
+    return -((ret - rf_monthly) / vol)
+
+
+result = minimize(
+    negative_sharpe,
+    x0=w0,
+    method="SLSQP",
+    bounds=bounds,
+    constraints=constraints,
+    options={"maxiter": 1000, "ftol": 1e-10}
+)
+
+if not result.success:
+    raise RuntimeError(f"Optimization failed: {result.message}")
+
+w_star = result.x
+ret_star = float(w_star @ mu_vec_opt)
+vol_star = float(portfolio_volatility(w_star))
+sharpe_star = float((ret_star - rf_monthly) / vol_star)
+
+constrained_weights = pl.DataFrame({
+    "Asset": assets,
+    "weight_5pct_min": w_star,
+})
+
+print("Optimal weights with min 5% per stock:")
+display(
+    constrained_weights
+    .with_columns((pl.col("weight_5pct_min") * 100).alias("weight (%)"))
+    .select(["Asset", "weight (%)"])
+)
+
+print("Portfolio stats (monthly):")
+print(f"Expected return: {ret_star:.4%}")
+print(f"Standard deviation: {vol_star:.4%}")
+print(f"Sharpe ratio: {sharpe_star:.4f}")
+\end{minted}
+
+% The following Python programme solves a quadratic equation $ax^2 + bx + c = 0$ using the discriminant.
+% \begin{minted}[fontsize=\small,breaklines]{python}
+% import cmath
+
+% def solve_quadratic(a, b, c):
+%     if a == 0:
+%         raise ValueError("Coefficient a must be non-zero for a quadratic equation.")
+
+%     discriminant = b**2 - 4*a*c
+%     root1 = (-b + cmath.sqrt(discriminant)) / (2*a)
+%     root2 = (-b - cmath.sqrt(discriminant)) / (2*a)
+%     return root1, root2
+
+% if __name__ == "__main__":
+%     a, b, c = 1, -3, 2
+%     r1, r2 = solve_quadratic(a, b, c)
+%     print(f"Roots: {r1}, {r2}")
+% \end{minted}
+
+\subsubsection*{5. Final Tickers CSV}
+Note, that in order to use the stock screening application, the following CSV file is required (to map to Yahoo Finance).
+
+\begin{longtable}{lll}
+\caption{Tickers for Stock Screening} \label{tab:tickers} \\
+\hline
+\textbf{Ticker} & \textbf{Exchange} & \textbf{Company Name} \\ \hline
+\endfirsthead % Headers for the very first page
+
+\hline
+\textbf{Ticker} & \textbf{Exchange} & \textbf{Company Name} (Continued) \\ \hline
+\endhead % Headers for all subsequent pages
+
+\hline
+\multicolumn{3}{r}{Continued on next page...} \\
+\endfoot % Footer for all pages except the last
+
+\hline
+\endlastfoot % Footer for the very last page only
+AMZN & AMZN & AMAZON.COM INCO. \\
+NVDA & NVDA & NVIDIA CORP. \\
+META & META & META PLATFORMS INCO. \\
+GOOGL & GOOGL & ALPHABET INCO. \\
+TSLA & TSLA & TESLA INCO. \\
+TCNT & TCNT & TENCENT HOLDINGS LTD. \\
+V & V & VISA INCO. \\
+AVGO & AVGO & BROADCOM PTE LTD. \\
+MA & MA & MASTERCARD INCO. \\
+ABBV & ABBV & ABBVIE INCO. \\
+CSCO & CSCO & CISCO SYSTEMS INCO. \\
+COST & COST & COSTCO WHOLESALE CORP. \\
+NFLX & NFLX & NETFLIX INCO. \\
+ASML & ASML & ASML HOLDING NV \\
+CCBN & 3988.HK & CHINA CON.BK.CORPORATION \\
+CHT & CHT & CHINA MOBILE LTD. \\
+CRM & CRM & SALESFORCE INCO. \\
+PM & PM & PHILIP MORRIS INTL.INCO. \\
+HSBA & HSBA.L & HSBC HOLDINGS PLC. \\
+AZN & AZN & ASTRAZENECA PLC. \\
+ACN & ACN & ACCENTURE PLC. \\
+SHEL & SHEL & SHELL PLC \\
+RMS & RMS.PA & HERMES INTERNATIONAL \\
+ABI & ABI.BR & ANHEUSER-BUSCH INBEV SA \\
+TMUS & TMUS & T-MOBILE US INCO. \\
+QCOM & QCOM & QUALCOMM INCO. \\
+SIE & SIE.DE & SIEMENS AG \\
+MS & MS & MORGAN STANLEY \\
+CBAX & CBA.AX & COMMONWEALTH BK.OF AUS. \\
+PYPL & PYPL & PAYPAL HOLDINGS INCO. \\
+IND & ITX.MC & INDITEX SA \\
+GS & GS & THE GOLDMAN SACHS GPIN. \\
+AGP & 1299.HK & AIA GROUP LTD. \\
+INTU & INTU & INTUIT INCO. \\
+DTE & DTE & DEUTSCHE TELEKOM AG \\
+LMT & LMT & LOCKHEED MARTIN CORP. \\
+SBUX & SBUX & STARBUCKS CORP. \\
+BLK & BLK & BLACKROCK FINANCE INCO. \\
+BKNG & BKNG & BOOKING HOLDINGS INCO. \\
+GILD & GILD & GILEAD SCIENCES INCO. \\
+UPS & UPS & UNITED PARCEL SER.INCO. \\
+CDI & CDI.PA & CHRISTIAN DIOR SA \\
+AIRS & AIRS & AIRBUS SE \\
+SFTB & 9984.T & SOFTBANK GROUP CORP. \\
+MITF & 8306.T & MITSUB.UFJ FINL.GP.INCO. \\
+ISRG & ISRG & INTUITIVE SURGICAL INCO. \\
+NOW & NOW & SERVICENOW INCO. \\
+AMT & AMT & AMERICAN TOWER CORP. \\
+ELV & ELV & ELEVANCE HEALTH INCO. \\
+MDLZ & MDLZ & MONDELEZ INTL.INCO. \\
+CB & CB & CHUBB LTD. \\
+CHTR & CHTR & CHARTER COMMS.INCO. \\
+CSLX & CSL.AX & CSL LTD. \\
+BNP & BNP.PA & BNP PARIBAS \\
+PLD & PLD & PROLOGIS INCO. \\
+EQNR & EQNR & EQUINOR ASA \\
+MBG & MBG & MERCEDES-BENZ GROUP AG \\
+CNOO & 0883.HK & CNOOC LTD. \\
+DDIC & 9433.T & KDDI CORP. \\
+ENEL & ENEL.MI & ENEL SPA \\
+BSX & BSX & BOSTON SCIENTIFIC CORP. \\
+SHOP & SHOP & SHOPIFY INCO. \\
+CME & CME & CME GROUP INCO. \\
+VRTX & VRTX & VERTEX PHARMS.INCO. \\
+RETA & 9983.T & FAST RETAILING CO.LTD. \\
+BAYN & BAYN.DE & BAYER AG \\
+BAS & BAS.SW & BASF SE \\
+ZTS & ZTS & ZOETIS INCO. \\
+BN & BN & BROOKFIELD CORP. \\
+REGN & REGN & REGENERON PHARMS.INCO. \\
+RHCL & 6098.T & RECRUIT HOLDINGS CO.LTD. \\
+ICE & ICE & ICTL.EXCHANGE INCO. \\
+HCA & HCA & HCA HEALTHCARE INCO. \\
+KHC & KHC & KRAFT HEINZ CO. \\
+EPD & EPD & ENTERPRISE PRDS.PTNS.LP. \\
+GLEN & GLEN.L & GLENCORE PLC \\
+EQIX & EQIX & EQUINIX INCO. \\
+BX & BX & BLACKSTONE INCO. \\
+GM & GM & GENERAL MOTORS CO. \\
+BMW & BMW.DE & BAYER.MOTOREN WKE. AG \\
+COF & COF & CAPITAL ONE FINL.CORP. \\
+CCI & CCI & CROWN CASTLE INCO. \\
+ABOT & 2914.T & JAPAN TOBACCO INCO. \\
+ENI & ENI.MI & ENI \\
+VOW & VOW3.DE & VOLKSWAGEN AG \\
+INGA & INGA.AS & ING GROEP \\
+DHL & DHL.DE & DEUTSCHE POST AG \\
+MCO & MCO & MOODY'S CORP. \\
+MELI & MELI & MERCADOLIBRE INCO. \\
+MET & MET & METLIFE INCO. \\
+LLOY & LLOY.L & LLOYDS BANKING GP.PLC. \\
+PANW & PANW & PALO ALTO NETWORKS INCO. \\
+NG & NG & NATIONAL GRID PLC. \\
+FIS & FIS & FID.NAT.INFO.SVS.INCO. \\
+HKEX & 0388.HK & HK.EXS.\& CLEAR.LTD. \\
+MAR & MAR & MARRIOTT INTL.INCO. \\
+SPG & SPG & SIM.PR.GP.INCO. \\
+CP & CP & CDN.PAC.KC.LTD. \\
+TRI & TRI & THOMSON REUTERS CORP. \\
+SCCO & SCCO & SOUTHERN COPPER CORP. \\
+APH & APH & AMPHENOL CORP. \\
+SU & SU & SUNCOR EN.INCO. (CANADA) \\
+BIIB & BIIB & BIOGEN INCO. \\
+ADS & ADS.DE & ADIDAS AG \\
+MUV2 & MUV2.DE & MUNCH.RUECKVERSICHERUNGS \\
+ORIE & 4661.T & ORIENTAL LAND CO.LTD. \\
+PSX & PSX & PHILLIPS 66 \\
+MCK & MCK & MCKESSON CORPORATION \\
+DSY & DSY & DASSAULT SYSTEMES SE \\
+ANET & ANET & ARISTA NETWORKS INCO. \\
+MIZH & 8411.T & MIZUHO FINL.GP.INCO. \\
+NXPI & NXPI & NXP SEMICONDUCTORS NV \\
+KMI & KMI & KINDER MORGAN INCO. \\
+MIHO & 8766.T & TOKIO MARINE HDG.INCO. \\
+JPBC & 7182.T & JAPAN POST BANK CTD. \\
+EW & EW & EDWARDS LFSC.CORP. \\
+ORLY & ORLY & O'REILLY AUTV.INCO. \\
+NBH & NBH & NORDEA BANK AB \\
+LVS & LVS & LAS VEGAS SANDS CORP. \\
+SNPS & SNPS & SYNOPSYS INCO. \\
+ROP & ROP & ROPER TECHNOLOGIES INCO. \\
+RACE & RACE & FERRARI NV \\
+JPHC & 6178.T & JAPAN POST HOLDINGS CTD. \\
+KKR & KKR & KKR \& CO. INCO. \\
+LSEG & LSEG.L & LONDON STOCK EX.GP.PLC. \\
+MPC & MPC & MARATHON PETROLEUM CORP. \\
+CRH & CRH & CRH PLC. \\
+JCI & JCI & JOHNSON CNTLS.INTL.PLC \\
+CRDA & ACA.PA & CREDIT AGRICOLE SA \\
+CPG & CPG.L & COMPASS GROUP PLC. \\
+BOC & BOC & BOC HONG KONG (HDG.)LTD. \\
+ENGI & ENGI.PA & ENGIE \\
+PRU & PRU & PRUDENTIAL FINL.INCO. \\
+EL & EL & ESTEE LAUDER COS.INCO. \\
+FCX & FCX & FREEPORT-MCMORAN INCO. \\
+MFC & MFC & MANULIFE FINANCIAL CORP. \\
+CTSH & CTSH & COGNIZANT TECH.SLTN.CORP \\
+KDP & KDP & KEURIG DR PEPPER INCO. \\
+MQGX & MQG.AX & MACQUARIE GROUP LTD. \\
+TELC & Z74.SI & SINGAPORE TELECOM.LTD. \\
+RSG & RSG & REPUBLIC SVS.INCO. \\
+TEL & TEL & TE CONNECTIVITY LTD. \\
+IFX & IFX.DE & INFINEON TECHNOLOGIES AG \\
+CMG & CMG & CHIPOTLE MEXN.GRILL INCO \\
+TDG & TDG & TRANSDIGM GROUP INCO. \\
+ALL & ALL & ALLSTATE CORP \\
+ILMN & ILMN & ILLUMINA INCO. \\
+AZO & AZO & AUTOZONE INCO. \\
+HLT & HLT & HILTON WWD.HDG.INCO. \\
+WDAY & WDAY & WORKDAY INCO. \\
+XYZ & XYZ & BLOCK INCO. \\
+DG & DG & DOLLAR GENERAL CORP. \\
+DLR & DLR & DIGITAL REALTY TST.INCO. \\
+LONN & LONN.SW & LONZA GROUP AG \\
+MRVL & MRVL & MARVELL TECHNOLOGY INCO. \\
+YUM & YUM & YUM! BRANDS INCO. \\
+TLSX & TLS.AX & TELSTRA GROUP LTD. \\
+ET & ET & ENERGY TRANSFER LP \\
+EBAY & EBAY & EBAY INCO. \\
+FTNT & FTNT & FORTINET INCO. \\
+CSU & CSU.TO & CONSTELLATION SFTW.INCO. \\
+JRCE & 9022.T & CENTRAL JAPAN RY.COMPANY \\
+DB1 & DB1.DE & DEUTSCHE BOERSE AG \\
+LYB & LYB & LYONDELLBASELL INDS.NV \\
+DAL & DAL & DELTA AIR LINES INCO. \\
+IQV & IQV & IQVIA HOLDINGS INCO. \\
+GIVN & GIVN.SW & GIVAUDAN SA \\
+EXPN & EXPN.L & EXPERIAN PLC. \\
+A & A & AGILENT TECHS.INCO. \\
+MTRC & 0066.HK & MTR CORPORATION LTD. \\
+IDXX & IDXX & IDEXX LABORATORIES INCO. \\
+O & O & REALTY INCOME CORP. \\
+SNDC & 1928.HK & SANDS CHINA LTD. \\
+MCHP & MCHP & MICROCHIP TECH.INCO. \\
+FMGX & FMG.AX & FORTESCUE LTD. \\
+DNB & DNB.OL & DNB ASA \\
+AMS & AMS & AMADEUS IT GROUP \\
+COLI & 0688.HK & CHINA OS.LD.\& INV.LTD. \\
+GPN & GPN & GLOBAL PAYMENTS INCO. \\
+LULU & LULU & LULULEMON ATHETA.INCO. \\
+CNC & CNC & CENTENE CORP. \\
+MSCI & MSCI & MSCI INCO. \\
+COR & COR & CENCORA INCO. \\
+IMB & IMB.L & IMPERIAL BRANDS PLC. \\
+CABK & CABK.MC & CAIXABANK SA \\
+WCN & WCN & WASTE CONNECTIONS INCO. \\
+EOAN & EOAN.DE & E ON SE \\
+BEI & BEI.DE & BEIERSDORF AG \\
+WOWX & WOW.AX & WOOLWORTHS GROUP LTD. \\
+EAJR & 9020.T & EAST JAPAN RAILWAY CTD. \\
+SCMN & SCMN.SW & SWISSCOM \\
+RCL & RCL & ROYAL CRBN.CRUISES LTD. \\
+AMP & AMP & AMERIPRISE FINL.INCO. \\
+DBK & DBK.DE & DEUTSCHE BANK AG \\
+APO & APO & APO.GLB.MAN.INCO. \\
+DHI & DHI & D R HORTON INCO. \\
+SLF & SLF & SUN LIFE FINANCIAL INCO. \\
+AVB & AVB & AVALONBAY COMMNS.INCO. \\
+CON & CON & CONTINENTAL AG \\
+UNIC & 0762.HK & CHINA UNICOM (HK.) LTD. \\
+VRSK & VRSK & VERISK ANALYTICS INCO. \\
+CPRT & CPRT & COPART INCO. \\
+PGHN & PGHN.SW & PARTNERS GROUP HOLDING \\
+AENA & AENA.MC & AENA SME SA \\
+DXCM & DXCM & DEXCOM INCO. \\
+CHBE & 0291.HK & CHINA RES.LAND LTD. \\
+ASSB & ASSA-B.ST & ASSA ABLOY AB \\
+EQR & EQR & EQUITY RESD. \\
+PIPE & PIPE & GALAXY ENTM.GP.LTD. \\
+VNA & VNA.DE & VONOVIA SE PRE \\
+KNIN & KNIN.SW & KUEHNE+NAGEL INTL.G \\
+STM & STM & STMICROELECTRONICS NV \\
+LNG & LNG & CHENIERE EN.INCO. \\
+ANIT & 2020.HK & ANTA SPORTS PRDS.LTD. \\
+ZBH & ZBH & ZIMMER BIOMET HDG.INCO. \\
+TCLX & TCL.AX & TRANSURBAN GROUP \\
+FRE & FRE.DE & FRESENIUS \\
+SBAC & SBAC & SBA COMMS.CORP. \\
+NDAQ & NDAQ & NASDAQ INCO. \\
+ATD & ATD.TO & ALIMENT.COUCHE-TARD INCO \\
+WTW & WTW & WILLIS TWRS.WATSON PLC. \\
+NEST & NESTE.HE & NESTE \\
+YHOO & YAHOY & LY CORP. \\
+APTV & APTV & APTIV PLC. \\
+RMD & RMD & RESMED INCO. \\
+VEEV & VEEV & VEEVA SYSTEMS INCO. \\
+ODFL & ODFL & OLD DOM.FGT.LINE INCO. \\
+T & T & TELUS CORP. (PRE-MERGER) \\
+DLTR & DLTR & DOLLAR TREE INCO. \\
+CSGP & CSGP & COSTAR GP.INCO. \\
+OTHD & OTSKY & OTSUKA HOLDINGS CO.LTD. \\
+HPE & HPE & HEWLETT PCKD.ENTER.CO. \\
+HEN & 0IZC.IL & HENKEL PREFERENCE AG. \\
+LRRS & LR.PA & LEGRAND \\
+CBRE & CBRE & CBRE GROUP INCO. \\
+CKPH & 1113.HK & CK ASSET HOLDINGS LTD. \\
+URI & URI & UNITED RENTALS INCO. \\
+VEW & VWS.CO & VESTAS WINDSYSTEMS A/S \\
+AWK & AWK & AMER.WT.WKS.CO. INCO. \\
+HIG & HIG & HRTFRD.INRGP.INCO. \\
+MTD & MTD & METTLER TOLEDO INTL.INCO \\
+FLTR & FLTR & FLUTTER ENTM.PLC. \\
+HNR1 & HNR1.SG & HANNOVER RUCK.AG \\
+FERC & FER.MC & FERROVIAL SE \\
+TEAM & TEAM & ATLASSIAN CORP. \\
+HLAG & HLAGF & HAPAG-LLOYD AG \\
+SYF & SYF & SYNCHRONY FINANCIAL \\
+SIRI & SIRI & SIRIUS XM INCO. \\
+FNV & FNV & FRANCO-NEVADA CORP. \\
+ALGN & ALGN & ALIGN TECHNOLOGY INCO. \\
+RWE & RWE.VI & RWE AG. \\
+DALF & 8750.T & THE DAI-ICHI LF.HDG.INCO \\
+SSE & SSE.L & SSE PLC. \\
+DIM & DIM & SARTORIUS STEDIM BIOTECH \\
+FME & FME.DE & FMC.AG \\
+MLM & MLM & MARTIN MRTA.MATS.INCO. \\
+GRMN & GRMN & GARMIN LTD. \\
+CVE & CVE & CENOVUS ENERGY INCO. \\
+KEYS & KEYS & KEYSIGHT TECHS.INCO. \\
+RYA & RYAAY & RYANAIR HOLDINGS PLC. \\
+FANG & FANG & DIAMONDBACK ENERGY INCO. \\
+IFC & IFC.TO & INTACT FINANCIAL CORP. \\
+GEBN & GBERF & GEBERIT AG \\
+ACGL & ACGL & ARCH CAPITAL GP.LTD. \\
+CLNX & CLNX.MC & CELLNEX TELECOM \\
+EXR & EXR & EXTRA SPACE STRG.INCO. \\
+IT & IT & GARTNER INCO. \\
+CPAY & CPAY & CORPAY INCO. \\
+VRSN & VRSN & VERISIGN INCO. \\
+UAL & UAL & UTD.AIRL.HDG.INCO. \\
+RENE & RNECF & RENESAS ELTN.CORP. \\
+CDW & CDW & CDW CORP. \\
+TTWO & TTWO & TAKE TWO INTACT.SFTW. \\
+ALNY & ALNY & ALNYLAM PHARMS.INCO. \\
+XYL & XYL & XYLEM INCO. \\
+MRK & MRK & MERCK KGAA \\
+EXPE & EXPE & EXPEDIA GROUP INCO. \\
+TSCO & TSCO & TRACTOR SUPPLY CO. \\
+TRON & TRON & TECHTRONIC INDS.CO.LTD. \\
+LNGF & LNGPF & LONGFOR GHG.LTD. \\
+ULTA & ULTA & ULTA BEAUTY INCO. \\
+CKIH & 1038.HK & CK INFR.HDG.LTD \\
+WPM & WPM & WHEATON PRCS.MTLS.CORP. \\
+PWR & PWR & QUANTA SERVICES INCO. \\
+ARE & ARE & ALEXA.RLST.EQTIES.INCO. \\
+SNET & MTHRY & M3 INCORPORATED \\
+HEI & HEI & HEIDELBERG MATERIALS AG \\
+QSR & QSR & RSTR.BNS.INTL.INCO. \\
+ERS & EBS.VI & ERSTE GROUP BANK AG \\
+GIB & GIB & CGI INCO. \\
+SRG & SRG & SNAM SPA \\
+EBK & EBK.DE & ENBW ENGE.BADEN-WURTG.AG \\
+EZYH & WLMIY & WILMAR INTL.LTD. \\
+CHKP & CHKP & CHK.PNT.SFTW.TECHS.LTD. \\
+GEN & GEN & GENMAB A/S \\
+VIE & VEOEY & VEOLIA ENVIRONNEMENT \\
+PPL & PPL & PEMBINA PIPELINE CORP. \\
+INCY & INCY & INCYTE CORP. \\
+ESS & ESS & ESSEX PR.TST.INCO. \\
+ON & ON & ON SEMICONDUCTOR CORP. \\
+CFG & CFG & CITIZENS FINL.GP.INCO. \\
+CQP & CQP & CHENIERE ENERGY PTNS.LP. \\
+NKSJ & 8630.T & SOMPO HOLDINGS INCO. \\
+FORT & FORTUM.HE & FORTUM OYJ \\
+STX & STX & SEAGATE TECH.HDG.PLC. \\
+LREI & LKREF & THE LINK RL.EST.INV.TST. \\
+SZIN & 2313.HK & SHENZHOU INTL.GP.HLTD. \\
+RENU & RENU & RENAULT SA \\
+PFG & PFG & PRINCIPAL FINL.GP.INCO. \\
+BR & BR & BROADRIDGE FINL.SLTN. \\
+WAT & WAT & WATERS CORP. \\
+STMN & STMNZ.XC & STRAUMANN HOLDING AG \\
+PSKY & PSKY & PARAMOUNT SKYDANCE CORP. \\
+LYV & LYV & LIVE NATION ENTM.INCO. \\
+TEN & TEN & TENARIS SA \\
+ECP & EDP.LS & EDP SA \\
+MPWR & MPWR & MONOLITHIC PWR.SYS.INCO. \\
+SWIE & 1972.HK & SWIRE PROPERTIES LTD. \\
+UPM & 0NV5.IL & UPM-KYMMENE OYJ \\
+WAB & WAB & WABTEC CORP. \\
+DOL & DOL & DOLLARAMA INCORPORATED \\
+ABN & ABNA.XC & ABN AMRO BANK NV \\
+BXP & BXP & BXP INCO. \\
+NTAP & NTAP & NETAPP INCO. \\
+ALLX & ALL.AX & ARISTOCRAT LEISURE LTD. \\
+NTOR & 9843.T & NITORI HOLDINGS CO.LTD. \\
+CNH & CNH & CNH INDUSTRIAL NV \\
+HUBS & HUBS & HUBSPOT INCO. \\
+NMRS & 4307.T & NOMURA RESH.INST.LTD. \\
+SOON & SONVF & SONOVA HOLDING AG \\
+STE & STE & STERIS PLC. \\
+DRI & DRI & DARDEN RESTAURANTS INCO. \\
+BMRN & BMRN & BIOMARIN PHARM.INCO. \\
+NZY & NSIS-B.CO & NOVOZYMES \\
+TRGP & TRGP & TARGA RESOURCES CORP. \\
+DGX & DGX & QUEST DIAGNOSTICS INCO. \\
+NVR & NVR & NVR INCO. \\
+MAA & MAA & MID AM.APARTMENT COMMNS. \\
+HOLX & HOLX & HOLOGIC INCO. \\
+NXCL & 3659.T & NEXON COMPANY LTD. \\
+RHM & RNMBY & RHEINMETALL AG \\
+INPX & 1605.T & INPEX CORPORATION \\
+TOAF & 6869.T & SYSMEX CORP. \\
+ARGX & ARGX & ARGENX SE \\
+IRM & IRM & IRON MOUNTAIN INCO. \\
+ALB & ALB & ALBEMARLE CORP. \\
+PST & PST & POSTE ITALIANE \\
+JXHO & JXHGF & ENEOS HOLDINGS INCO. \\
+TRN & TRN & TERNA RETE ELETTRICA NAZ \\
+ADP & ADP & ADP \\
+SSNC & SSNC & SS\&C TECHS.HDG.INCO. \\
+WBD & WBD & WARN.BROS DSY.INCO. \\
+SMIC & 0981.HK & SEMICON.MNFG.INTL.CORP. \\
+CBK & CBK.DE & COMMERZBANK AG \\
+H & H & HYDRO ONE LTD. \\
+CTRA & CTRA & COTERRA ENERGY INCO. \\
+TDY & TDY & TELEDYNE TECHS.INCO. \\
+KPN & PHIA.AS & KONINKLIJKE KPN NV \\
+TRU & TRU & TRANSUNION \\
+SOPT & 2382.HK & SUNNY OPTC.TECH.GP.CTD. \\
+BAP & BAP & CREDICORP LTD. \\
+AMUN & AMUN.PA & AMUNDI \\
+EVOG & EVO.ST & EVOLUTION AB \\
+AKAM & AKAM & AKAMAI TECHS.INCO. \\
+EDPR & EDPR.LS & EDP RENOVAVEIS \\
+AAL & AAL & AMERICAN AIRL.INCO. \\
+SY1 & SYIEF & SYMRISE AG \\
+TLX & TLX & TALANX AKTGSF. \\
+CBOE & CBOE & CBOE GLBMK.INCO. \\
+NN & NN & NN GROUP \\
+ZBRA & ZBRA & ZEBRA TECHNOLOGIES CORP. \\
+MNDA & CIADF & CHINA MENGNIU DY.CO.LTD. \\
+BIP & BIP & BROOKFIELD INFR.PTNS.LP. \\
+SUI & SUI & SUN COMMUNITIES INCO. \\
+DWNI & DWNI.VI & DT.WHN.SE \\
+ASIN & ASM.AS & ASM INTERNATIONAL \\
+SCGX & SCGX & SCENTRE GROUP \\
+PRAD & 1913.HK & PRADA SPA \\
+IAG & IAG & INTL.CONS.AIRL.GROUP SA \\
+KMX & KMX & CARMAX INCO. \\
+AXON & AXON & AXON ENTERPRISE INCO. \\
+THBE & Y92.SI & THAI BEV.PUB.CO.LTD. \\
+LDOS & LDOS & LEIDOS HOLDINGS INCO. \\
+PTC & PTC & PTC INCO. \\
+MSTR & MSTR & STRATEGY INCO. \\
+RAKT & 4755.T & RAKUTEN GROUP INCO. \\
+TRMB & TRMB & TRIMBLE INCO. \\
+OBIC & 4684.T & OBIC CO.LTD. \\
+IHG & IHG & ICTL.HOTELS GROUP PLC. \\
+CTFJ & 1929.HK & CHOW TAI FOOK JEWELR.GP. \\
+EPAM & EPAM & EPAM SYSTEMS INCO. \\
+CE & CE & CELANESE CORP. \\
+DPZ & DPZ & DOMINO'S PIZZA INCO. \\
+EVK & EVKIF & EVONIK INDUSTRIES AG \\
+PAYC & PAYC & PAYCOM SOFTWARE INCO. \\
+ICLR & ICLR & ICON PLC. \\
+MONC & MONCM.XC & MONCLER \\
+STLD & STLD & STEEL DYNAMICS INCO. \\
+UI & UI & UBIQUITI INCO. \\
+GDDY & GDDY & GODADDY INCO. \\
+ZAL & ZAL.VI & ZALANDO \\
+ALF & ALF & ALFA LAVAL AB \\
+PKG & PKG & PACKAGING CORP.OF AM. \\
+BURL & BURL & BURLINGTON STORES INCO. \\
+FDS & FDS & FACTSET RESH.SYS.INCO. \\
+SBFL & 7SN.F & SUNTORY BEV.\& FOOD LTD. \\
+CNR & CNR & CANADIAN NATIONAL RY.CO. \\
+PODD & PODD & INSULET CORP. \\
+BAER & BAER & JULIUS BAER GRUPPE AG \\
+SBIO & SBIO & SINO BIOPHM.LTD. \\
+FNF & FNF & FID.NAT.FINL.INCO. \\
+PAA & PAA & PLAINS ALL AMER.PIPE.LP. \\
+LPLA & LPLA & LPL FINANCIAL HDG.INCO. \\
+EUF & ERF.PA & EUROFINS SCIENTIFIC AG \\
+BVI & 0MH1.IL & BUREAU VERITAS INTL. \\
+MTX & MTX & MTU AERO ENGINES HLDG.AG \\
+WPC & WPC & WP CAREY INCO. \\
+CHRW & CHRW & CH RBS.WWD.INCO. \\
+ARES & ARES & ARES MANAGEMENT CORP. \\
+MTCH & MTCH & MATCH GROUP INCO. \\
+BIM & BIM.PA & BIOMERIEUX SA \\
+EG & EG & EVEREST GROUP LTD. \\
+REAX & REAX & REA GROUP LIMITED \\
+WJR & 9021.T & WEST JAPAN RAILWAY CO. \\
+WSP & WSPOF & WSP GLOBAL INCO. \\
+CF & CF & CF INDUSTRIES HDG.INCO. \\
+MOH & MOH & MOLINA HEALTHCARE INCO. \\
+DONQ & DQJCF & PAN PAC.INTHDG.CORP. \\
+1COV & 1COV.F & COVESTRO AG \\
+WLK & WLK & WESTLAKE CORP. \\
+HHPL & 0288.HK & WH GROUP LIMITED \\
+NLY & NLY & ANNALY CAPITAL MAN.INCO. \\
+CCH & CCH.L & COCA COLA HBC AG \\
+CPHA & 1093.HK & CSPC PHARMACEUTICAL GLD. \\
+EMN & EMN & EASTMAN CHEMICAL CO. \\
+AES & AES & THE AES CORPORATION \\
+IWAI & 0384.HK & CHINA GAS HOLDINGS LTD. \\
+XINA & 2688.HK & ENN ENERGY HOLDINGS LTD. \\
+AKEP & AKRBP.OL & AKER BP ASA \\
+LII & LII & LENNOX INTL.INCO. \\
+ACS & ACS.MC & ACS ACTIV.CONSTR.Y SERV. \\
+ALLY & ALLY & ALLY FINANCIAL INCO. \\
+LKQ & LKQ & LKQ CORP. \\
+BG & BG & BUNGE LTD. \\
+GES & GES & GALP ENERGIA SGPS \\
+NRG & NRG & NRG ENERGY INCO. \\
+FSLR & FSLR & FIRST SOLAR INCO. \\
+SAP & SAP & SAPUTO INCO. \\
+MRU & MRU.TO & METRO INCO. \\
+DVA & DVA & DAVITA INCO. \\
+TPR & TPR & TAPESTRY INCO. \\
+AER & AER & AERCAP HOLDINGS N V \\
+ELS & ELS & EQ.LIFESTYLE PROPS.INCO. \\
+LEGE & 0992.HK & LENOVO GROUP LTD. \\
+SGE & SGE.L & THE SAGE GROUP PLC. \\
+INF & INF.L & INFORMA PLC. \\
+ENPH & ENPH & ENPHASE ENERGY INCO. \\
+TRY & TRYG.CO & TRYG A/S \\
+MHK & MHK & MOHAWK INDUSTRIES INCO. \\
+QSP & RSTRF & RSTR.BNS.INTL.LP. \\
+KIM & KIM & KIMCO REALTY CORP. \\
+YARA & YAR.OL & YARA INTERNATIONAL ASA \\
+BAH & BAH & BOOZ ALLEN HAMILTN.HLDG. \\
+CPT & CPT & CAMDEN PROPERTY TST. \\
+IAGX & IAGX & INSURANCE AUS.GROUP LTD. \\
+S32X & S32.AX & SOUTH32 LTD. \\
+HSIC & HSIC & HENRY SCHEIN INCO. \\
+QRVO & QRVO & QORVO INCO. \\
+REE & REE & REDEIA CORPORACION SA \\
+POOL & POOL & POOL CORP. \\
+REG & REG & REGENCY CENTERS CORP. \\
+CPR & CPR.MI & DAVIDE CAMPARI MILANO NV \\
+MKTX & MKTX & MARKETAXESS HDG.INCO. \\
+FFIV & FFIV & F5 INCO. \\
+EXAS & EXAS & EXACT SCIS.CORP. \\
+CCO & CCO & CAMECO CORP. \\
+HKTL & 6823.HK & HKT TRUST AND HKT LTD. \\
+ORAC & 4716.T & ORACLE CORP. JAPAN \\
+MCHC & 4188.T & MITSUB.CHM.GP.CORP. \\
+PND & PNDORA.CO & PANDORA A/S \\
+DENN & DENN & DENTSU GROUP INCO. \\
+OSEX & 8697.T & JAPAN EXCHANGE GP.INCO. \\
+MHG & MOWI.OL & MOWI ASA \\
+EDEN & EDEN & EDENRED SE \\
+FOSN & 0656.HK & FOSUN INTERNATIONAL LTD. \\
+ENTG & ENTG & ENTEGRIS INCO. \\
+PRY & PRYM.XC & PRYSMIAN \\
+ERIE & ERIE & ERIE INDEMNITY CO. \\
+BNR & BNR & BRENNTAG SE \\
+ITRK & ITRK.L & INTERTEK GROUP PLC. \\
+GLPI & GLPI & GMG.\&.LEIS.PROPS.INCO. \\
+ALOT & ALOT & ALSTOM SA \\
+JPIC & 7181.T & JAPAN POST IN.CTD. \\
+WES & WES & WSTN.MDSTM.PTNS.LP \\
+EMA & EMA & EMERA INCO. \\
+RS & RS & RELIANCE INCO. \\
+OTEX & OTEX & OPEN TEXT CORP. \\
+BARN & BYCBF & BARRY CALLEBAUT AG \\
+MEJH & 2269.T & MEIJI HOLDINGS CO.LTD. \\
+TOU & TOU.TO & TOURMALINE OIL CORP. \\
+JAPL & 9201.T & JAPAN AIRLINES CO.LTD. \\
+FRES & FRES.L & FRESNILLO PLC. \\
+O2D & O2D.HM & TELEFONICA DTL.HLDG.AG \\
+ALLE & ALLE & ALLEGION PLC. \\
+GJF & GJF.OL & GJDG.FORSIKRING ASA \\
+NIBE & 0RH0.IL & NIBE INDUSTRIER AB \\
+AMH & AMH & AMERICAN HOMES 4 RENT \\
+STEN & S63.SI & SING.TECHS.ENGR.LTD. \\
+DOX & DOX & AMDOCS LTD. \\
+IVZ & IVZ & INVESCO LTD. \\
+COHX & COH.AX & COCHLEAR LIMITED \\
+FLEX & FLEX & FLEX LTD. \\
+RGA & RGA & REIN.GP.OF AM.INCO. \\
+ADM & ADM & ADMIRAL GROUP PLC. \\
+NCLH & NCLH & NORW.CRUISE LNE.HLTD. \\
+RHCX & RHC.AX & RAMSAY HEALTH CARE LTD. \\
+CG & CG & CARLYLE GROUP INCO. \\
+LASE & LASE & LASERTEC CORP. \\
+LNIN & 2331.HK & LI NING COMPANY LTD. \\
+OVV & OVV & OVINTIV INCO. \\
+SHLX & SHL.AX & SONIC HEALTHCARE LIMITED \\
+IPN & IPNP.XC & IPSEN SA \\
+CREP & 0836.HK & CHIN.RES.PWR.HDG.CO.LTD. \\
+QGEN & QGEN & QIAGEN NV \\
+SRT & SUVPF & SARTORIUS AG \\
+ALV & ALV & AUTOLIV SDB INCO. \\
+ARMK & ARMK & ARAMARK \\
+ETSY & ETSY & ETSY INCO. \\
+FBIN & FBIN & FORT.BNS.INNVNS.INCO. \\
+NBIX & NBIX & NEUROCRINE BSCS.INCO. \\
+HOT & HOT.F & HOCHTIEF AG \\
+LHA & LHAB.F & DEUTSCHE LUFTHANSA AG \\
+DECK & DECK & DECKERS OUTDOOR CORP. \\
+ASXX & ASX.AX & ASX LIMITED \\
+PROB & GRF.MC & GRIFOLS SA \\
+CNA & CNA & CENTRICA PLC. \\
+CRL & CRL & CHAS.RVR.LABS.INTL.INCO. \\
+XPO & XPO & XPO INCO. \\
+DITC & 1878.T & DAITO TRUST CON.CO.LTD. \\
+IAC & IAC & IAC INCO. \\
+EWBC & EWBC & EAST WEST BANCORP INCO. \\
+OC & OC & OWENS CORNING INCO. \\
+HII & HII & HNTGTN.INGALLS INDS.INCO \\
+XROX & XRO.AX & XERO LIMITED \\
+MNDI & MNDI.L & MONDI PLC. \\
+JBL & JBL & JABIL INCO. \\
+BWA & BWA & BORGWARNER INCO. \\
+WANT & 0151.HK & WANT WANT CHINA HDG.LTD. \\
+NOV & NOV & NOV INCO. \\
+JFEH & 5411.T & JFE HOLDINGS INCO. \\
+CAYM & 0322.HK & TINGYI (CAYMAN ISLANDS) \\
+TADH & 8795.T & T \& D HOLDINGS INCO. \\
+ACM & ACM & AECOM \\
+PUM & 0NQE.IL & PUMA SE \\
+GWRE & GWRE & GUIDEWIRE SOFTWARE INCO. \\
+UHR & SWGAY & SWATCH GROUP AG \\
+BRBY & BRBY.L & BURBERRY GROUP PLC. \\
+MTN & MTN & VAIL RESORTS INCO. \\
+FPHZ & FPH.AX & FISHER \& PY.HLTHCR.CORP. \\
+UU & UU.L & UNITED UTILITIES GP.PLC. \\
+AFX & CZMWF & CARL ZEISS MEDITEC AG \\
+BOL & BWJ0.F & BOLIDEN AB \\
+UTHR & UTHR & UTD.THERAPEUTICS CORP. \\
+GNRC & GNRC & GENERAC HOLDINGS INCO. \\
+LEA & LEA & LEAR CORP. \\
+OCDO & OCDO.L & OCADO GROUP PLC. \\
+MRO & MRO.L & MELROSE INDUSTRIES \\
+EME & EME & EMCOR GROUP INCO. \\
+OBFJ & 8951.T & NIPPON BUILDING FD.INCO. \\
+RRTL & RRTU.F & RTL GROUP \\
+GET & GRPTY & GETLINK SE \\
+JLL & JLL & JONES LANG LASALLE INCO. \\
+JAZZ & JAZZ & JAZZ PHARMS.PLC. \\
+WDH & WDH & DEMANT A/S \\
+CAPI & C38U.SI & CAPITALAND INTEG.COML. \\
+FCBK & FBK.MI & FINECOBANK SPA \\
+PICC & 2328.HK & PICC PR.\& CLTY.CO.LTD. \\
+TKA & TYEKF & THYSSENKRUPP AG \\
+MORN & MORN & MORNINGSTAR INCO. \\
+SMCI & SMCI & SUPER MICRO CMP.INCO. \\
+WYNN & WYNN & WYNN MACAU LTD. \\
+AACA & 2018.HK & AAC TECHS.HDG.INCO. \\
+CPUX & CPU.AX & COMPUTERSHARE LTD. \\
+SVT & SVT.L & SEVERN TRENT PLC. \\
+BLDR & BLDR & BLDRS.FIRSTSOURCE INCO. \\
+BSAB & SAB.MC & BANCO DE SABADELL SA \\
+RNR & RNR & RENAISSANCERE HDG.LTD. \\
+GINT & G13.SI & GENTING SINGAPORE PLC. \\
+RAA & RAA & RATIONAL AG \\
+KGC & KGC & KINROSS GOLD CORP. \\
+ZSG & 0881.HK & ZHONGSHENG GP.HDG.LTD. \\
+IBKR & IBKR & INTACT.BCK.GP.INCORP. \\
+SEAU & FCODF & COMPAGNIE DE L ODET SE \\
+INW & INWM.XC & INFRASTRUTTURE WIRELESS \\
+APAX & APAJF & APA GROUP \\
+PSTG & PSTG & PURE STORAGE \\
+HIKI & 9435.T & HIKARI TSUSHIN INCO. \\
+LAMR & LAMR & LAMAR ADVERTISING CO. \\
+COTY & COTY & COTY INCO. \\
+OHI & OHI & OMEGA HLTHCR.INVRS.INCO. \\
+RBA & RBA & RB GLOBAL INCO. \\
+AGNC & AGNC & AGNC INVESTMENT CORP. \\
+TEMN & TEMNZ.XC & TEMENOS AG \\
+MASI & MASI & MASIMO CORP. \\
+ABDN & ABDN.L & ABERDEEN GROUP PLC. \\
+LECO & LECO & LINCOLN ELEC.HDG.INCO. \\
+ASCE & A17U.SI & CAPITALAND ASCENDAS REIT \\
+ENX & EUXTF & EURONEXT \\
+HKEK & 2638.HK & HK ELECTRIC INVS.LTD. \\
+NEM & NEM & NEMETSCHEK AG \\
+CUBE & CUBE & CUBESMART \\
+MANH & MANH & MANHATTAN ASSOCS.INCO. \\
+G1A & GEAGF & GEA GROUP AG \\
+KGX & KIGRY & KION GP.AG PREREIN. \\
+STRT & STRT & ZOZO INCO. \\
+AKE & ARKAY & ARKEMA \\
+MELZ & 15M1.F & MERIDIAN ENERGY LTD. \\
+JD & JD & JD SPORTS FASHION PLC. \\
+AIZ & AIZ & ASSURANT INCO. \\
+W & W & WAYFAIR INCO. \\
+STJ & STJ.L & ST JAMES S PLACE PLC. \\
+SISE & S68.SI & SINGAPORE EXCHANGE LTD. \\
+HENG & 1044.HK & HENGAN INTGP.CTD. \\
+BRKR & BRKR & BRUKER CORP. \\
+SAAB & SAAB-B.ST & SAAB AB \\
+DCC & DCC.L & DCC PLC. \\
+SPSN & SWPRF & SWISS PRIME SITE \\
+OTSK & 4768.T & OTSUKA CORP. \\
+PCTY & PCTY & PAYLOCITY HOLDING CORP. \\
+ATR & ATR & APTARGROUP INCO. \\
+UTDI & 0GE4.IL & UNITED INTERNET AG \\
+NSTX & NESRF & NORTHERN STAR RES.LTD. \\
+RAI & RBI.VI & RAIFFEISEN BANK INTL.AG \\
+TEL2 & TEL2-B.ST & TELE2 AB \\
+BEP & BEP & BRKF.RENEW.PTNS.LP \\
+WU & WU & WESTERN UNION CO.(THE) \\
+LIFC & LIFCO-B.ST & LIFCO B \\
+REND & 4704.T & TREND MICRO INCO. \\
+O5G & O5G.DE & CPI PROPERTY GROUP AG. \\
+INGR & INGR & INGREDION INCO. \\
+HLE & HLLGY & HELLA GMBH \& CO. KGAA \\
+CIEN & CIEN & CIENA CORP. \\
+IDKO & 5019.T & IDEMITSU KOSAN CO.LTD. \\
+RUSA & 0486.HK & OK RUSAL MKPAO \\
+CZR & CZR & CAESARS ENTM.INCO. \\
+KOG & 0F08.IL & KONGSBERG GRUPPEN ASA \\
+SNX & SNX & TD SYNNEX CORP. \\
+VOYA & VOYA & VOYA FINANCIAL INCO. \\
+CINS & 0966.HK & CHIN.TAIPING IN.HDG.CTD. \\
+NWSA & NWSA & NEWS CORPORATION \\
+MNTR & MNTR & MONOTARO COMPANY LIMITED \\
+LEG & LEG & LEG IMMOBILIEN SE \\
+IVN & IYAA.F & IVANHOE MINES LTD. \\
+G & G & GENPACT LTD. \\
+JREI & 8952.T & JAP.REIT.CORP. \\
+BMED & BMED & BANCA MEDIOLANUM SPA \\
+ST & ST & SENSATA TECHS.HLDG.NV \\
+QANX & QAN.AX & QANTAS AIRWAYS LIMITED \\
+WWD & WWD & WOODWARD INCO. \\
+XSHL & 0968.HK & XINYI SOLAR HOLDINGS \\
+AYI & AYI & ACUITY INCO. \\
+ENT & ENT.L & ENTAIN PLC. \\
+AGCO & AGCO & AGCO CORPORATION \\
+PROX & BGAOF & PROXIMUS SA \\
+AUTO & AUTO.L & AUTOTRADER GROUP PLC. \\
+ELI & ELI.BR & ELIA GROUP SA \\
+WEX & WEX & WEX INCO. \\
+PFGC & PFGC & PERFORMANCE FOOD GP.CO. \\
+WIX & WIX & WIX COM LTD. \\
+AIAY & AIA.NZ & AUCKLAND INTL.ARPT.LTD. \\
+OLED & OLED & UNIVERSAL DISPLAY CORP. \\
+IPGP & IPGP & IPG PHOTONICS CORP. \\
+PPC & PPC & PILGRIMS PRIDE CORP. \\
+VCXX & CNRAF & VICINITY CENTRES \\
+AXTA & AXTA & AXALTA COATING SYS.LTD. \\
+PEN & PEN & PENUMBRA \\
+FIVE & FIVE & FIVE BELOW INCO. \\
+OMU & ODMUF & OLD MUTUAL LIMITED \\
+KOB & KBHL.CO & KOBENHAVNS LUFTHAVNE A/S \\
+CTC & 0728.HK & CHINA TELECOM CORP.LTD. \\
+NTRA & NTRA & NATERA INCO. \\
+BYDE & 1211.HK & BYD ELT.(INTL.) CTD. \\
+HTO & HTO & HELLENIC TELECOM.ORG.SA \\
+SOBI & SOBI.ST & SWED.ORPHAN BIOVITRUM AB \\
+PAG & PAG & PENSKE AUTV.GP.INCO. \\
+AT1 & 0RUH.IL & AROUNDTOWN \\
+CYBR & CYBR & CYBER ARK SOFTWARE \\
+DIA & DIA & DIASORIN \\
+REXR & REXR & REXFORD INDL.REAL.INCO. \\
+EXEL & EXEL & EXELIXIS INCO. \\
+BALB & 0H2Z.IL & FASTIGHETS BALDER AB \\
+SEEP & 6724.T & SEIKO EPSON CORP. \\
+WAL & WAL & WESTERN ALL.BANCORP. \\
+BWXT & BWXT & BWX TECHNOLOGIES INCO. \\
+IONS & IONS & IONIS PHARMS.INCO. \\
+MISM & MSSMY & MISUMI GROUP INCO. \\
+HAIH & CMHHF & CHINA MRCH.POR.HDG.CTD. \\
+AR & AR & ANTERO RESOURCES CORP. \\
+M & M & MACY S INCO. \\
+CAPO & 9697.T & CAPCOM COMPANY LIMITED \\
+TWEX & TWE.AX & TREASURY WINE ESTS.LTD. \\
+BRX & BRX & BRIXMOR PR.GROUP INCO. \\
+MPW & MPW & MEDICAL PROPS.TST.INCO. \\
+PHNX & PHNX.L & PHNX.GHG.PLC. \\
+GIL & GIL & GILDAN ACTIVEWEAR INCO. \\
+BFAM & BFAM & BRIGHT HZN.FAM.SLTN.INCO \\
+PHOT & HPHTF & HAMAMATSU PHOTONICS KK \\
+MGRX & MGRX & MIRVAC GROUP \\
+MPLX & MPLX & MEDIBANK PRIVATE LTD. \\
+CACC & CACC & CREDIT ACCEP.CORP. \\
+BP & BP & BANCO POPOLARE \\
+BFH & BFH & BREAD FINL.HDG.INCO. \\
+AMG & AMG & AFFILIATED MGRS.GP.INC \\
+KRC & KRC & KILROY REALTY CORP. \\
+CHDN & CHDN & CHURCHILL DOWNS INCO. \\
+SGI & SGI & SOMNIGROUP INTL.INCO. \\
+INDT & INDT.ST & INDUTRADE AB \\
+FRA & FRA & FRAPORT FF.ARPT.SVS.WWD. \\
+ARX & AETUF & ARC RESOURCES LTD. \\
+TXRH & TXRH & TEXAS ROADHOUSE INCO. \\
+IMCD & IMDZF & IMCD GROUP \\
+RMV & RMV.L & RIGHTMOVE PLC. \\
+DKS & DKS & DICKS SPTG.GOODS INCO. \\
+CPRI & CPRI & CAPRI HOLDINGS LTD. \\
+RL & RL & RALPH LAUREN CORP. \\
+STWD & STWD & STARWOOD PR.TRUST INCO. \\
+TUI1 & TUIFF & TUI AG \\
+CLN & CLRS.F & CLARIANT AG \\
+DAR & DAR & DARLING INGRDNTS.INCO \\
+MKSI & MKSI & MKS INCORPORATED \\
+YOHN & 7453.T & RYOHIN KEIKAKU CO.LTD. \\
+SLG & SLG & SL GREEN REALTY CORP. \\
+TTEK & TTEK & TETRA TECH INCO. \\
+HR & HR & HLTHCR.REAL.TST.INCO. \\
+WCH & WKCMF & WACKER CHEMIE AG \\
+TFII & TFII & TFI INTERNATIONAL INCO. \\
+XINY & 0868.HK & XINYI GLASS HDG.LTD. \\
+VAS & VOE.PR & VOESTALPINE AG \\
+POST & POST & POST HOLDINGS INCO. \\
+TREX & TREX & TREX COMPANY INCO. \\
+FAF & FAF & FIRST AMER.FINL.CORP. \\
+NREM & 3462.T & NOMU.RLST.MSTR.FD.INCO. \\
+G24 & SCCTY & SCOUT24 SE \\
+MCHL & 2282.HK & MGM CHINA HOLDINGS LTD. \\
+EVD & CEVMF & CTS EVENTIM AG \\
+SFBI & SFBI & SBI HOLDINGS INCO. \\
+SALM & SALM & SALMAR ASA \\
+BKW & BKWZ.XC & BKW \\
+PEGA & PEGA & PEGASYSTEMS INCO. \\
+SGHX & 9SG0.F & SGH LTD. \\
+HIK & HIK.L & HIKMA PHARMS.PLC. \\
+RXL & RXL & REXEL \\
+BOKF & BOKF & BOK FINANCIAL CORP. \\
+AVOL & D2JA.F & AVOLTA AG \\
+AZJX & AZJ.AX & AURIZON HOLDINGS LTD. \\
+CSCI & 3311.HK & CHINA STE.CON.INTL.HLTD. \\
+HSZK & 6465.T & HOSHIZAKI CORP. \\
+PII & PII & POLARIS INCO. \\
+AN & AN & AUTONATION INCO. \\
+WMS & WMS & ADVANCED DRN.SYS.INCO. \\
+BSLX & BSL.AX & BLUESCOPE STEEL LTD. \\
+BLD & BLD & TOPBUILD CORP. \\
+FLG & FLG & FLAGSTAR FINANCIAL INCO. \\
+ENAG & ENG.MC & ENAGAS SA \\
+AQN & AQN & ALGONQUIN PWR.\& UTILS. \\
+NPPR & 3283.T & NIPPON PROLOGIS REIT \\
+SUBF & SECU-B.ST & SECURITAS AB \\
+ACOM & 8572.T & ACOM COMPANY LTD. \\
+PB & PB & PROSPERITY BCSH.INCO. \\
+PRI & PRI & PRIMERICA INCO. \\
+A2A & 0N54.IL & A2A SPA \\
+EZJ & EZJ & EASYJET PLC. \\
+OSR & OSAGF & OSRAM LICHT AG \\
+CCL & CCL & CARNIVAL PLC. \\
+GME & GME & GAMESTOP CORP. \\
+LUN & GXD.F & LUNDIN MINING CORP. \\
+LAD & LAD & LITHIA MOTORS INCO. \\
+GPK & GPK & GRAPHIC PACK.HLDG.CO. \\
+VPK & VOPKY & KONINKLIJKE VOPAK NV \\
+DEC & DEC & JCDECAUX SE \\
+SEKX & SEK.AX & SEEK LTD. \\
+MCJP & 2702.T & MCDS.HDG.CO.(JAP.)LTD. \\
+ALSN & ALSN & ALLISON TNSM.HDG.INCO. \\
+AND & ANDR.VI & ANDRITZ AG \\
+FIX & FIX & COMFORT SYS.USA INCO. \\
+KEY & KEY & KEYERA CORP. \\
+MRLN & MRPRF & MERLIN PROPERTIES REIT \\
+PSPN & PSPN.SW & PSP SWISS PROPERTY AG \\
+RRC & RRC & RANGE RES.CORP. \\
+SMG & SMG & SCOTTS MIRACLE-GRO CO. \\
+FR & FR & 1ST.INDL.REAL.TST.INCO. \\
+ICG & ICG & ICG PLC. \\
+BESI & BESVF & BE SEMICONDUCTOR INDS. \\
+X & X.TO & TMX GROUP LTD. \\
+CAR & CAR & CDN.ATT.PROPS.RLST.IT. \\
+FIE & FLMNY & FIELMANN GROUP AG \\
+STW5 & STW5.F & ENERCITY AG \\
+RBC & RBC & RBC BEARINGS INCO. \\
+GLOB & GLOB & GLOBANT SA \\
+SEBU & 9024.T & SEIBU HOLDINGS INCO. \\
+BEEN & 0392.HK & BEIJING ENTS.HDG.LTD. \\
+FLR & FLR & FLUOR CORP. \\
+ENIX & 9684.T & SQUARE ENIX HDG.CO.LTD. \\
+EEFT & EEFT & EURONET WWD.INCO. \\
+USSC & 4732.T & USS COMPANY LIMITED \\
+EXP & EXP & EAGLE MATERIALS INCO. \\
+STN & STN & STANTEC INCO. \\
+PNFP & PNFP & PNCL.FINL.PTNS.INCO. TEN \\
+CAST & TEX.F & CASTELLUM AB \\
+AMPX & AMPX & AMP LTD. \\
+OTE1 & OUKPY & METSO OYJ \\
+CHH & CHH & CHOICE HOTELS INTL.INCO. \\
+GIND & GETI-B.ST & GETINGE AB \\
+HER & 0NVV.IL & HERA SPA \\
+CENL & 8439.T & TOKYO CENTURY CORP. \\
+LFUS & LFUS & LITTELFUSE INCO. \\
+MAC & MAC & THE MACERICH CO. \\
+REI & REI & RIOCAN REIT.TST. \\
+KBUS & 3038.T & KOBE BUSSAN COMPANY LTD. \\
+AXS & AXS & AXIS CAPITAL HDG.LTD. \\
+ALKS & ALKS & ALKERMES PLC. \\
+AS@H & 7747.T & ASAHI INTECC CO.LTD. \\
+LSCC & LSCC & LATTICE SEMICON.CORP. \\
+SAIA & SAIA & SAIA INCO. \\
+PAPO & NWSGY & CTF SERVICES LTD. \\
+PLNT & PLNT & PLANET FITNESS INCO. \\
+BC8 & BC8.DE & BECHTLE AG \\
+INSM & INSM & INSMED INCO. \\
+PAAS & PAAS & PAN AMER.SILV.CORP. \\
+KOBS & KBYPF & KOBAYASHI PHARM.CO.LTD. \\
+IIGH & ANTOF & IIDA GROUP HOLDINGS CTD. \\
+TNL & TNL & TRAVEL + LEISURE CO. \\
+GMOP & 3769.T & GMO PAYMENT GTWY.INCO. \\
+COLM & COLM & COLUMBIA SPORTSWEAR CO. \\
+JRFI & 8953.T & JAP.MET.FD.INV.CORP. \\
+KDEE & KGDEF & KINGDEE INTL.SFTW.GCTD. \\
+CYBA & 4751.T & CYBERAGENT INCO. \\
+BEAN & BEAN.SW & BELIMO HOLDING AG \\
+ALA & ATGFF & ALTAGAS LTD. \\
+OMF & OMF & ONEMAIN HOLDINGS INCO. \\
+AC & ADH2.F & AIR CANADA INCO. \\
+EVNX & EVN.AX & EVOLUTION MINING LTD. \\
+WCC & WCC & WESCO INTL.INCO. \\
+MAYI & MSMKF & MATSUKIYOCOCOKARA \& CO. \\
+HQY & HQY & HEALTHEQUITY INCO. \\
+FSV & FSV & FIRSTSERVICE CORP. \\
+RITM & RITM & RITHM CAPITAL CORP. \\
+LSTR & LSTR & LANDSTAR SYSTEM INCO. \\
+RH & RH & RH \\
+SIH & SITIF & SITC INTL.HOLDINGS CTD. \\
+EVR & EVR & EVERCORE INCO. \\
+ORP & EMEISP.XC & EMEIS SA \\
+SITH & SHKLY & SINOTRUK (HONGKONG) LTD. \\
+LITE & LITE & LUMENTUM HOLDINGS INCO. \\
+KBR & KBR & KBR INCO. \\
+HWDN & HWDNL.XC & HOWDEN JOINERY GP.PLC. \\
+DSG & DC2.F & DESCARTES SYS.GP.INCO. \\
+AAK & AAK.ST & AARHUSKARLSHAMN AB \\
+OZK & OZK & BANK OZK \\
+ISS & ISS.CO & ISS AS \\
+RUHO & TSUSF & TSURUHA HOLDINGS INCO. \\
+MUSA & MUSA & MURPHY USA INCO. \\
+EFN & 61F.F & ELEMENT FLEET MAN.CORP. \\
+WTFC & WTFC & WINTRUST FINANCIAL CORP. \\
+AXFO & AXL1.F & AXFOOD AB \\
+GMED & GMED & GLOBUS MEDICAL INCO. \\
+ORNB & 0M2O.IL & ORION OYJ \\
+HSX & HSX.L & HISCOX DI LTD. \\
+FCC & FCC.MC & FOMENTO CONSTR.Y CNTR.SA \\
+1U1 & 1U1.DE & 1\&1 AG \\
+WDP & WDP.BR & WAREHOUSES DE PAUW NV \\
+SFM & SFM & SPROUTS FMRS.MKT.INCO. \\
+DKSH & 0QQE.L & DKSH HOLDING AG \\
+PLUG & PLUG & PLUG POWER INCO. \\
+HDYH & 2433.T & HAKUHODO DY HDG.INCO. \\
+THG & THG & THE HANOVER IN.GP.INCO. \\
+EMMN & EMMNZ.XC & EMMI AG \\
+STAG & STAG & STAG INDUSTRIAL \\
+KINS & KINS & KINGSOFT CORP.LTD. \\
+NXST & NXST & NEXSTAR MEDIA GP.INCO. \\
+SSB & SSB & SOUTHSTATE CORP. \\
+WSC & WSC & WILLSCOT HOLDINGS CORP. \\
+STR & STR.VI & STRABAG SE \\
+GLPJ & 3281.T & GLP J-REIT \\
+TIGO & TIGO & MILLICOM INTL.CELU.SA \\
+SAIC & SAIC & SCIENCE APPS.INTL.CORP. \\
+OPAP & OPAP.AT & ORGSZ.OF FTBL. \\
+ITCP & 2670.T & ABC-MART INCO. \\
+CELH & CELH & CELSIUS HOLDINGS INCO. \\
+UMCO & SUOPY & SUMCO CORP. \\
+PMEX & PMC.F & PRO MEDICUS LIMITED \\
+FCGZ & FCG.NZ & FONTERRA COOP.GP.LTD. \\
+BYD & BYD & BOYD GAMING CORP. \\
+MTRE & MPCMF & MAPT.PAN AI.COML.TST. \\
+ZENS & 7550.T & ZENSHO HDG.CO.LTD. \\
+MINX & MIN.AX & MINERAL RESOURCES LTD. \\
+DWHR & 8984.T & DAIWA HSE.REIT INV.CORP. \\
+CARX & CAR.AX & CAR GROUP LTD. \\
+NPI & 1NR.F & NORTHLAND POWER INCO. \\
+SEMB & U96.SI & SEMBCORP INDUSTRIES LTD. \\
+MTG & MTG & MGIC INVESTMENT CORP. \\
+ESNT & ESNT & ESSENT GROUP LTD. \\
+AL & AL & AIR LEASE CORP. \\
+MPLT & MAPGF & MAPT.LOGIST.TST \\
+BPE & 0MU6.IL & BPER BANCA \\
+MRPZ & MCY.AX & MERCURY NZ LTD. \\
+MMS & MMS & MAXIMUS INCO. \\
+HHH & HHH & HWRD.HUGHES HDG.INCO. \\
+TFSL & TFSL & TFS FINANCIAL CORP. \\
+CSMS & 3349.T & COSMOS PHARM.CORP. \\
+TMHD & 2181.T & PERSOL HOLDINGS CO.LTD. \\
+TRIC & TH3B.F & PCCW LTD. \\
+FFIN & FFIN & FIRST FINL.BKSH.INCO. \\
+SDW & 1066.HK & SHANDONG WEIGAO GP.MED. \\
+NDRA & NDRA & 9DRGS.PAPR.HOLDINGS LTD. \\
+OLLI & OLLI & OLLIES BGOL.HLDG.INCO. \\
+RHP & RHP & RYMAN HOSPLTY.PROPS.INCO \\
+SSD & SSD & SIMPSON MNFG.CO.INCO. \\
+DLB & DLB & DOLBY LABORATORIES INCO. \\
+AMB & AMBU-B.CO & AMBU 'B'A/S \\
+AKER & AKAAF & AKER ASA \\
+POR & POR & PORTLAND GEN.ELEC.CO. \\
+DLG & DLG.MI & DE LONGHI SPA \\
+LAZ & LAZ & LAZARD LTD. \\
+FCN & FCN & FTI CONSULTING INCO. \\
+HALO & HALO & HALOZYME THERP.INCO. \\
+YSHL & B8O.F & YANGZJ.SHIPBLDG.(HDG.) \\
+TFUD & 3289.T & TOKYU FUDOSAN HDG.CORP. \\
+WANO & 0371.HK & BEIJING ENTS.WT.GP.LTD. \\
+NREH & 3231.T & NOMURA RLST.HDG.INCO. \\
+MEHD & MAHLY & MEDIPAL HOLDINGS CORP. \\
+SLAB & SLAB & SILICON LABS.INCO. \\
+SPIE & SPIEP.XC & SPIE SA \\
+AMKR & AMKR & AMKOR TECH.INCO. \\
+RYN & RYN & RAYONIER INCO. \\
+SFSN & SFSNZ.XC & SFS GROUP AG \\
+KERP & 0683.HK & KERRY PROPERTIES LTD. \\
+IP & IP & INTERPUMP GROUP \\
+SOSE & 2331.T & ALSOK CTD. \\
+UTG & UTG & UNITE GROUP PLC. \\
+BEZ & BEZ.L & BEAZLEY PLC. \\
+VALM & VALMT.HE & VALMET OYJ \\
+WING & WING & WINGSTOP INCO \\
+ESI & ESI & ELEMENT SOLUTIONS INCO. \\
+BOSS & BOSSD.XC & HUGO BOSS AG \\
+GWA & 2333.HK & GREAT WALL MOTOR CO.LTD. \\
+ADC & ADC & AGREE REALTY CORP. \\
+SLGN & SLGN & SILGAN HOLDINGS INCO. \\
+SPHL & SPHL & SINOPHARM GROUP CO.LTD. \\
+MTSI & MTSI & MACOM TGSN.HDG.INCO. \\
+AWI & AWI & ARMSTRONG WLD.INDS.INCO. \\
+GTLS & GTLS & CHART INDUSTRIES INCO. \\
+ZWS & ZWS & ZURN ELKAY WT.SLTN.CORP. \\
+NIIW & SZHFF & SOJITZ CORP. \\
+AGI & AGI & ALAMOS GD.INC(PM-MR). \\
+ALXX & MAQAF & ATLAS ARTERIA GROUP \\
+ALCH & ARHCF & ALFRESA HOLDINGS CORP. \\
+BRSL & BRSL & BRIGHTSTAR LOTTERY PLC. \\
+ELIS & ELIS & ELIS \\
+MTDR & MTDR & MATADOR RESOURCES CO. \\
+ORA & ORA & ORMAT TECHNOLOGIES INCO. \\
+HIW & HIW & HIGHWOODS PROPS.INCO. \\
+DRUG & DRUG & SUNDRUG COMPANY LTD. \\
+WORX & WORX & WORLEY LTD. \\
+UUIC & 8960.T & UNITED URB.INV.CORP. \\
+EPR & EPR & EPR PROPERTIES \\
+OGS & OGS & ONE GAS INCO. \\
+TNET & TNET & TRINET GROUP INCO. \\
+HOMB & HOMB & HOME BANCSHARES INCO. \\
+LOPE & LOPE & GRAND CANYON ED.INCO. \\
+KOIH & 3635.T & KOEI TECMO HOLDINGS CTD. \\
+ORJR & 8954.T & ORIX JREIT INCORPORATED \\
+ENSG & ENSG & THE ENSIGN GROUP INCO. \\
+GENS & G51.F & GENSCRIPT BIOTECH CORP. \\
+ATMZ & ACOPY & A2 MILK COMPANY LIMITED \\
+MSM & MSM & MSC INDL.DRCT.CO.INCO. \\
+HAIT & HAIIF & HAITIAN INTL.HDG.LTD. \\
+UNIP & 0220.HK & UNI-PRSD.CHINA HDG.LTD. \\
+BRE & 0RPV.IL & BREMBO NV \\
+RDN & RDN & RADIAN GP.INCO. \\
+FN & FN & FABRINET \\
+UFPI & UFPI & UFP INDUSTRIES INCO. \\
+HUAH & 1347.HK & HUA HONG SEMICON.LTD. \\
+MSGS & MSGS & MADISON SQ.GDN.SPS.CORP. \\
+MAPI & MAPIF & MAPLETREE INDL.TST.LTD. \\
+DNLX & DNLZY & DYNO NOBEL LTD. \\
+BOSI & 3998.HK & BOSIDENG INTL.HDG.LTD. \\
+KAKA & 2371.T & KAKAKU.COM INCO. \\
+PNN & PNN.L & PENNON GROUP PLC. \\
+YUEN & 0551.HK & YUE YUEN INDL.HDG.LTD. \\
+INVP & INVP.L & INVESTEC PLC. \\
+SHC & SHC & SHAFTESBURY CAPITAL PLC. \\
+AGO & AGO & ASSURED GUARANTY LTD. \\
+ACAD & ACAD & ACADIA PHARMS.INCO. \\
+CIGI & CIGI & COLLIERS INTL.GP.INCO. \\
+FTAI & FTAI & FTAI AVIATION LTD. \\
+CLS & CLS & CELESTICA INCO. \\
+SWEB & 0H0G.IL & SWECO AB \\
+KITK & 2579.T & C-CLA.BOTTLERS JAP.HDG. \\
+\end{longtable}
+
+\end{document}

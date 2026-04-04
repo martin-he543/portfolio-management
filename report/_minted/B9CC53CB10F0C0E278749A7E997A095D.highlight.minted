@@ -1,0 +1,52 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{statsmodels.api}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{sm}
+
+\PYG{c+c1}{\PYGZsh{} Align portfolio returns (part a) with factor returns (part b) on common month (YYYY\PYGZhy{}MM)}
+\PYG{c+c1}{\PYGZsh{} returns\PYGZus{}S is in decimal form (e.g., 0.01 = 1\PYGZpc{}), while factors are in percentage points.}
+\PYG{c+c1}{\PYGZsh{} Convert portfolio returns to percentage points for unit consistency.}
+\PYG{n}{returns\PYGZus{}S\PYGZus{}pp} \PYG{o}{=} \PYG{p}{(}
+    \PYG{n}{returns\PYGZus{}S}
+    \PYG{o}{.}\PYG{n}{with\PYGZus{}columns}\PYG{p}{((}\PYG{n}{pl}\PYG{o}{.}\PYG{n}{col}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Return\PYGZus{}S\PYGZdq{}}\PYG{p}{)} \PYG{o}{*} \PYG{l+m+mi}{100}\PYG{p}{)}\PYG{o}{.}\PYG{n}{alias}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Portfolio\PYGZus{}Return\PYGZus{}pp\PYGZdq{}}\PYG{p}{))}
+    \PYG{o}{.}\PYG{n}{with\PYGZus{}columns}\PYG{p}{(}\PYG{n}{pl}\PYG{o}{.}\PYG{n}{col}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{dt}\PYG{o}{.}\PYG{n}{strftime}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}\PYGZpc{}Y\PYGZhy{}\PYGZpc{}m\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{alias}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}YearMonth\PYGZdq{}}\PYG{p}{))}
+    \PYG{o}{.}\PYG{n}{select}\PYG{p}{([}\PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}YearMonth\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}Portfolio\PYGZus{}Return\PYGZus{}pp\PYGZdq{}}\PYG{p}{])}
+\PYG{p}{)}
+
+\PYG{n}{factors\PYGZus{}monthly} \PYG{o}{=} \PYG{p}{(}
+    \PYG{n}{factors}
+    \PYG{o}{.}\PYG{n}{with\PYGZus{}columns}\PYG{p}{(}\PYG{n}{pl}\PYG{o}{.}\PYG{n}{col}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}date\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{dt}\PYG{o}{.}\PYG{n}{strftime}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}\PYGZpc{}Y\PYGZhy{}\PYGZpc{}m\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{alias}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}YearMonth\PYGZdq{}}\PYG{p}{))}
+    \PYG{o}{.}\PYG{n}{select}\PYG{p}{([}\PYG{l+s+s2}{\PYGZdq{}date\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}YearMonth\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}XSMKT\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}SMB\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}HML\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}RMW\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}CMA\PYGZdq{}}\PYG{p}{])}
+\PYG{p}{)}
+
+\PYG{n}{reg\PYGZus{}df} \PYG{o}{=} \PYG{p}{(}
+    \PYG{n}{returns\PYGZus{}S\PYGZus{}pp}
+    \PYG{o}{.}\PYG{n}{join}\PYG{p}{(}\PYG{n}{factors\PYGZus{}monthly}\PYG{p}{,} \PYG{n}{on}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}YearMonth\PYGZdq{}}\PYG{p}{,} \PYG{n}{how}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}inner\PYGZdq{}}\PYG{p}{)}
+    \PYG{o}{.}\PYG{n}{drop\PYGZus{}nulls}\PYG{p}{()}
+\PYG{p}{)}
+
+\PYG{k}{if} \PYG{n}{reg\PYGZus{}df}\PYG{o}{.}\PYG{n}{height} \PYG{o}{==} \PYG{l+m+mi}{0}\PYG{p}{:}
+    \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}No overlapping monthly observations between returns\PYGZus{}S and factors after month alignment.\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{Y} \PYG{o}{=} \PYG{n}{reg\PYGZus{}df}\PYG{p}{[}\PYG{l+s+s2}{\PYGZdq{}Portfolio\PYGZus{}Return\PYGZus{}pp\PYGZdq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{to\PYGZus{}numpy}\PYG{p}{()}
+\PYG{n}{X\PYGZus{}raw} \PYG{o}{=} \PYG{n}{reg\PYGZus{}df}\PYG{o}{.}\PYG{n}{select}\PYG{p}{([}\PYG{l+s+s2}{\PYGZdq{}XSMKT\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}SMB\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}HML\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}RMW\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}CMA\PYGZdq{}}\PYG{p}{])}\PYG{o}{.}\PYG{n}{to\PYGZus{}numpy}\PYG{p}{()}
+\PYG{n}{X} \PYG{o}{=} \PYG{n}{sm}\PYG{o}{.}\PYG{n}{add\PYGZus{}constant}\PYG{p}{(}\PYG{n}{X\PYGZus{}raw}\PYG{p}{)}
+
+\PYG{n}{ols\PYGZus{}model} \PYG{o}{=} \PYG{n}{sm}\PYG{o}{.}\PYG{n}{OLS}\PYG{p}{(}\PYG{n}{Y}\PYG{p}{,} \PYG{n}{X}\PYG{p}{)}\PYG{o}{.}\PYG{n}{fit}\PYG{p}{()}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Regression sample size: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{reg\PYGZus{}df}\PYG{o}{.}\PYG{n}{height}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ months\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{ols\PYGZus{}model}\PYG{o}{.}\PYG{n}{summary2}\PYG{p}{())}
+
+\PYG{c+c1}{\PYGZsh{} Compact coefficient table for report}
+\PYG{n}{param\PYGZus{}names} \PYG{o}{=} \PYG{p}{[}\PYG{l+s+s2}{\PYGZdq{}const\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}XSMKT\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}SMB\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}HML\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}RMW\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}CMA\PYGZdq{}}\PYG{p}{]}
+\PYG{n}{coef\PYGZus{}table} \PYG{o}{=} \PYG{n}{pl}\PYG{o}{.}\PYG{n}{DataFrame}\PYG{p}{(\PYGZob{}}
+    \PYG{l+s+s2}{\PYGZdq{}Term\PYGZdq{}}\PYG{p}{:} \PYG{n}{param\PYGZus{}names}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}Coefficient\PYGZdq{}}\PYG{p}{:} \PYG{n}{ols\PYGZus{}model}\PYG{o}{.}\PYG{n}{params}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}Std Error\PYGZdq{}}\PYG{p}{:} \PYG{n}{ols\PYGZus{}model}\PYG{o}{.}\PYG{n}{bse}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}t\PYGZhy{}Stat\PYGZdq{}}\PYG{p}{:} \PYG{n}{ols\PYGZus{}model}\PYG{o}{.}\PYG{n}{tvalues}\PYG{p}{,}
+    \PYG{l+s+s2}{\PYGZdq{}p\PYGZhy{}Value\PYGZdq{}}\PYG{p}{:} \PYG{n}{ols\PYGZus{}model}\PYG{o}{.}\PYG{n}{pvalues}\PYG{p}{,}
+\PYG{p}{\PYGZcb{})}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Coefficient estimates:\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{coef\PYGZus{}table}\PYG{p}{)}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}R\PYGZhy{}squared: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{ols\PYGZus{}model}\PYG{o}{.}\PYG{n}{rsquared}\PYG{l+s+si}{:}\PYG{l+s+s2}{.3f}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Adjusted R\PYGZhy{}squared: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{ols\PYGZus{}model}\PYG{o}{.}\PYG{n}{rsquared\PYGZus{}adj}\PYG{l+s+si}{:}\PYG{l+s+s2}{.3f}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\end{MintedVerbatim}

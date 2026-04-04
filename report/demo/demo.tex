@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tikz-cd}
+\usepackage{multicol}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1\baselineskip}
+
+\begin{document}
+
+\section*{Qu'est-ce que Prism~?}
+\subsection*{Hello}
+
+\textbf{Prism} est un éditeur \LaTeX{} propulsé par l'IA pour la rédaction de documents scientifiques. Il prend en charge la collaboration en temps réel avec des co-auteurs et inclut une intelligence basée sur OpenAI pour vous aider à rédiger et éditer du texte, raisonner sur des idées et gérer la mise en forme.
+
+\section*{Fonctionnalités}
+
+\begin{multicols}{2}
+Prism intègre ChatGPT directement dans l'éditeur et peut accéder à votre projet, vous pouvez donc lui demander par exemple~:
+
+``Ajoute l'équation de la transformée de Laplace de $t\cos(at)$ à l'introduction.''
+\[
+  \mathcal{L}\left\{ t \cos(a t) \right\} = \frac{ s^2 - a^2 }{ (s^2 + a^2)^2 }
+\]
+
+
+\[
+  \frac{\partial V}{\partial t} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} + rS\frac{\partial V}{\partial S} - rV = 0
+\]
+
+Dans la section résumé, ``ajoute un tableau 4\,$\times$\,4''.
+\begin{center}
+\resizebox{0.5\linewidth}{!}{%
+\begin{tabular}{|c|c|c|c|}
+  \hline
+  1 & 2 & 3 & 4 \\
+  \hline
+  5 & 6 & 7 & 8 \\
+  \hline
+  9 & 10 & 11 & 12 \\
+  \hline
+  13 & 14 & 15 & 16 \\
+  \hline
+\end{tabular}%
+}
+\end{center}
+
+``Relis ceci, souligne les erreurs ou les lacunes logiques, et propose des pistes pour améliorer la clarté de la section.''
+
+``Ai-je manqué des corollaires ou des implications de suivi du Théorème 3.1~? Les bornes sont-elles toutes serrées, ou certaines peuvent-elles être relâchées~?''
+
+\columnbreak
+
+``Rédige un résumé (abstract) à partir du reste de l'article.''
+
+``Ajoute une bibliographie à mon article et suggère des travaux connexes que j'aurais pu manquer.''
+
+``Génère ce schéma dessiné à la main en \LaTeX{}.''
+\par\noindent
+\begin{minipage}[t]{0.49\linewidth}
+  \vspace{0pt}
+  \centering
+  \includegraphics[width=\linewidth]{diagram.jpg}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \vspace{0pt}
+  \centering
+  \resizebox{\linewidth}{!}{$
+    \begin{tikzcd}[row sep=2em, column sep=1.5em, ampersand replacement=\&]
+      E
+        \arrow[dr, "e"']
+        \arrow[drr, "p_2"]
+        \arrow[ddr, "p_1"']
+      \& \& \\
+      \& A \times B \arrow[r, "\pi_2"'] \arrow[d, "\pi_1"] \& B \arrow[d, "g"] \\
+      \& A \arrow[r, "f"'] \& C
+    \end{tikzcd}
+  $}
+\end{minipage}
+\par
+
+``Ajoute toutes les dépendances manquantes dans mon projet.''
+
+``Génère un résumé de 200 mots pour un public non spécialiste, en allemand.''
+
+``Génère une présentation Beamer avec chaque diapositive dans son propre fichier.''
+\end{multicols}
+
+\section*{Collaboration}
+
+Invitez des collaborateurs en cliquant sur le menu ``Share''. Pendant que vous éditez, ils verront vos mises à jour en temps réel. Vous pouvez aussi laisser des commentaires en surlignant du texte et en sélectionnant "Leave a comment."
+
+\end{document}

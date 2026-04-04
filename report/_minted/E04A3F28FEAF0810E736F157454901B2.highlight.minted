@@ -1,0 +1,35 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{yfinance}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{yf}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{polars}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{pl}
+
+\PYG{c+c1}{\PYGZsh{} Define the tickers}
+\PYG{n}{tickers} \PYG{o}{=} \PYG{p}{[}\PYG{l+s+s2}{\PYGZdq{}UTG\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}BYD\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}PRU\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}VRSN\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}BKNG\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}CQP\PYGZdq{}}\PYG{p}{]}
+\PYG{c+c1}{\PYGZsh{} tickers = [\PYGZdq{}UTG\PYGZdq{}, \PYGZdq{}BYD\PYGZdq{}, \PYGZdq{}PRU\PYGZdq{}, \PYGZdq{}VRSN\PYGZdq{}, \PYGZdq{}BKNG\PYGZdq{}, \PYGZdq{}MSFT\PYGZdq{}]}
+
+\PYG{c+c1}{\PYGZsh{} Download historical price data}
+\PYG{c+c1}{\PYGZsh{} Using a reasonable date range (e.g., last 5 years)}
+\PYG{n}{raw\PYGZus{}prices} \PYG{o}{=} \PYG{n}{yf}\PYG{o}{.}\PYG{n}{download}\PYG{p}{(}\PYG{n}{tickers}\PYG{p}{,} \PYG{n}{start}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}2015\PYGZhy{}12\PYGZhy{}31\PYGZdq{}}\PYG{p}{,} \PYG{n}{end}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}2026\PYGZhy{}01\PYGZhy{}01\PYGZdq{}}\PYG{p}{,} \PYG{n}{progress}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} yfinance returns a pandas DataFrame, often with a MultiIndex for columns}
+\PYG{k}{if} \PYG{n+nb}{getattr}\PYG{p}{(}\PYG{n}{raw\PYGZus{}prices}\PYG{o}{.}\PYG{n}{columns}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}nlevels\PYGZdq{}}\PYG{p}{,} \PYG{l+m+mi}{1}\PYG{p}{)} \PYG{o}{\PYGZgt{}} \PYG{l+m+mi}{1}\PYG{p}{:}
+    \PYG{n}{close\PYGZus{}prices} \PYG{o}{=} \PYG{n}{raw\PYGZus{}prices}\PYG{o}{.}\PYG{n}{xs}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Close\PYGZdq{}}\PYG{p}{,} \PYG{n}{axis}\PYG{o}{=}\PYG{l+m+mi}{1}\PYG{p}{,} \PYG{n}{level}\PYG{o}{=}\PYG{l+m+mi}{0}\PYG{p}{)}
+\PYG{k}{else}\PYG{p}{:}
+    \PYG{n}{close\PYGZus{}prices} \PYG{o}{=} \PYG{n}{raw\PYGZus{}prices}
+
+\PYG{c+c1}{\PYGZsh{} Convert to Polars with an explicit Date column}
+\PYG{n}{close\PYGZus{}prices} \PYG{o}{=} \PYG{n}{close\PYGZus{}prices}\PYG{o}{.}\PYG{n}{reset\PYGZus{}index}\PYG{p}{()}
+\PYG{n}{date\PYGZus{}col} \PYG{o}{=} \PYG{n}{close\PYGZus{}prices}\PYG{o}{.}\PYG{n}{columns}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}
+\PYG{k}{if} \PYG{n}{date\PYGZus{}col} \PYG{o}{!=} \PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{:}
+    \PYG{n}{close\PYGZus{}prices} \PYG{o}{=} \PYG{n}{close\PYGZus{}prices}\PYG{o}{.}\PYG{n}{rename}\PYG{p}{(}\PYG{n}{columns}\PYG{o}{=}\PYG{p}{\PYGZob{}}\PYG{n}{date\PYGZus{}col}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{\PYGZcb{})}
+
+\PYG{n}{prices} \PYG{o}{=} \PYG{n}{pl}\PYG{o}{.}\PYG{n}{from\PYGZus{}pandas}\PYG{p}{(}\PYG{n}{close\PYGZus{}prices}\PYG{p}{)}
+\PYG{n}{prices} \PYG{o}{=} \PYG{n}{prices}\PYG{o}{.}\PYG{n}{with\PYGZus{}columns}\PYG{p}{(}\PYG{n}{pl}\PYG{o}{.}\PYG{n}{col}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{cast}\PYG{p}{(}\PYG{n}{pl}\PYG{o}{.}\PYG{n}{Datetime}\PYG{p}{,} \PYG{n}{strict}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{))}\PYG{o}{.}\PYG{n}{sort}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{ticker\PYGZus{}cols} \PYG{o}{=} \PYG{p}{[}\PYG{n}{c} \PYG{k}{for} \PYG{n}{c} \PYG{o+ow}{in} \PYG{n}{prices}\PYG{o}{.}\PYG{n}{columns} \PYG{k}{if} \PYG{n}{c} \PYG{o}{!=} \PYG{l+s+s2}{\PYGZdq{}Date\PYGZdq{}}\PYG{p}{]}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Downloaded prices for }\PYG{l+s+si}{\PYGZob{}}\PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{ticker\PYGZus{}cols}\PYG{p}{)}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ tickers\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Date range: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{prices}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}Date\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{min}\PYG{p}{()}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ to }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{prices}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}Date\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{max}\PYG{p}{()}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{First few rows:\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{prices}\PYG{o}{.}\PYG{n}{head}\PYG{p}{())}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Last few rows:\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{prices}\PYG{o}{.}\PYG{n}{tail}\PYG{p}{())}
+\end{MintedVerbatim}

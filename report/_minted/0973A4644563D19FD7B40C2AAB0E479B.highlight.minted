@@ -1,0 +1,374 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{pandas}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{pd}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{numpy}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{np}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{yfinance}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{yf}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{datetime}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{datetime}\PYG{p}{,} \PYG{n}{timedelta}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{pathlib}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{Path}
+
+\PYG{c+c1}{\PYGZsh{} Optional: plotting}
+\PYG{k}{try}\PYG{p}{:}
+    \PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{matplotlib.pyplot}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{plt}
+    \PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{seaborn}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{sns}
+    \PYG{n}{HAS\PYGZus{}PLOTTING} \PYG{o}{=} \PYG{k+kc}{True}
+\PYG{k}{except} \PYG{n+ne}{ImportError}\PYG{p}{:}
+    \PYG{n}{HAS\PYGZus{}PLOTTING} \PYG{o}{=} \PYG{k+kc}{False}
+
+\PYG{c+c1}{\PYGZsh{} Path to ticker list}
+\PYG{n}{COURSEWORK\PYGZus{}DIR} \PYG{o}{=} \PYG{n}{Path}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}.\PYGZsq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{resolve}\PYG{p}{()}
+\PYG{n}{TICKERS\PYGZus{}CSV} \PYG{o}{=} \PYG{n}{COURSEWORK\PYGZus{}DIR} \PYG{o}{/} \PYG{l+s+s1}{\PYGZsq{}final\PYGZus{}tickers.csv\PYGZsq{}}
+
+\PYG{c+c1}{\PYGZsh{} Load tickers}
+\PYG{n}{ticker\PYGZus{}df} \PYG{o}{=} \PYG{n}{pd}\PYG{o}{.}\PYG{n}{read\PYGZus{}csv}\PYG{p}{(}\PYG{n}{TICKERS\PYGZus{}CSV}\PYG{p}{)}
+\PYG{n}{tickers} \PYG{o}{=} \PYG{n}{ticker\PYGZus{}df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}YFinance\PYGZus{}Ticker\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{dropna}\PYG{p}{()}\PYG{o}{.}\PYG{n}{astype}\PYG{p}{(}\PYG{n+nb}{str}\PYG{p}{)}\PYG{o}{.}\PYG{n}{str}\PYG{o}{.}\PYG{n}{strip}\PYG{p}{()}\PYG{o}{.}\PYG{n}{tolist}\PYG{p}{()}
+\PYG{n}{tickers} \PYG{o}{=} \PYG{p}{[}\PYG{n}{t} \PYG{k}{for} \PYG{n}{t} \PYG{o+ow}{in} \PYG{n}{tickers} \PYG{k}{if} \PYG{n}{t}\PYG{p}{]}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Loaded }\PYG{l+s+si}{\PYGZob{}}\PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{tickers}\PYG{p}{)}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ tickers from }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{TICKERS\PYGZus{}CSV}\PYG{o}{.}\PYG{n}{name}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{n}{ticker\PYGZus{}df}\PYG{o}{.}\PYG{n}{head}\PYG{p}{())}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{} [markdown]}
+\PYG{c+c1}{\PYGZsh{} \PYGZsh{}\PYGZsh{} 2. Helper Functions}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{calculate\PYGZus{}momentum}\PYG{p}{(}\PYG{n}{prices}\PYG{p}{,} \PYG{n}{days}\PYG{p}{):}
+\PYG{+w}{    }\PYG{l+s+sd}{\PYGZdq{}\PYGZdq{}\PYGZdq{}Momentum: (Price\PYGZus{}t / Price\PYGZus{}\PYGZob{}t\PYGZhy{}N\PYGZcb{} \PYGZhy{} 1) * 100.\PYGZdq{}\PYGZdq{}\PYGZdq{}}
+    \PYG{k}{if} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{prices}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{n}{days}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+    \PYG{k}{return} \PYG{p}{(}\PYG{n}{prices}\PYG{o}{.}\PYG{n}{iloc}\PYG{p}{[}\PYG{o}{\PYGZhy{}}\PYG{l+m+mi}{1}\PYG{p}{]} \PYG{o}{/} \PYG{n}{prices}\PYG{o}{.}\PYG{n}{iloc}\PYG{p}{[}\PYG{o}{\PYGZhy{}}\PYG{n}{days}\PYG{p}{]} \PYG{o}{\PYGZhy{}} \PYG{l+m+mi}{1}\PYG{p}{)} \PYG{o}{*} \PYG{l+m+mi}{100}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{calculate\PYGZus{}volatility}\PYG{p}{(}\PYG{n}{returns}\PYG{p}{):}
+\PYG{+w}{    }\PYG{l+s+sd}{\PYGZdq{}\PYGZdq{}\PYGZdq{}Annualized volatility (252 trading days).\PYGZdq{}\PYGZdq{}\PYGZdq{}}
+    \PYG{k}{if} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{returns}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{l+m+mi}{2}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+    \PYG{k}{return} \PYG{n}{returns}\PYG{o}{.}\PYG{n}{std}\PYG{p}{()} \PYG{o}{*} \PYG{n}{np}\PYG{o}{.}\PYG{n}{sqrt}\PYG{p}{(}\PYG{l+m+mi}{252}\PYG{p}{)}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{calculate\PYGZus{}sharpe}\PYG{p}{(}\PYG{n}{returns}\PYG{p}{,} \PYG{n}{risk\PYGZus{}free\PYGZus{}rate}\PYG{o}{=}\PYG{l+m+mf}{0.04}\PYG{p}{):}
+\PYG{+w}{    }\PYG{l+s+sd}{\PYGZdq{}\PYGZdq{}\PYGZdq{}Sharpe ratio: (annualized return \PYGZhy{} rfr) / volatility.\PYGZdq{}\PYGZdq{}\PYGZdq{}}
+    \PYG{k}{if} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{returns}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{l+m+mi}{2}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+    \PYG{n}{ann\PYGZus{}return} \PYG{o}{=} \PYG{n}{returns}\PYG{o}{.}\PYG{n}{mean}\PYG{p}{()} \PYG{o}{*} \PYG{l+m+mi}{252}
+    \PYG{n}{vol} \PYG{o}{=} \PYG{n}{calculate\PYGZus{}volatility}\PYG{p}{(}\PYG{n}{returns}\PYG{p}{)}
+    \PYG{k}{if} \PYG{n}{vol} \PYG{o}{==} \PYG{l+m+mi}{0} \PYG{o+ow}{or} \PYG{n}{np}\PYG{o}{.}\PYG{n}{isnan}\PYG{p}{(}\PYG{n}{vol}\PYG{p}{):}
+        \PYG{k}{return} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+    \PYG{k}{return} \PYG{p}{(}\PYG{n}{ann\PYGZus{}return} \PYG{o}{\PYGZhy{}} \PYG{n}{risk\PYGZus{}free\PYGZus{}rate}\PYG{p}{)} \PYG{o}{/} \PYG{n}{vol}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{calculate\PYGZus{}max\PYGZus{}drawdown}\PYG{p}{(}\PYG{n}{prices}\PYG{p}{):}
+\PYG{+w}{    }\PYG{l+s+sd}{\PYGZdq{}\PYGZdq{}\PYGZdq{}Maximum drawdown (peak\PYGZhy{}to\PYGZhy{}trough decline \PYGZpc{}).\PYGZdq{}\PYGZdq{}\PYGZdq{}}
+    \PYG{k}{if} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{prices}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{l+m+mi}{2}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+    \PYG{n}{running\PYGZus{}max} \PYG{o}{=} \PYG{n}{prices}\PYG{o}{.}\PYG{n}{cummax}\PYG{p}{()}
+    \PYG{n}{drawdown} \PYG{o}{=} \PYG{p}{(}\PYG{n}{prices} \PYG{o}{\PYGZhy{}} \PYG{n}{running\PYGZus{}max}\PYG{p}{)} \PYG{o}{/} \PYG{n}{running\PYGZus{}max} \PYG{o}{*} \PYG{l+m+mi}{100}
+    \PYG{k}{return} \PYG{n}{drawdown}\PYG{o}{.}\PYG{n}{min}\PYG{p}{()}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{} [markdown]}
+\PYG{c+c1}{\PYGZsh{} \PYGZsh{}\PYGZsh{} 3. Collect Stock Data}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{collect\PYGZus{}stock\PYGZus{}data}\PYG{p}{(}\PYG{n}{ticker}\PYG{p}{,} \PYG{n}{lookback\PYGZus{}period}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}2y\PYGZsq{}}\PYG{p}{):}
+\PYG{+w}{    }\PYG{l+s+sd}{\PYGZdq{}\PYGZdq{}\PYGZdq{}Collect metrics for one stock using yfinance.\PYGZdq{}\PYGZdq{}\PYGZdq{}}
+    \PYG{n}{match} \PYG{o}{=} \PYG{n}{ticker\PYGZus{}df}\PYG{p}{[}\PYG{n}{ticker\PYGZus{}df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}YFinance\PYGZus{}Ticker\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{astype}\PYG{p}{(}\PYG{n+nb}{str}\PYG{p}{)}\PYG{o}{.}\PYG{n}{str}\PYG{o}{.}\PYG{n}{strip}\PYG{p}{()} \PYG{o}{==} \PYG{n}{ticker}\PYG{p}{]}
+    \PYG{n}{company\PYGZus{}name} \PYG{o}{=} \PYG{n}{match}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}Company\PYGZus{}Name\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{iloc}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]} \PYG{k}{if} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{match}\PYG{p}{)} \PYG{o}{\PYGZgt{}} \PYG{l+m+mi}{0} \PYG{k}{else} \PYG{n}{ticker}
+
+    \PYG{n}{data} \PYG{o}{=} \PYG{p}{\PYGZob{}}
+        \PYG{l+s+s1}{\PYGZsq{}ticker\PYGZsq{}}\PYG{p}{:} \PYG{n}{ticker}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}company\PYGZus{}name\PYGZsq{}}\PYG{p}{:} \PYG{n}{company\PYGZus{}name}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}sector\PYGZsq{}}\PYG{p}{:} \PYG{k+kc}{None}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}industry\PYGZsq{}}\PYG{p}{:} \PYG{k+kc}{None}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}market\PYGZus{}cap\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}currency\PYGZsq{}}\PYG{p}{:} \PYG{k+kc}{None}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}pe\PYGZus{}ratio\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}forward\PYGZus{}pe\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}pb\PYGZus{}ratio\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}peg\PYGZus{}ratio\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}price\PYGZus{}to\PYGZus{}sales\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}ev\PYGZus{}to\PYGZus{}ebitda\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}dividend\PYGZus{}yield\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}roe\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}roa\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}profit\PYGZus{}margin\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}operating\PYGZus{}margin\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}debt\PYGZus{}to\PYGZus{}equity\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}current\PYGZus{}ratio\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}quick\PYGZus{}ratio\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}revenue\PYGZus{}growth\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}earnings\PYGZus{}growth\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}beta\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}3m\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}6m\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}volatility\PYGZus{}6m\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}volatility\PYGZus{}1y\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}sharpe\PYGZus{}ratio\PYGZus{}1y\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}max\PYGZus{}drawdown\PYGZus{}1y\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}current\PYGZus{}price\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}fifty\PYGZus{}day\PYGZus{}avg\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}two\PYGZus{}hundred\PYGZus{}day\PYGZus{}avg\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}avg\PYGZus{}volume\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}shares\PYGZus{}outstanding\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}target\PYGZus{}price\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}num\PYGZus{}analyst\PYGZus{}opinions\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}recommendation\PYGZus{}mean\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}recommendation\PYGZus{}key\PYGZsq{}}\PYG{p}{:} \PYG{k+kc}{None}\PYG{p}{,}
+        \PYG{l+s+s1}{\PYGZsq{}implied\PYGZus{}upside\PYGZus{}pct\PYGZsq{}}\PYG{p}{:} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,}
+    \PYG{p}{\PYGZcb{}}
+
+    \PYG{k}{try}\PYG{p}{:}
+        \PYG{n}{stock} \PYG{o}{=} \PYG{n}{yf}\PYG{o}{.}\PYG{n}{Ticker}\PYG{p}{(}\PYG{n}{ticker}\PYG{p}{)}
+        \PYG{n}{info} \PYG{o}{=} \PYG{n}{stock}\PYG{o}{.}\PYG{n}{info}
+
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}sector\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}sector\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}industry\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}industry\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}market\PYGZus{}cap\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}marketCap\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}currency\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}currency\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}USD\PYGZsq{}}\PYG{p}{)}
+
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}pe\PYGZus{}ratio\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}trailingPE\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}forward\PYGZus{}pe\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}forwardPE\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}pb\PYGZus{}ratio\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}priceToBook\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}peg\PYGZus{}ratio\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}pegRatio\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}price\PYGZus{}to\PYGZus{}sales\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}priceToSalesTrailing12Months\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}ev\PYGZus{}to\PYGZus{}ebitda\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}enterpriseToEbitda\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{div\PYGZus{}yield} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}dividendYield\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}dividend\PYGZus{}yield\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{div\PYGZus{}yield} \PYG{o}{*} \PYG{l+m+mi}{100} \PYG{k}{if} \PYG{n}{div\PYGZus{}yield} \PYG{k}{else} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+
+        \PYG{n}{roe} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}returnOnEquity\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}roe\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{roe} \PYG{o}{*} \PYG{l+m+mi}{100} \PYG{k}{if} \PYG{n}{roe} \PYG{k}{else} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+        \PYG{n}{roa} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}returnOnAssets\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}roa\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{roa} \PYG{o}{*} \PYG{l+m+mi}{100} \PYG{k}{if} \PYG{n}{roa} \PYG{k}{else} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+        \PYG{n}{pm} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}profitMargins\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}profit\PYGZus{}margin\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{pm} \PYG{o}{*} \PYG{l+m+mi}{100} \PYG{k}{if} \PYG{n}{pm} \PYG{k}{else} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+        \PYG{n}{om} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}operatingMargins\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}operating\PYGZus{}margin\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{om} \PYG{o}{*} \PYG{l+m+mi}{100} \PYG{k}{if} \PYG{n}{om} \PYG{k}{else} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}debt\PYGZus{}to\PYGZus{}equity\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}debtToEquity\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}current\PYGZus{}ratio\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}currentRatio\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}quick\PYGZus{}ratio\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}quickRatio\PYGZsq{}}\PYG{p}{)}
+
+        \PYG{n}{rg} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}revenueGrowth\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}revenue\PYGZus{}growth\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{rg} \PYG{o}{*} \PYG{l+m+mi}{100} \PYG{k}{if} \PYG{n}{rg} \PYG{k}{else} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+        \PYG{n}{eg} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}earningsGrowth\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}earnings\PYGZus{}growth\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{eg} \PYG{o}{*} \PYG{l+m+mi}{100} \PYG{k}{if} \PYG{n}{eg} \PYG{k}{else} \PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}
+
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}beta\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}beta\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}current\PYGZus{}price\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}currentPrice\PYGZsq{}}\PYG{p}{)} \PYG{o+ow}{or} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}regularMarketPrice\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}fifty\PYGZus{}day\PYGZus{}avg\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}fiftyDayAverage\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}two\PYGZus{}hundred\PYGZus{}day\PYGZus{}avg\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}twoHundredDayAverage\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}avg\PYGZus{}volume\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}averageVolume\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}shares\PYGZus{}outstanding\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}sharesOutstanding\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}target\PYGZus{}price\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}targetMeanPrice\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}num\PYGZus{}analyst\PYGZus{}opinions\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}numberOfAnalystOpinions\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}recommendation\PYGZus{}mean\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}recommendationMean\PYGZsq{}}\PYG{p}{)}
+        \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}recommendation\PYGZus{}key\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{info}\PYG{o}{.}\PYG{n}{get}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}recommendationKey\PYGZsq{}}\PYG{p}{)}
+
+        \PYG{n}{cur} \PYG{o}{=} \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}current\PYGZus{}price\PYGZsq{}}\PYG{p}{]}
+        \PYG{n}{tgt} \PYG{o}{=} \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}target\PYGZus{}price\PYGZsq{}}\PYG{p}{]}
+        \PYG{k}{if} \PYG{n}{pd}\PYG{o}{.}\PYG{n}{notna}\PYG{p}{(}\PYG{n}{cur}\PYG{p}{)} \PYG{o+ow}{and} \PYG{n}{pd}\PYG{o}{.}\PYG{n}{notna}\PYG{p}{(}\PYG{n}{tgt}\PYG{p}{)} \PYG{o+ow}{and} \PYG{n}{cur} \PYG{o}{\PYGZgt{}} \PYG{l+m+mi}{0}\PYG{p}{:}
+            \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}implied\PYGZus{}upside\PYGZus{}pct\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{p}{(}\PYG{n}{tgt} \PYG{o}{\PYGZhy{}} \PYG{n}{cur}\PYG{p}{)} \PYG{o}{/} \PYG{n}{cur} \PYG{o}{*} \PYG{l+m+mi}{100}
+
+        \PYG{c+c1}{\PYGZsh{} Historical metrics}
+        \PYG{n}{hist} \PYG{o}{=} \PYG{n}{stock}\PYG{o}{.}\PYG{n}{history}\PYG{p}{(}\PYG{n}{period}\PYG{o}{=}\PYG{n}{lookback\PYGZus{}period}\PYG{p}{)}
+        \PYG{k}{if} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{hist}\PYG{p}{)} \PYG{o}{\PYGZgt{}} \PYG{l+m+mi}{0}\PYG{p}{:}
+            \PYG{n}{returns} \PYG{o}{=} \PYG{n}{hist}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}Close\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{pct\PYGZus{}change}\PYG{p}{()}\PYG{o}{.}\PYG{n}{dropna}\PYG{p}{()}
+            \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}3m\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{calculate\PYGZus{}momentum}\PYG{p}{(}\PYG{n}{hist}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}Close\PYGZsq{}}\PYG{p}{],} \PYG{l+m+mi}{63}\PYG{p}{)}
+            \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}6m\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{calculate\PYGZus{}momentum}\PYG{p}{(}\PYG{n}{hist}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}Close\PYGZsq{}}\PYG{p}{],} \PYG{l+m+mi}{126}\PYG{p}{)}
+            \PYG{k}{if} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{returns}\PYG{p}{)} \PYG{o}{\PYGZgt{}=} \PYG{l+m+mi}{126}\PYG{p}{:}
+                \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}volatility\PYGZus{}6m\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{calculate\PYGZus{}volatility}\PYG{p}{(}\PYG{n}{returns}\PYG{o}{.}\PYG{n}{tail}\PYG{p}{(}\PYG{l+m+mi}{126}\PYG{p}{))}
+            \PYG{k}{if} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{returns}\PYG{p}{)} \PYG{o}{\PYGZgt{}=} \PYG{l+m+mi}{252}\PYG{p}{:}
+                \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}volatility\PYGZus{}1y\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{calculate\PYGZus{}volatility}\PYG{p}{(}\PYG{n}{returns}\PYG{o}{.}\PYG{n}{tail}\PYG{p}{(}\PYG{l+m+mi}{252}\PYG{p}{))}
+            \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}sharpe\PYGZus{}ratio\PYGZus{}1y\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{calculate\PYGZus{}sharpe}\PYG{p}{(}\PYG{n}{returns}\PYG{p}{)}
+            \PYG{n}{data}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}max\PYGZus{}drawdown\PYGZus{}1y\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{calculate\PYGZus{}max\PYGZus{}drawdown}\PYG{p}{(}\PYG{n}{hist}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}Close\PYGZsq{}}\PYG{p}{])}
+    \PYG{k}{except} \PYG{n+ne}{Exception} \PYG{k}{as} \PYG{n}{e}\PYG{p}{:}
+        \PYG{k}{pass}
+
+    \PYG{k}{return} \PYG{n}{data}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{c+c1}{\PYGZsh{} Test on one ticker}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Testing data collection on AAPL...\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{test} \PYG{o}{=} \PYG{n}{collect\PYGZus{}stock\PYGZus{}data}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}AAPL\PYGZsq{}}\PYG{p}{)}
+\PYG{k}{for} \PYG{n}{k}\PYG{p}{,} \PYG{n}{v} \PYG{o+ow}{in} \PYG{n+nb}{list}\PYG{p}{(}\PYG{n}{test}\PYG{o}{.}\PYG{n}{items}\PYG{p}{())[:}\PYG{l+m+mi}{12}\PYG{p}{]:}
+    \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}  }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{k}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{v}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{} [markdown]}
+\PYG{c+c1}{\PYGZsh{} \PYGZsh{}\PYGZsh{} 4. Batch Collection (All 999 Stocks)}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{n}{results} \PYG{o}{=} \PYG{p}{[]}
+\PYG{n}{n} \PYG{o}{=} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{tickers}\PYG{p}{)}
+\PYG{k}{for} \PYG{n}{i}\PYG{p}{,} \PYG{n}{ticker} \PYG{o+ow}{in} \PYG{n+nb}{enumerate}\PYG{p}{(}\PYG{n}{tickers}\PYG{p}{):}
+    \PYG{k}{if} \PYG{p}{(}\PYG{n}{i} \PYG{o}{+} \PYG{l+m+mi}{1}\PYG{p}{)} \PYG{o}{\PYGZpc{}} \PYG{l+m+mi}{100} \PYG{o}{==} \PYG{l+m+mi}{0} \PYG{o+ow}{or} \PYG{n}{i} \PYG{o}{==} \PYG{l+m+mi}{0}\PYG{p}{:}
+        \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Processing }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{i}\PYG{o}{+}\PYG{l+m+mi}{1}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{/}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{n}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{...\PYGZdq{}}\PYG{p}{)}
+    \PYG{n}{results}\PYG{o}{.}\PYG{n}{append}\PYG{p}{(}\PYG{n}{collect\PYGZus{}stock\PYGZus{}data}\PYG{p}{(}\PYG{n}{ticker}\PYG{p}{))}
+
+\PYG{n}{df} \PYG{o}{=} \PYG{n}{pd}\PYG{o}{.}\PYG{n}{DataFrame}\PYG{p}{(}\PYG{n}{results}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Collected data for }\PYG{l+s+si}{\PYGZob{}}\PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{df}\PYG{p}{)}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ stocks.\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Stocks with valid market cap: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}market\PYGZus{}cap\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{notna}\PYG{p}{()}\PYG{o}{.}\PYG{n}{sum}\PYG{p}{()}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Stocks with valid P/E: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}pe\PYGZus{}ratio\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{notna}\PYG{p}{()}\PYG{o}{.}\PYG{n}{sum}\PYG{p}{()}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Stocks with valid beta: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}beta\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{notna}\PYG{p}{()}\PYG{o}{.}\PYG{n}{sum}\PYG{p}{()}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Stocks with valid Sharpe: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}sharpe\PYGZus{}ratio\PYGZus{}1y\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{notna}\PYG{p}{()}\PYG{o}{.}\PYG{n}{sum}\PYG{p}{()}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{} [markdown]}
+\PYG{c+c1}{\PYGZsh{} \PYGZsh{}\PYGZsh{} 5. Data Quality and Summary Statistics}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{n}{numeric\PYGZus{}cols} \PYG{o}{=} \PYG{p}{[}\PYG{n}{c} \PYG{k}{for} \PYG{n}{c} \PYG{o+ow}{in} \PYG{n}{df}\PYG{o}{.}\PYG{n}{columns} \PYG{k}{if} \PYG{n}{df}\PYG{p}{[}\PYG{n}{c}\PYG{p}{]}\PYG{o}{.}\PYG{n}{dtype} \PYG{o+ow}{in} \PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}float64\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}int64\PYGZsq{}}\PYG{p}{)]}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Summary statistics (key metrics):\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{key\PYGZus{}metrics} \PYG{o}{=} \PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}market\PYGZus{}cap\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}pe\PYGZus{}ratio\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}pb\PYGZus{}ratio\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}roe\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}beta\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}3m\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}volatility\PYGZus{}1y\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}sharpe\PYGZus{}ratio\PYGZus{}1y\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}implied\PYGZus{}upside\PYGZus{}pct\PYGZsq{}}\PYG{p}{]}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{n}{df}\PYG{p}{[}\PYG{n}{key\PYGZus{}metrics}\PYG{p}{]}\PYG{o}{.}\PYG{n}{describe}\PYG{p}{()}\PYG{o}{.}\PYG{n}{round}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{)}\PYG{o}{.}\PYG{n}{to\PYGZus{}string}\PYG{p}{())}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Sector distribution:\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{n}{df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}sector\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{value\PYGZus{}counts}\PYG{p}{(}\PYG{n}{dropna}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}\PYG{o}{.}\PYG{n}{head}\PYG{p}{(}\PYG{l+m+mi}{15}\PYG{p}{)}\PYG{o}{.}\PYG{n}{to\PYGZus{}string}\PYG{p}{())}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{Analyst recommendation (proxy for sentiment) distribution:\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{n}{df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}recommendation\PYGZus{}key\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{value\PYGZus{}counts}\PYG{p}{(}\PYG{n}{dropna}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}\PYG{o}{.}\PYG{n}{to\PYGZus{}string}\PYG{p}{())}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{} [markdown]}
+\PYG{c+c1}{\PYGZsh{} \PYGZsh{}\PYGZsh{} 6. Screening Criteria and Composite Scores}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{c+c1}{\PYGZsh{} Add composite screening scores}
+\PYG{n}{screen} \PYG{o}{=} \PYG{n}{df}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+
+\PYG{c+c1}{\PYGZsh{} Filter: must have market cap and price}
+\PYG{n}{screen} \PYG{o}{=} \PYG{n}{screen}\PYG{p}{[}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}market\PYGZus{}cap\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{notna}\PYG{p}{()} \PYG{o}{\PYGZam{}} \PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}market\PYGZus{}cap\PYGZsq{}}\PYG{p}{]} \PYG{o}{\PYGZgt{}} \PYG{l+m+mi}{0}\PYG{p}{)]}
+\PYG{n}{screen} \PYG{o}{=} \PYG{n}{screen}\PYG{p}{[}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}current\PYGZus{}price\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{notna}\PYG{p}{()} \PYG{o}{\PYGZam{}} \PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}current\PYGZus{}price\PYGZsq{}}\PYG{p}{]} \PYG{o}{\PYGZgt{}} \PYG{l+m+mi}{0}\PYG{p}{)]}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Stocks passing basic filter (valid market cap \PYGZam{} price): }\PYG{l+s+si}{\PYGZob{}}\PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{)}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Size buckets (market cap in billions)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}market\PYGZus{}cap\PYGZus{}bn\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}market\PYGZus{}cap\PYGZsq{}}\PYG{p}{]} \PYG{o}{/} \PYG{l+m+mf}{1e9}
+
+\PYG{c+c1}{\PYGZsh{} Percentile ranks (0\PYGZhy{}100, higher = better for desirable traits)}
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{s}\PYG{p}{,} \PYG{n}{ascending}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{):}
+    \PYG{n}{s\PYGZus{}num} \PYG{o}{=} \PYG{n}{pd}\PYG{o}{.}\PYG{n}{to\PYGZus{}numeric}\PYG{p}{(}\PYG{n}{s}\PYG{p}{,} \PYG{n}{errors}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}coerce\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{valid} \PYG{o}{=} \PYG{n}{s\PYGZus{}num}\PYG{o}{.}\PYG{n}{dropna}\PYG{p}{()}
+    \PYG{k}{if} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{valid}\PYG{p}{)} \PYG{o}{==} \PYG{l+m+mi}{0}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{pd}\PYG{o}{.}\PYG{n}{Series}\PYG{p}{(}\PYG{n}{np}\PYG{o}{.}\PYG{n}{nan}\PYG{p}{,} \PYG{n}{index}\PYG{o}{=}\PYG{n}{s}\PYG{o}{.}\PYG{n}{index}\PYG{p}{)}
+    \PYG{k}{return} \PYG{n}{s\PYGZus{}num}\PYG{o}{.}\PYG{n}{rank}\PYG{p}{(}\PYG{n}{pct}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{,} \PYG{n}{ascending}\PYG{o}{=}\PYG{n}{ascending}\PYG{p}{)} \PYG{o}{*} \PYG{l+m+mi}{100}
+
+\PYG{c+c1}{\PYGZsh{} Quality: higher ROE, profit margin, current ratio = better}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}roe\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}roe\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{True}\PYG{p}{)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}profit\PYGZus{}margin\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}profit\PYGZus{}margin\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{True}\PYG{p}{)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}current\PYGZus{}ratio\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}current\PYGZus{}ratio\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{True}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Value: lower P/E, P/B, PEG = better}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}pe\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}pe\PYGZus{}ratio\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{False}\PYG{p}{)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}pb\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}pb\PYGZus{}ratio\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{False}\PYG{p}{)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}peg\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}peg\PYGZus{}ratio\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{False}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Sentiment: higher implied upside, better recommendation mean (lower = better for 1\PYGZhy{}5 scale)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}implied\PYGZus{}upside\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}implied\PYGZus{}upside\PYGZus{}pct\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{True}\PYG{p}{)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}recommendation\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}recommendation\PYGZus{}mean\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{False}\PYG{p}{)}  \PYG{c+c1}{\PYGZsh{} 1=strong buy, 5=sell}
+
+\PYG{c+c1}{\PYGZsh{} Momentum: higher = better}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}momentum\PYGZus{}3m\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}3m\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{True}\PYG{p}{)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}momentum\PYGZus{}6m\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}6m\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{True}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Risk\PYGZhy{}adjusted: higher Sharpe, lower volatility, lower beta = better}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}sharpe\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}sharpe\PYGZus{}ratio\PYGZus{}1y\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{True}\PYG{p}{)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}volatility\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}volatility\PYGZus{}1y\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{False}\PYG{p}{)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}beta\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{safe\PYGZus{}rank}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}beta\PYGZsq{}}\PYG{p}{],} \PYG{k+kc}{False}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Composite score (equal\PYGZhy{}weighted average of available ranks)}
+\PYG{n}{rank\PYGZus{}cols} \PYG{o}{=} \PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}roe\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}profit\PYGZus{}margin\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}pe\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}implied\PYGZus{}upside\PYGZsq{}}\PYG{p}{,}
+             \PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}momentum\PYGZus{}6m\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}sharpe\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}volatility\PYGZsq{}}\PYG{p}{]}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{screen}\PYG{p}{[}\PYG{n}{rank\PYGZus{}cols}\PYG{p}{]}\PYG{o}{.}\PYG{n}{mean}\PYG{p}{(}\PYG{n}{axis}\PYG{o}{=}\PYG{l+m+mi}{1}\PYG{p}{)}
+\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{clip}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{l+m+mi}{100}\PYG{p}{)}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Composite score range: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{min}\PYG{p}{()}\PYG{l+s+si}{:}\PYG{l+s+s2}{.1f}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ \PYGZhy{} }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{max}\PYG{p}{()}\PYG{l+s+si}{:}\PYG{l+s+s2}{.1f}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{} [markdown]}
+\PYG{c+c1}{\PYGZsh{} \PYGZsh{}\PYGZsh{} 7. Top Stocks by Various Criteria}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{n}{display\PYGZus{}cols} \PYG{o}{=} \PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}ticker\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}company\PYGZus{}name\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}sector\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}market\PYGZus{}cap\PYGZus{}bn\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}pe\PYGZus{}ratio\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}roe\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}beta\PYGZsq{}}\PYG{p}{,}
+                \PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}6m\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}volatility\PYGZus{}1y\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}sharpe\PYGZus{}ratio\PYGZus{}1y\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}implied\PYGZus{}upside\PYGZus{}pct\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{]}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}=== Top 15 by Composite Score ===\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{top\PYGZus{}composite} \PYG{o}{=} \PYG{n}{screen}\PYG{o}{.}\PYG{n}{nlargest}\PYG{p}{(}\PYG{l+m+mi}{15}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{)[}\PYG{n}{display\PYGZus{}cols}\PYG{p}{]}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{top\PYGZus{}composite}\PYG{o}{.}\PYG{n}{round}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{))}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{=== Top 15 by Sharpe Ratio (risk\PYGZhy{}adjusted return) ===\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{top\PYGZus{}sharpe} \PYG{o}{=} \PYG{n}{screen}\PYG{o}{.}\PYG{n}{nlargest}\PYG{p}{(}\PYG{l+m+mi}{15}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}sharpe\PYGZus{}ratio\PYGZus{}1y\PYGZsq{}}\PYG{p}{)[}\PYG{n}{display\PYGZus{}cols}\PYG{p}{]}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{top\PYGZus{}sharpe}\PYG{o}{.}\PYG{n}{round}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{))}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{=== Top 15 by 6M Momentum ===\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{top\PYGZus{}momentum} \PYG{o}{=} \PYG{n}{screen}\PYG{o}{.}\PYG{n}{nlargest}\PYG{p}{(}\PYG{l+m+mi}{15}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}6m\PYGZsq{}}\PYG{p}{)[}\PYG{n}{display\PYGZus{}cols}\PYG{p}{]}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{top\PYGZus{}momentum}\PYG{o}{.}\PYG{n}{round}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{))}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{=== Top 15 by Implied Upside (analyst sentiment proxy) ===\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{top\PYGZus{}upside} \PYG{o}{=} \PYG{n}{screen}\PYG{o}{.}\PYG{n}{nlargest}\PYG{p}{(}\PYG{l+m+mi}{15}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}implied\PYGZus{}upside\PYGZus{}pct\PYGZsq{}}\PYG{p}{)[}\PYG{n}{display\PYGZus{}cols}\PYG{p}{]}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{top\PYGZus{}upside}\PYG{o}{.}\PYG{n}{round}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{))}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{=== Top 15 by ROE (quality) ===\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{top\PYGZus{}roe} \PYG{o}{=} \PYG{n}{screen}\PYG{o}{.}\PYG{n}{nlargest}\PYG{p}{(}\PYG{l+m+mi}{15}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}roe\PYGZsq{}}\PYG{p}{)[}\PYG{n}{display\PYGZus{}cols}\PYG{p}{]}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{top\PYGZus{}roe}\PYG{o}{.}\PYG{n}{round}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{))}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}=== Low volatility (potential defensive) \PYGZhy{} top 15 by rank\PYGZus{}volatility ===\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{low\PYGZus{}vol} \PYG{o}{=} \PYG{n}{screen}\PYG{o}{.}\PYG{n}{nlargest}\PYG{p}{(}\PYG{l+m+mi}{15}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}rank\PYGZus{}volatility\PYGZsq{}}\PYG{p}{)[}\PYG{n}{display\PYGZus{}cols}\PYG{p}{]}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{low\PYGZus{}vol}\PYG{o}{.}\PYG{n}{round}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{))}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{=== Large cap (market cap \PYGZgt{} \PYGZdl{}50B) \PYGZhy{} top 15 by composite score ===\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{large} \PYG{o}{=} \PYG{n}{screen}\PYG{p}{[}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}market\PYGZus{}cap\PYGZus{}bn\PYGZsq{}}\PYG{p}{]} \PYG{o}{\PYGZgt{}=} \PYG{l+m+mi}{50}\PYG{p}{]}\PYG{o}{.}\PYG{n}{nlargest}\PYG{p}{(}\PYG{l+m+mi}{15}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{)[}\PYG{n}{display\PYGZus{}cols}\PYG{p}{]}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{large}\PYG{o}{.}\PYG{n}{round}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{))}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{} [markdown]}
+\PYG{c+c1}{\PYGZsh{} \PYGZsh{}\PYGZsh{} 8. Visualizations}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{k}{if} \PYG{n}{HAS\PYGZus{}PLOTTING}\PYG{p}{:}
+    \PYG{n}{fig}\PYG{p}{,} \PYG{n}{axes} \PYG{o}{=} \PYG{n}{plt}\PYG{o}{.}\PYG{n}{subplots}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,} \PYG{l+m+mi}{2}\PYG{p}{,} \PYG{n}{figsize}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mi}{12}\PYG{p}{,} \PYG{l+m+mi}{10}\PYG{p}{))}
+
+    \PYG{c+c1}{\PYGZsh{} Beta vs Sharpe}
+    \PYG{n}{ax} \PYG{o}{=} \PYG{n}{axes}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{l+m+mi}{0}\PYG{p}{]}
+    \PYG{n}{valid} \PYG{o}{=} \PYG{n}{screen}\PYG{o}{.}\PYG{n}{dropna}\PYG{p}{(}\PYG{n}{subset}\PYG{o}{=}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}beta\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}sharpe\PYGZus{}ratio\PYGZus{}1y\PYGZsq{}}\PYG{p}{])}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{scatter}\PYG{p}{(}\PYG{n}{valid}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}beta\PYGZsq{}}\PYG{p}{],} \PYG{n}{valid}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}sharpe\PYGZus{}ratio\PYGZus{}1y\PYGZsq{}}\PYG{p}{],} \PYG{n}{alpha}\PYG{o}{=}\PYG{l+m+mf}{0.5}\PYG{p}{,} \PYG{n}{s}\PYG{o}{=}\PYG{l+m+mi}{20}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}xlabel}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Beta\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}ylabel}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Sharpe Ratio (1Y)\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}title}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Beta vs Sharpe Ratio\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{axhline}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}gray\PYGZsq{}}\PYG{p}{,} \PYG{n}{linestyle}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}\PYGZhy{}\PYGZhy{}\PYGZsq{}}\PYG{p}{)}
+
+    \PYG{c+c1}{\PYGZsh{} Momentum vs Volatility}
+    \PYG{n}{ax} \PYG{o}{=} \PYG{n}{axes}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{l+m+mi}{1}\PYG{p}{]}
+    \PYG{n}{valid} \PYG{o}{=} \PYG{n}{screen}\PYG{o}{.}\PYG{n}{dropna}\PYG{p}{(}\PYG{n}{subset}\PYG{o}{=}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}6m\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}volatility\PYGZus{}1y\PYGZsq{}}\PYG{p}{])}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{scatter}\PYG{p}{(}\PYG{n}{valid}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}volatility\PYGZus{}1y\PYGZsq{}}\PYG{p}{]} \PYG{o}{*} \PYG{l+m+mi}{100}\PYG{p}{,} \PYG{n}{valid}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}momentum\PYGZus{}6m\PYGZsq{}}\PYG{p}{],} \PYG{n}{alpha}\PYG{o}{=}\PYG{l+m+mf}{0.5}\PYG{p}{,} \PYG{n}{s}\PYG{o}{=}\PYG{l+m+mi}{20}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}xlabel}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Volatility 1Y (\PYGZpc{})\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}ylabel}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Momentum 6M (\PYGZpc{})\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}title}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Volatility vs Momentum\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{axhline}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}gray\PYGZsq{}}\PYG{p}{,} \PYG{n}{linestyle}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}\PYGZhy{}\PYGZhy{}\PYGZsq{}}\PYG{p}{)}
+
+    \PYG{c+c1}{\PYGZsh{} Sector composite score}
+    \PYG{n}{ax} \PYG{o}{=} \PYG{n}{axes}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{,} \PYG{l+m+mi}{0}\PYG{p}{]}
+    \PYG{n}{sector\PYGZus{}scores} \PYG{o}{=} \PYG{n}{screen}\PYG{o}{.}\PYG{n}{groupby}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}sector\PYGZsq{}}\PYG{p}{)[}\PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{agg}\PYG{p}{([}\PYG{l+s+s1}{\PYGZsq{}mean\PYGZsq{}}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}count\PYGZsq{}}\PYG{p}{])}\PYG{o}{.}\PYG{n}{reset\PYGZus{}index}\PYG{p}{()}
+    \PYG{n}{sector\PYGZus{}scores} \PYG{o}{=} \PYG{n}{sector\PYGZus{}scores}\PYG{p}{[}\PYG{n}{sector\PYGZus{}scores}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}count\PYGZsq{}}\PYG{p}{]} \PYG{o}{\PYGZgt{}=} \PYG{l+m+mi}{10}\PYG{p}{]}
+    \PYG{n}{sector\PYGZus{}scores}\PYG{o}{.}\PYG{n}{sort\PYGZus{}values}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}mean\PYGZsq{}}\PYG{p}{,} \PYG{n}{inplace}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{barh}\PYG{p}{(}\PYG{n}{sector\PYGZus{}scores}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}sector\PYGZsq{}}\PYG{p}{],} \PYG{n}{sector\PYGZus{}scores}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}mean\PYGZsq{}}\PYG{p}{])}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}xlabel}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Avg Composite Score\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}title}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Average Composite Score by Sector (n greater than 10)\PYGZsq{}}\PYG{p}{)}
+
+    \PYG{c+c1}{\PYGZsh{} Distribution of composite score}
+    \PYG{n}{ax} \PYG{o}{=} \PYG{n}{axes}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{,} \PYG{l+m+mi}{1}\PYG{p}{]}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{hist}\PYG{p}{(}\PYG{n}{screen}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{dropna}\PYG{p}{(),} \PYG{n}{bins}\PYG{o}{=}\PYG{l+m+mi}{40}\PYG{p}{,} \PYG{n}{edgecolor}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}white\PYGZsq{}}\PYG{p}{,} \PYG{n}{alpha}\PYG{o}{=}\PYG{l+m+mf}{0.8}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}xlabel}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Composite Score\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}ylabel}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Count\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}title}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Distribution of Composite Screening Score\PYGZsq{}}\PYG{p}{)}
+
+    \PYG{n}{plt}\PYG{o}{.}\PYG{n}{tight\PYGZus{}layout}\PYG{p}{()}
+    \PYG{n}{plt}\PYG{o}{.}\PYG{n}{show}\PYG{p}{()}
+\PYG{k}{else}\PYG{p}{:}
+    \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Install matplotlib and seaborn for visualizations.\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{} [markdown]}
+\PYG{c+c1}{\PYGZsh{} \PYGZsh{}\PYGZsh{} 9. Export Screened Results}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{c+c1}{\PYGZsh{} Save full screened dataset}
+\PYG{n}{out\PYGZus{}path} \PYG{o}{=} \PYG{n}{COURSEWORK\PYGZus{}DIR} \PYG{o}{/} \PYG{l+s+s1}{\PYGZsq{}stock\PYGZus{}screening\PYGZus{}results.csv\PYGZsq{}}
+\PYG{n}{screen}\PYG{o}{.}\PYG{n}{to\PYGZus{}csv}\PYG{p}{(}\PYG{n}{out\PYGZus{}path}\PYG{p}{,} \PYG{n}{index}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Full results saved to }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{out\PYGZus{}path}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Save top 100 by composite score}
+\PYG{n}{top100} \PYG{o}{=} \PYG{n}{screen}\PYG{o}{.}\PYG{n}{nlargest}\PYG{p}{(}\PYG{l+m+mi}{100}\PYG{p}{,} \PYG{l+s+s1}{\PYGZsq{}composite\PYGZus{}score\PYGZsq{}}\PYG{p}{)}
+\PYG{n}{top100\PYGZus{}path} \PYG{o}{=} \PYG{n}{COURSEWORK\PYGZus{}DIR} \PYG{o}{/} \PYG{l+s+s1}{\PYGZsq{}stock\PYGZus{}screening\PYGZus{}top100.csv\PYGZsq{}}
+\PYG{n}{top100}\PYG{p}{[}\PYG{n}{display\PYGZus{}cols}\PYG{p}{]}\PYG{o}{.}\PYG{n}{to\PYGZus{}csv}\PYG{p}{(}\PYG{n}{top100\PYGZus{}path}\PYG{p}{,} \PYG{n}{index}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}Top 100 saved to }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{top100\PYGZus{}path}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\end{MintedVerbatim}

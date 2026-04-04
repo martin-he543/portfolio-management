@@ -1,0 +1,60 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{pathlib}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{Path}
+
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{pandas}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{pd}
+
+\PYG{k}{try}\PYG{p}{:}
+    \PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{yfinance}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{yf}
+\PYG{k}{except} \PYG{n+ne}{ImportError}\PYG{p}{:}
+    \PYG{o}{\PYGZpc{}}\PYG{n}{pip} \PYG{n}{install} \PYG{n}{yfinance} \PYG{o}{\PYGZhy{}\PYGZhy{}}\PYG{n}{quiet}
+    \PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{yfinance}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{yf}
+
+\PYG{n}{BASE\PYGZus{}DIR} \PYG{o}{=} \PYG{n}{Path}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}.\PYGZsq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{resolve}\PYG{p}{()}
+\PYG{n}{INPUT\PYGZus{}CSV} \PYG{o}{=} \PYG{n}{BASE\PYGZus{}DIR} \PYG{o}{/} \PYG{l+s+s1}{\PYGZsq{}final\PYGZus{}tickers.csv\PYGZsq{}}
+\PYG{n}{OUTPUT\PYGZus{}CSV} \PYG{o}{=} \PYG{n}{BASE\PYGZus{}DIR} \PYG{o}{/} \PYG{l+s+s1}{\PYGZsq{}final\PYGZus{}tickers\PYGZus{}ISIN.csv\PYGZsq{}}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Input CSV:\PYGZsq{}}\PYG{p}{,} \PYG{n}{INPUT\PYGZus{}CSV}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Output CSV:\PYGZsq{}}\PYG{p}{,} \PYG{n}{OUTPUT\PYGZus{}CSV}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{n}{df} \PYG{o}{=} \PYG{n}{pd}\PYG{o}{.}\PYG{n}{read\PYGZus{}csv}\PYG{p}{(}\PYG{n}{INPUT\PYGZus{}CSV}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s1}{\PYGZsq{}Loaded }\PYG{l+s+si}{\PYGZob{}}\PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{df}\PYG{p}{)}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s1}{ tickers\PYGZsq{}}\PYG{p}{)}
+\PYG{n}{df}\PYG{o}{.}\PYG{n}{head}\PYG{p}{()}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{time}
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{get\PYGZus{}isin}\PYG{p}{(}\PYG{n}{ticker\PYGZus{}symbol}\PYG{p}{:} \PYG{n+nb}{str}\PYG{p}{)} \PYG{o}{\PYGZhy{}\PYGZgt{}} \PYG{n+nb}{str} \PYG{o}{|} \PYG{k+kc}{None}\PYG{p}{:}
+\PYG{+w}{    }\PYG{l+s+sd}{\PYGZdq{}\PYGZdq{}\PYGZdq{}Fetch ISIN for a given yfinance ticker symbol.\PYGZdq{}\PYGZdq{}\PYGZdq{}}
+    \PYG{k}{try}\PYG{p}{:}
+        \PYG{n}{t} \PYG{o}{=} \PYG{n}{yf}\PYG{o}{.}\PYG{n}{Ticker}\PYG{p}{(}\PYG{n}{ticker\PYGZus{}symbol}\PYG{p}{)}
+        \PYG{n}{isin} \PYG{o}{=} \PYG{n}{t}\PYG{o}{.}\PYG{n}{isin}
+        \PYG{k}{return} \PYG{n}{isin} \PYG{k}{if} \PYG{n}{isin} \PYG{o+ow}{and} \PYG{n+nb}{str}\PYG{p}{(}\PYG{n}{isin}\PYG{p}{)}\PYG{o}{.}\PYG{n}{strip}\PYG{p}{()} \PYG{k}{else} \PYG{k+kc}{None}
+    \PYG{k}{except} \PYG{n+ne}{Exception}\PYG{p}{:}
+        \PYG{k}{return} \PYG{k+kc}{None}
+
+\PYG{n}{isin\PYGZus{}list} \PYG{o}{=} \PYG{p}{[]}
+\PYG{n}{total} \PYG{o}{=} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{df}\PYG{p}{)}
+
+\PYG{k}{for} \PYG{n}{i}\PYG{p}{,} \PYG{n}{row} \PYG{o+ow}{in} \PYG{n}{df}\PYG{o}{.}\PYG{n}{iterrows}\PYG{p}{():}
+    \PYG{n}{ticker} \PYG{o}{=} \PYG{n+nb}{str}\PYG{p}{(}\PYG{n}{row}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}YFinance\PYGZus{}Ticker\PYGZsq{}}\PYG{p}{])}\PYG{o}{.}\PYG{n}{strip}\PYG{p}{()} \PYG{k}{if} \PYG{n}{pd}\PYG{o}{.}\PYG{n}{notna}\PYG{p}{(}\PYG{n}{row}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}YFinance\PYGZus{}Ticker\PYGZsq{}}\PYG{p}{])} \PYG{k}{else} \PYG{l+s+s1}{\PYGZsq{}\PYGZsq{}}
+    \PYG{n}{isin} \PYG{o}{=} \PYG{n}{get\PYGZus{}isin}\PYG{p}{(}\PYG{n}{ticker}\PYG{p}{)} \PYG{k}{if} \PYG{n}{ticker} \PYG{k}{else} \PYG{k+kc}{None}
+    \PYG{n}{isin\PYGZus{}list}\PYG{o}{.}\PYG{n}{append}\PYG{p}{(}\PYG{n}{isin}\PYG{p}{)}
+    \PYG{k}{if} \PYG{p}{(}\PYG{n}{i} \PYG{o}{+} \PYG{l+m+mi}{1}\PYG{p}{)} \PYG{o}{\PYGZpc{}} \PYG{l+m+mi}{50} \PYG{o}{==} \PYG{l+m+mi}{0}\PYG{p}{:}
+        \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s1}{\PYGZsq{}Progress: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{i}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s1}{/}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{total}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{)}
+    \PYG{n}{time}\PYG{o}{.}\PYG{n}{sleep}\PYG{p}{(}\PYG{l+m+mf}{0.15}\PYG{p}{)}  \PYG{c+c1}{\PYGZsh{} Rate limit to avoid API throttling}
+
+\PYG{n}{df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}ISIN\PYGZsq{}}\PYG{p}{]} \PYG{o}{=} \PYG{n}{isin\PYGZus{}list}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{c+c1}{\PYGZsh{} Summary of results}
+\PYG{n}{found} \PYG{o}{=} \PYG{n}{df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}ISIN\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{notna}\PYG{p}{()}\PYG{o}{.}\PYG{n}{sum}\PYG{p}{()}
+\PYG{n}{missing} \PYG{o}{=} \PYG{n}{df}\PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}ISIN\PYGZsq{}}\PYG{p}{]}\PYG{o}{.}\PYG{n}{isna}\PYG{p}{()}\PYG{o}{.}\PYG{n}{sum}\PYG{p}{()}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s1}{\PYGZsq{}ISIN found: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{found}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s1}{\PYGZsq{}ISIN missing: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{missing}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{)}
+\PYG{n}{df}\PYG{o}{.}\PYG{n}{head}\PYG{p}{(}\PYG{l+m+mi}{10}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} \PYGZpc{}\PYGZpc{}}
+\PYG{n}{df}\PYG{o}{.}\PYG{n}{to\PYGZus{}csv}\PYG{p}{(}\PYG{n}{OUTPUT\PYGZus{}CSV}\PYG{p}{,} \PYG{n}{index}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s1}{\PYGZsq{}Exported to }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{OUTPUT\PYGZus{}CSV}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{)}
+\end{MintedVerbatim}

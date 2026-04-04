@@ -1,0 +1,64 @@
+\begin{minted}[fontsize=\small,breaklines]{python}
+\end{minted}
+
+
+\subsection*{Portfolio Frontier: Matrix Derivation}
+
+Using the matrix results for the Markowitz optimisation, we derive the weights of portfolios on the portfolio frontier.
+
+\subsubsection*{1. Problem Formulation}
+Minimize portfolio variance $\sigma_p^2 = \bm{w}'\bm{\Sigma}\bm{w}$ subject to:
+\begin{itemize}
+    \item $\bm{w}'\bm{\mu} = \mu_p$ (Target expected return)
+    \item $\bm{w}'\mathbf{1} = 1$ (Fully invested constraint)
+\end{itemize}
+
+\subsubsection*{2. The Lagrangian}
+We define the Lagrangian with multipliers $\lambda_1$ and $\lambda_2$:
+\begin{equation*}
+\mathcal{L} = \tfrac{1}{2}\bm{w}'\bm{\Sigma}\bm{w} - \lambda_1(\bm{w}'\bm{\mu} - \mu_p) - \lambda_2(\bm{w}'\mathbf{1} - 1)
+\end{equation*}
+
+The First-Order Condition (FOC) with respect to $\bm{w}$ is:
+\begin{equation*}
+\frac{\partial\mathcal{L}}{\partial\bm{w}} = \bm{\Sigma}\bm{w} - \lambda_1\bm{\mu} - \lambda_2\mathbf{1} = \mathbf{0}
+\end{equation*}
+Solving for $\bm{w}$ gives:
+\begin{equation*}
+\bm{w} = \bm{\Sigma}^{-1}(\lambda_1\bm{\mu} + \lambda_2\mathbf{1})
+\end{equation*}
+
+\subsubsection*{3. Matrix Constants}
+Define the following scalar constants to simplify the system:
+\begin{align*}
+A &= \mathbf{1}'\bm{\Sigma}^{-1}\mathbf{1} \\
+B &= \mathbf{1}'\bm{\Sigma}^{-1}\bm{\mu} = \bm{\mu}'\bm{\Sigma}^{-1}\mathbf{1} \\
+C &= \bm{\mu}'\bm{\Sigma}^{-1}\bm{\mu} \\
+D &= AC - B^2
+\end{align*}
+
+\subsubsection*{4. Solving for Lagrange Multipliers}
+Substituting $\bm{w}$ into the constraints yields a $2 \times 2$ system:
+\begin{equation*}
+\begin{bmatrix} B & A \\ C & B \end{bmatrix} \begin{bmatrix} \lambda_1 \\ \lambda_2 \end{bmatrix} = \begin{bmatrix} 1 \\ \mu_p \end{bmatrix} \quad \Rightarrow \quad \lambda_1 = \frac{A\mu_p - B}{D}, \quad \lambda_2 = \frac{C - B\mu_p}{D}
+\end{equation*}
+
+\subsubsection*{5. Frontier Portfolio Weights}
+The optimal weights for a target return $\mu_p$ are:
+\begin{equation}
+\bm{w}(\mu_p) = \frac{1}{D}\bm{\Sigma}^{-1}\bigl( (A\mu_p - B)\bm{\mu} + (C - B\mu_p)\mathbf{1} \bigr)
+\end{equation}
+
+Alternatively, expressed as a linear function of $\mu_p$ ($\bm{w}(\mu_p) = \bm{\alpha}_0 + \bm{\alpha}_1\mu_p$):
+\begin{align*}
+\bm{\alpha}_0 &= \frac{1}{D}\bigl(C\,\bm{\Sigma}^{-1}\mathbf{1} - B\,\bm{\Sigma}^{-1}\bm{\mu}\bigr) \\
+\bm{\alpha}_1 &= \frac{1}{D}\bigl(A\,\bm{\Sigma}^{-1}\bm{\mu} - B\,\bm{\Sigma}^{-1}\mathbf{1}\bigr)
+\end{align*}
+
+\subsubsection*{6. Portfolio Variance}
+The variance of a portfolio on the frontier is given by:
+\begin{equation*}
+\sigma_p^2(\mu_p) = \frac{C - 2B\mu_p + A\mu_p^2}{D}
+\end{equation*}
+
+\paragraph{Note:} This derivation assumes short sales are allowed. If long-only constraints ($w_i \ge 0$) are imposed, the frontier must be solved numerically and will typically sit "inside" this analytic unconstrained hyperbola.

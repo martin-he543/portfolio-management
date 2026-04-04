@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{url}
+
+\title{Stock Screening EDA Summary}
+\author{Portfolio Management Coursework}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+This report summarises the exploratory data analysis (EDA) from the stock screening workflow in \url{archive/stock_screening_analysis.ipynb}, using exported results from \url{archive/stock_screening_results.csv} and \url{archive/stock_screening_top100.csv}.
+
+The screening combines size, value, quality, momentum, sentiment-proxy and risk-adjusted metrics. Composite score is defined as the average percentile rank across selected factors (higher is better).
+
+\section{Data Coverage}
+\begin{table}[H]
+\centering
+\caption{Universe and Metric Coverage}
+\begin{tabular}{lrr}
+\toprule
+Item & Count & Share of Screened Universe (\%) \\
+\midrule
+Initial ticker universe & 999 & -- \\
+Screened universe (valid market cap and price) & 984 & 100.00 \\
+Top composite export & 100 & 10.16 \\
+\midrule
+Valid P/E values (non-null) & 876 & 89.02 \\
+Finite P/E values (excluding $\pm\infty$) & 874 & 88.82 \\
+Valid beta values & 957 & 97.26 \\
+Valid Sharpe ratio values & 982 & 99.80 \\
+Valid implied upside values & 831 & 84.45 \\
+Valid recommendation key values & 982 & 99.80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Descriptive Statistics}
+\begin{table}[H]
+\centering
+\caption{Key Numeric Metrics (Screened Universe)}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Metric & Count & Mean & Std & Min & Q1 & Median & Q3 \\
+\midrule
+Market cap & 984 & 3.14e11 & 1.91e12 & 3.23e2 & 7.45e9 & 1.82e10 & 5.69e10 \\
+P/E ratio & 876 & inf & NaN & 0.19 & 14.55 & 22.71 & 32.79 \\
+P/B ratio & 983 & 20.53 & 162.44 & -1162.72 & 1.34 & 2.63 & 5.63 \\
+ROE (\%) & 920 & 16.93 & 83.49 & -1178.97 & 6.57 & 12.15 & 21.30 \\
+Beta & 957 & 0.27 & 19.72 & -608.36 & 0.52 & 0.88 & 1.20 \\
+3M momentum (\%) & 984 & 9.38 & 149.85 & -234.16 & -6.46 & 4.05 & 15.20 \\
+1Y volatility & 983 & 0.46 & 1.52 & 0.00 & 0.26 & 0.33 & 0.44 \\
+1Y Sharpe ratio & 982 & 0.40 & 0.68 & -1.60 & -0.02 & 0.39 & 0.84 \\
+Implied upside (\%) & 831 & 18.54 & 35.29 & -33.18 & 2.41 & 11.22 & 27.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{Interpretation note:} extreme outliers and non-finite values are present in some accounting ratios (notably P/E, P/B, ROE, beta). Robust summaries (median and quartiles) are more informative than means for these fields.
+
+\section{Categorical Distributions}
+\begin{table}[H]
+\centering
+\caption{Top 10 Sector Distribution}
+\begin{tabular}{lrr}
+\toprule
+Sector & Count & Share (\%) \\
+\midrule
+Industrials & 150 & 15.24 \\
+Financial Services & 140 & 14.23 \\
+Consumer Cyclical & 131 & 13.31 \\
+Technology & 121 & 12.30 \\
+Healthcare & 108 & 10.98 \\
+Real Estate & 88 & 8.94 \\
+Basic Materials & 56 & 5.69 \\
+Consumer Defensive & 54 & 5.49 \\
+Communication Services & 51 & 5.18 \\
+Utilities & 42 & 4.27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Analyst Recommendation Key Distribution}
+\begin{tabular}{lrr}
+\toprule
+Recommendation key & Count & Share (\%) \\
+\midrule
+buy & 500 & 50.81 \\
+none & 237 & 24.09 \\
+hold & 141 & 14.33 \\
+strong\_buy & 94 & 9.55 \\
+underperform & 9 & 0.91 \\
+Unknown & 2 & 0.20 \\
+sell & 1 & 0.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Top Composite Candidates}
+\begin{table}[H]
+\centering
+\caption{Top 10 Stocks by Composite Score}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllr}
+\toprule
+Ticker & Company & Sector & Composite score \\
+\midrule
+UTG & UNITE GROUP PLC. & Financial Services & 86.88 \\
+AER & AERCAP HOLDINGS N V & Industrials & 80.29 \\
+SITIF & SITC INTL.HOLDINGS CTD. & Industrials & 80.28 \\
+Z74.SI & SINGAPORE TELECOM.LTD. & Communication Services & 78.86 \\
+FER.MC & FERROVIAL SE & Industrials & 78.77 \\
+MPLX & MEDIBANK PRIVATE LTD. & Energy & 78.63 \\
+VOPKY & KONINKLIJKE VOPAK NV & Energy & 77.76 \\
+AGNC & AGNC INVESTMENT CORP. & Real Estate & 76.84 \\
+NLY & ANNALY CAPITAL MAN.INCO. & Real Estate & 75.95 \\
+3988.HK & CHINA CON.BK.CORPORATION & Financial Services & 74.56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusions}
+The screened universe remains broad (984 names), with high availability for risk and return metrics but weaker completeness for valuation and analyst-implied upside. The distributional properties of several accounting variables are heavy-tailed, reinforcing the need for robust ranking logic and additional outlier controls before portfolio construction.
+
+A practical next step is to apply additional investability filters (liquidity, listing venue, minimum analyst coverage) and then backtest the top-ranked cohort against benchmarks.
+
+\end{document}
